@@ -106,6 +106,7 @@ def view_consistent_run(pack, public, records, method):
 REVIEW_SCOPE = "confirmed_breaker_scope_v1"
 BOM_APPROVAL = "breaker_bom_confirmation_v1"
 BOM_TAB = "5. BOM & Quotation Engineering"
+ROADMAP_TAB = "6. Roadmap & Adoption"
 BREAKER_NAMES = {"ACB": "Air circuit breaker", "MCCB": "Moulded-case circuit breaker",
                  "MCB": "Miniature circuit breaker", "RCCB": "Residual-current circuit breaker"}
 
@@ -491,5 +492,5 @@ def show_confirmed_bom(pack):
         except DatabaseError as error:
             st.error(str(error))
         else:
-            st.session_state["breaker-next-tab"] = "6. Delivery & Adoption"
+            st.session_state["breaker-next-tab"] = ROADMAP_TAB
             st.rerun()

@@ -1,0 +1,172 @@
+[
+  {
+    "title": "Industrial AI & Document Intelligence",
+    "project": "Automated liability decision support",
+    "organisation": "Kennedys IQ",
+    "status": "Previous industrial work · companion visual from a separate public prototype",
+    "technologies": [
+      "Information extraction",
+      "Decision trees",
+      "Evidential Reasoning",
+      "Dash"
+    ],
+    "images": [
+      {
+        "path": "industrial-document-extraction.webp",
+        "caption": "Synthetic broker submission from the independent property underwriting demonstrator.",
+        "source": "https://deng0529.github.io/Underwriting_MVP_Walkthrough.mp4"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Public project portfolio",
+        "url": "https://deng0529.github.io/#experience"
+      },
+      {
+        "label": "Independent underwriting demo",
+        "url": "https://explainable-property-underwriting-mvp-v2.streamlit.app/"
+      }
+    ],
+    "relevance": "Experience with document-derived evidence and interpretable decisions informs technical document extraction and estimator review."
+  },
+  {
+    "title": "Computer Vision & Multimodal AI",
+    "project": "SLD-to-BOM Research Prototype",
+    "organisation": "Independent interview exploration",
+    "status": "Exploratory prototype · saved results on three example sheets",
+    "technologies": [
+      "GPT Vision",
+      "Fine-tuned YOLO",
+      "RapidOCR",
+      "Grounding DINO",
+      "Symbol-to-label association"
+    ],
+    "images": [
+      {
+        "path": "sld-ocr-evidence.webp",
+        "caption": "Anonymised DC board with the prototype’s saved YOLO breaker boxes and linked OCR labels."
+      },
+      {
+        "path": "sld-anonymised.webp",
+        "caption": "Anonymised circuit area of the same first SLD sheet."
+      }
+    ],
+    "sources": [],
+    "relevance": "Tests electrical symbol localisation and visual-text extraction against verified first-sheet references. GPT Vision completed 26/26 reference records and YOLO + OCR completed 24/26 on these examples."
+  },
+  {
+    "title": "Explainable AI & Decision Intelligence",
+    "project": "Explainable Property Underwriting",
+    "organisation": "TECT",
+    "status": "Independent research prototype · synthetic demonstration case",
+    "technologies": [
+      "Evidential Reasoning (ER)",
+      "Belief Rule Base (BRB)",
+      "LLM-assisted extraction",
+      "Human review"
+    ],
+    "images": [
+      {
+        "path": "er-brb-hierarchy.webp",
+        "caption": "Published synthetic underwriting example showing the ER and BRB assessment hierarchy.",
+        "source": "https://deng0529.github.io/Underwriting_MVP_Walkthrough.mp4"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Explainable Property Underwriting demo",
+        "url": "https://explainable-property-underwriting-mvp-v2.streamlit.app/"
+      },
+      {
+        "label": "Evidence-Grounded AI Risk Intelligence portfolio",
+        "url": "https://deng0529.github.io/#recent"
+      }
+    ],
+    "relevance": "Shows how explicit evidence and uncertainty can support traceable engineering review. ER and BRB are research options for the KTP."
+  },
+  {
+    "title": "Engineering Modelling & Optimisation",
+    "project": "Energy Consumption Reduction in Smart Buildings",
+    "organisation": "Academic engineering research",
+    "status": "Prior research project · public modelling walkthrough",
+    "technologies": [
+      "Data-driven predictive modelling",
+      "Model Predictive Control",
+      "Heating and thermal comfort"
+    ],
+    "images": [
+      {
+        "path": "building-energy-mpc.webp",
+        "caption": "Published heating project walkthrough showing model inputs and data inspection.",
+        "source": "https://deng0529.github.io/buildingheating0.gif"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Building energy and battery flexibility projects",
+        "url": "https://deng0529.github.io/#experience"
+      }
+    ],
+    "relevance": "Applies predictive control to an engineering system with operating constraints. That experience informs feasible equipment configuration and optimisation."
+  },
+  {
+    "title": "End-to-end AI System Development",
+    "project": "CSV to Cloud Dashboard",
+    "organisation": "Independent software demonstration",
+    "status": "Public integration example · complementary to the AI prototypes",
+    "technologies": [
+      "Google Cloud Storage",
+      "BigQuery",
+      "Streamlit",
+      "Docker"
+    ],
+    "images": [
+      {
+        "path": "cloud-pipeline.webp",
+        "caption": "Published cloud pipeline demonstration showing the interactive temperature view.",
+        "source": "https://deng0529.github.io/streamcloud0.gif"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Cloud dashboard and other integrations",
+        "url": "https://deng0529.github.io/#experience"
+      },
+      {
+        "label": "Evidence-Grounded AI Risk Intelligence",
+        "url": "https://deng0529.github.io/#recent"
+      }
+    ],
+    "relevance": "Demonstrates the data pipeline, interactive UI and deployment work needed to turn research into maintainable software."
+  },
+  {
+    "title": "Research & Knowledge Transfer",
+    "project": "End-to-End Dashboard Deployment with Marimo",
+    "organisation": "Independent technical demonstration",
+    "status": "Published interactive walkthrough",
+    "technologies": [
+      "Marimo",
+      "GitHub Pages",
+      "Interactive dashboards",
+      "Technical demonstrations"
+    ],
+    "images": [
+      {
+        "path": "marimo-knowledge-sharing.webp",
+        "caption": "Public walkthrough of deploying and sharing an interactive dashboard.",
+        "source": "https://deng0529.github.io/marimo_githubpage0.gif"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Project walkthrough and research portfolio",
+        "url": "https://deng0529.github.io/#experience"
+      },
+      {
+        "label": "GitHub Pages repository",
+        "url": "https://github.com/deng0529/deng0529.github.io"
+      }
+    ],
+    "relevance": "Shows a practical way to communicate a method through a working example. The same approach can support walkthroughs and handover with estimators and technical staff."
+  }
+]

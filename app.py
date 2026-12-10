@@ -4,9 +4,11 @@ from io import BytesIO
 
 import streamlit as st
 
+from portfolio_ui import show_portfolio
+
 from comparison_ui import show_all_comparisons, show_comparison
 from breaker_evidence import BREAKER_RULES
-from breaker_review_ui import BOM_TAB, show_all_review_checks, show_confirmed_bom, show_specification_checks
+from breaker_review_ui import BOM_TAB, ROADMAP_TAB, show_all_review_checks, show_confirmed_bom, show_specification_checks
 from estimating import CLASSES, METHODS, TRANSFORMER, comparison, diagram, iou, to_csv
 from sld_examples import anonymized_drawings, load_evidence_packs
 from sld_r2 import load_original
@@ -633,61 +635,34 @@ def delivery():
     )):
         column.markdown(f"**{year}**  \n{activity}  \n**{milestone}**")
 
-    stakeholders, transfer = st.columns([1.2, 1])
-    with stakeholders:
-        st.subheader("Stakeholder engagement")
-        st.table([
-            {"Stakeholder": role, "Responsibility": duty}
-            for role, duty in (
-                ("Estimators", "Co-design and usability"),
-                ("Electrical engineers", "Validation rules and technical approval"),
-                ("IT / Digital", "Security, integration and deployment"),
-                ("Finance", "Pricing controls and ROI"),
-                ("Procurement", "Catalogue and supplier availability"),
-                ("Senior leadership", "Priorities, resources and outcomes"),
-                ("University of Salford", "Research, validation and KTP training"),
-            )
-        ], hide_index=True, alt="Responsibilities across R&B Switchgear and the University of Salford.")
-    with transfer:
-        st.subheader("Knowledge transfer & adoption")
-        st.markdown("**From day one**  \nCo-design → Co-development → Training → Documentation → Internal ownership")
-        st.caption("Pair with internal staff. Maintain model cards, user guides and runbooks. Use feedback and monitoring to guide updates.")
-        with st.expander("Programme controls"):
-            st.write("Agree milestones and acceptance criteria. Review risks, dependencies and feedback at regular progress reviews. "
-                     "Control scope and releases. Plan professional development and KTP training.")
-        with st.expander("Beyond SLD-to-BOM: Future AI Opportunities"):
-            st.markdown("**SLD-to-BOM → Reusable vision, NLP, data and governance → Candidate applications**")
-            st.markdown(
-                "- **Near term** · Tender analysis, design assistance, engineering knowledge assistant\n"
-                "- **Longer term** · Quality inspection, production scheduling, inventory optimisation and predictive maintenance where data supports it"
-            )
-            st.caption("Prioritise by value, feasibility, data and organisational readiness, cost, risk and reuse. "
-                       "Any new use case requires separate approval and scope.")
+    st.subheader("Knowledge Transfer & Adoption")
+    st.markdown(
+        "1. **Co-design & Early Engagement** · Involve estimators and engineers throughout development.\n"
+        "2. **Incremental Deployment** · Introduce AI through controlled pilots and existing workflows.\n"
+        "3. **Training & Knowledge Transfer** · Provide practical training, documentation and knowledge sharing.\n"
+        "4. **Feedback & Continuous Improvement** · Capture user feedback and refine the system.\n"
+        "5. **Long-term Ownership** · Build internal AI capability to maintain the solution and develop future applications."
+    )
+    st.caption("The KTP should deliver a practical AI solution and leave R&B Switchgear able to own and develop it.")
 
 
 def show_pilot_plan():
-    st.table([
-        {"Dimension": dimension, "Key measures": measures}
-        for dimension, measures in (
-            ("Business value", "Estimation time, turnaround, capacity, throughput, rework and ROI"),
-            ("Technical accuracy", "Detection precision, recall and F1, label association, product match, BOM and quote accuracy"),
-            ("Trustworthiness", "Critical errors, traceability, conflict and missing-data detection, auditability"),
-            ("Adoption", "Eligible usage, satisfaction, engineering acceptance and correction time"),
-            ("Knowledge transfer", "Staff competency, documentation, internal ownership and maintenance"),
-        )
-    ], hide_index=True, alt="Five dimensions for evaluating the pilot from business outcomes to internal ownership.")
-    st.markdown("**Baseline → Pilot → Measure → Improve → Scale**")
-    st.caption("Compare manual and assisted work on unseen, engineer-validated packs. Measure modules and final outputs. Include human review and corrections.")
-    st.info("Measure business outcomes, not just model accuracy.")
-    with st.expander("Illustrative business value calculator"):
-        show_capacity_calculator()
-    with st.expander("Pilot acceptance and continuous improvement"):
-        st.write("Agree time, quality and adoption criteria after measuring the baseline. Require approval for safety-critical decisions. "
-                 "Scale with evidence and approval. Monitor performance, collect feedback and regression-test controlled updates.")
+    st.subheader("Project Success Measures")
+    st.markdown("*Baseline → Agreed Targets → Pilot Evaluation → Business Impact*")
     st.markdown(
-        "**Deliver measurable business value through a focused AI application, establish trustworthy and "
-        "reusable AI capabilities, and embed sustainable digital innovation within R&B Switchgear.**"
+        "1. **Technical Accuracy** · Measure symbol and attribute extraction, BOM completeness and quotation accuracy "
+        "with precision, recall, F1, field accuracy and BOM error rate.\n"
+        "2. **Operational Efficiency** · Track estimation time saved per quote, rework rate and turnaround time.\n"
+        "3. **Business Value** · Track annual capacity value, realised cash savings and ROI separately.\n"
+        "4. **Trustworthiness, Safety & Cybersecurity** · Check critical errors, confidence calibration, "
+        "evidence traceability, auditability and security. Mandatory engineering safety requirements are acceptance gates.\n"
+        "5. **User Adoption** · Measure usage, estimator acceptance and user satisfaction.\n"
+        "6. **Knowledge Transfer & Sustainability** · Record training completion, demonstrated staff capability "
+        "and technical handover."
     )
+    st.caption("Establish baselines and agree measurable acceptance criteria with academic and industrial supervisors.")
+    st.subheader("Business Value Calculator")
+    show_capacity_calculator()
 
 
 def show_capacity_calculator():
@@ -746,9 +721,9 @@ if active_tab != st.session_state.get("previous-workspace-tab"):
                                           if destination == BOM_TAB else "")
     st.session_state["previous-workspace-tab"] = active_tab
 
-overview_tab, drawings_tab, compare_tab, review_tab, bom_tab, delivery_tab, pilot_tab = st.tabs(
+overview_tab, drawings_tab, compare_tab, review_tab, bom_tab, delivery_tab, pilot_tab, portfolio_tab = st.tabs(
     ["1. Project Overview", "2. Data Exploration", "3. Technical Approach", "4. Evidence & Validation",
-     BOM_TAB, "6. Delivery & Adoption", "7. Pilot Measures"],
+     BOM_TAB, ROADMAP_TAB, "7. Success Measures", "8. Relevant Experience"],
     key="workspace_tab", on_change="rerun",
 )
 with overview_tab:
@@ -818,9 +793,15 @@ with bom_tab:
             initial_bom_automation()
 
 with delivery_tab:
-    st.header("Delivery & Adoption")
+    st.header("Roadmap & Adoption")
     delivery()
 
 with pilot_tab:
-    st.header("Pilot Measures")
+    st.header("Success Measures")
     show_pilot_plan()
+
+
+with portfolio_tab:
+    st.header("Relevant Experience & Project Portfolio")
+    if portfolio_tab.open:
+        show_portfolio()
