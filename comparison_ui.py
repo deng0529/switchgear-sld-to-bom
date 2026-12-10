@@ -8,7 +8,7 @@ import json
 import re
 
 import streamlit as st
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 from extraction_comparison import (
     CLASSES, DEMO, METHODS, Sheet, detection_location, device_summary, options,
@@ -360,8 +360,9 @@ def show_head_to_head(results):
             row[name] = ("Not run" if detected == "Not run" else "Not scored") if metrics is None else (
                 complete_score(metrics, expected) if key == "complete" else str(metrics[key]))
         rows.append(row)
+    rows.insert(0, rows.pop())  # Lead with the complete-record score.
     st.table(rows, hide_index=True, alt="Reference counts and summary scores for GPT Vision and YOLO plus OCR.")
-    st.caption("A complete record matches the breaker location, type and rated current. Review Evidence shows "
+    st.caption("A complete record matches the breaker location, type and rated current. Evidence & Validation shows "
                "the individual checks and exceptions.")
 
 
@@ -487,9 +488,26 @@ def show_comparison(pack):
     except (OSError, ValueError, RuntimeError) as error:
         st.error(f"Anonymized drawing unavailable. {error}")
         return
-    summary(results)
-    show_method(sheet, "gpt", {**results["gpt"], "cached": results["gpt"]["status"] == "Completed"})
-    show_method(sheet, "yolo", {**results["yolo"], "cached": True})
-    show_yolo_ocr(pack, sheet, results["yolo_ocr"])
-    show_method(sheet, "dino", {**results["dino"], "cached": results["dino"]["status"] == "Completed"})
-    show_head_to_head(results)
+    st.caption("Saved results from Turso. Loading this view does not run inference.")
+    scores, evidence = st.columns([1.55, 1])
+    with scores:
+        show_head_to_head(results)
+    with evidence:
+        st.markdown("**YOLO + OCR drawing evidence**")
+        with Image.open(BytesIO(sheet.visible_png)) as source:
+            drawing = source.convert("RGB")
+        bounds = ImageChops.difference(drawing, Image.new("RGB", drawing.size, "white")).getbbox()
+        st.image(paint_overlay(drawing, results["yolo_ocr"]).crop(bounds or (0, 0, *drawing.size)),
+                 alt="Anonymised first SLD sheet with saved YOLO breaker boxes and associated OCR labels.")
+        st.caption("Blue shows breaker candidates. Orange shows OCR labels.")
+    with st.expander("Candidate counts and saved runtimes"):
+        summary(results)
+    for method in METHOD_ORDER:
+        label = "Fine-tuned YOLO + RapidOCR" if method == "yolo_ocr" else METHODS[method]
+        with st.expander(f"{label} details", key=f"comparison-details-{method}", on_change="rerun") as details:
+            if details.open:
+                if method == "yolo_ocr":
+                    show_yolo_ocr(pack, sheet, results[method])
+                else:
+                    run = results[method]
+                    show_method(sheet, method, {**run, "cached": method == "yolo" or run["status"] == "Completed"})

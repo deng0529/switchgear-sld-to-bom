@@ -240,7 +240,7 @@ def show_specification_checks(pack):
     except (DatabaseError, KeyError, OSError, ValueError) as error:
         st.error(str(error))
         return
-    _, cases, evaluated, requirements = review_cases(pack, records, runs)
+    expected_count, cases, evaluated, requirements = review_cases(pack, records, runs)
     if not any(case["target"] is not None for case in cases.values()):
         st.info("The stored reference lacks per-breaker locations for this sheet.")
         return
@@ -283,10 +283,12 @@ def show_specification_checks(pack):
                              else "No matched candidate" if runs[method] else "Not run")
             rule_rows.append(row)
 
-    st.markdown("#### Technical specification checks")
-    st.dataframe(spec_rows, hide_index=True, alt="Required values and field checks for both methods by breaker.")
-    st.markdown("#### Validation rule checks")
-    st.dataframe(rule_rows, hide_index=True, alt="Both methods’ rule outcomes and evidence by breaker.")
+    outcomes = []
+    for method, label in zip(METHODS, names):
+        passed = sum(results.get((key, method), (None, False))[1] for key, case in cases.items() if case["target"] is not None)
+        outcome = f"{passed}/{expected_count}" if runs[method] is not None else "Not run"
+        outcomes.append(f"**{label}** {outcome}")
+    st.markdown("Pass both specification and rule checks · " + " · ".join(outcomes))
 
     with st.expander("Find drawing evidence", key=f"case-evidence-{public.id}", on_change="rerun") as detail:
         if detail.open:
@@ -298,13 +300,20 @@ def show_specification_checks(pack):
                 with col:
                     st.markdown(f"**{METHODS[method][0]}**")
                     if candidate := case.get(method):
-                        st.image(evidence_image(sheet, candidate, case["target"]),
+                        st.image(evidence_image(sheet, candidate, case["target"]), width=235,
                                  alt=f"{selected} symbol and label evidence from {METHODS[method][0]}.")
                         st.text(candidate["label"] or "No linked label text was extracted.")
                     else:
                         st.caption("No matched candidate.")
             data = public.validate_bytes(public.original.read_bytes())
             st.download_button("Open drawing PDF", data, public.filename, "application/pdf", on_click="ignore")
+
+    with st.expander("Detailed specification and rule checks", key=f"details-checks-{public.id}", on_change="rerun") as detail:
+        if detail.open:
+            st.markdown("#### Technical specification checks")
+            st.dataframe(spec_rows, hide_index=True, alt="Required values and field checks for both methods by breaker.")
+            st.markdown("#### Validation rule checks")
+            st.dataframe(rule_rows, hide_index=True, alt="Both methods’ rule outcomes and evidence by breaker.")
 
     st.markdown("#### Estimator decision")
     version = scope_version(records)
@@ -468,10 +477,7 @@ def show_confirmed_bom(pack):
                      (f" · {requirement['source']}" if requirement and requirement["basis"] == "Source-backed" else ""),
                      "Pricing source": f"Illustrative test price list · {part['original_pdf_evidence']}" if part else "—"})
     st.subheader("Draft BOM and quotation")
-    st.caption("Price-list matching uses the selected example, breaker type, rated current, poles and required "
-               "breaking capacity or residual-current rating where applicable. All prices are illustrative. "
-               "The draft requires human approval before release.")
-    st.dataframe(rows, hide_index=True, alt="Breaker quantities, drawing and specification sources, and illustrative line prices.")
+    st.caption("Illustrative prices · Human approval required before release.")
     unpriced = len(rows) - priced
     if priced:
         st.metric("Priced subtotal" if unpriced else "Total estimated cost", f"£{subtotal:,.2f}")
@@ -479,6 +485,13 @@ def show_confirmed_bom(pack):
         st.warning(f"{unpriced} unpriced line(s) require review. A complete estimate is unavailable.")
     if allowances:
         st.caption(f"The estimate includes {allowances} provisional allowance(s). Resolve the checks listed before product selection.")
+    st.dataframe(rows, hide_index=True,
+                 column_order=("Breaker", "Catalogue part", "Quantity", "Unit price (GBP)", "Line total (GBP)", "Price match"),
+                 alt="Breaker product matches, quantities, illustrative costs and review status.")
+    with st.expander("Detailed BOM and engineering sources", key=f"bom-sources-{public.id}", on_change="rerun") as detail:
+        if detail.open:
+            st.caption("Price matching uses breaker type, current, poles and breaking capacity or residual-current rating.")
+            st.dataframe(rows, hide_index=True, alt="Full BOM with drawing evidence, specification and price-list sources.")
     if scope.get("flagged"):
         st.caption(f"{len(scope['flagged'])} flagged candidates are held for follow-up.")
     if scope.get("note"):

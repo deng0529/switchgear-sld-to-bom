@@ -22,7 +22,7 @@ def show_portfolio():
     counter.markdown(f"**Project {index + 1} / {len(topics)}**")
     following.button("Next project", on_click=move_topic, args=(1,), disabled=index + 1 == len(topics))
 
-    media, details = st.columns([1.8, 1])
+    media, details = st.columns([1.45, 1])
     with media:
         st.subheader(topic["project"])
         st.caption(topic["context"])
@@ -32,7 +32,4 @@ def show_portfolio():
         else:
             st.info("Project animation unavailable.")
     with details:
-        st.markdown("**Key Technologies**")
-        st.write(" · ".join(topic["technologies"]))
-        st.markdown("**Relevance to the 36-month R&B Switchgear KTP**")
-        st.write(topic["relevance"])
+        st.markdown(f"**Relevant Skills for R&B**  \n{topic['skills']}")

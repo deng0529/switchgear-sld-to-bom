@@ -39,16 +39,10 @@ def technical_strategy():
         )
         st.markdown(
             "### Future Development\n\n"
-            "1. **Research & Academic Collaboration** · Track emerging AI and academic research. "
-            "Work with university and industry supervisors.\n"
-            "2. **Advanced Vision & Document Understanding** · Investigate VLMs (GPT Vision, Gemini), "
-            "detectors (YOLO, DETR, Grounding DINO) and OCR (CRNN, TrOCR, PaddleOCR).\n"
-            "3. **Complex Drawing & Topology Understanding** · Extend to diverse symbols, CAD and vector parsing, "
-            "symbol–label association and graph-based connectivity.\n"
-            "4. **Model Optimisation & Benchmarking** · Test fine-tuning, transfer learning, active learning "
-            "and hyperparameter optimisation against systematic benchmarks.\n"
-            "5. **Secure & Model-agnostic AI Architecture** · Combine interchangeable methods and protect "
-            "customer data with approved enterprise APIs, redaction and controlled access."
+            "1. **Advanced AI Research** · Benchmark VLMs, object detectors and OCR with academic partners.\n"
+            "2. **Complex Drawing Understanding** · Parse CAD and vector PDFs, link symbols to labels and model topology.\n"
+            "3. **Model Optimisation & Benchmarking** · Fine-tuning, transfer learning, active learning and systematic evaluation.\n"
+            "4. **Secure & Modular Architecture** · Hybrid methods, replaceable models and secure integration."
         )
 
 
@@ -68,11 +62,9 @@ def initial_technical_exploration():
                 st.markdown(f"**{method}**  \n{purpose}")
     st.markdown(
         "**Experimental Focus**\n\n"
-        "- Circuit breaker detection and localisation\n"
-        "- Breaker type, rated current and label association\n"
-        "- Detailed quantitative comparison of **GPT Vision vs. YOLO + OCR**\n"
-        "- Benchmarking against manually verified references\n"
-        "- Identification of limitations and research opportunities"
+        "- Symbol detection and attribute extraction.\n"
+        "- GPT Vision versus YOLO + OCR.\n"
+        "- Benchmarking against manually verified references."
     )
 
 
@@ -86,30 +78,19 @@ def evidence_validation_strategy():
         )
         st.markdown(
             "### Future Development\n\n"
-            "1. **Confidence Calibration & Uncertainty** · Calibrate confidence against engineer-validated "
-            "ground truth and set thresholds for review.\n"
-            "2. **Engineering Knowledge & Rule Base** · Work with electrical engineers and estimators "
-            "to version engineering constraints and acceptance criteria.\n"
-            "3. **Evidence Fusion & Explainable Reasoning** · Investigate **Evidential Reasoning (ER)** "
-            "and **Belief Rule Base (BRB)** to combine evidence, encode expert knowledge and explain "
-            "uncertainty. Mandatory safety rules remain binding.\n"
-            "4. **Cross-document Validation & AI Assurance** · Detect contradictions, missing attributes "
-            "and unsupported claims. Test accuracy, robustness and failure modes.\n"
-            "5. **Human Oversight, AI Safety & Cybersecurity** · Design risk-based review, secure approvals, "
-            "role-based access and auditable decision records."
+            "1. **Confidence Calibration & Uncertainty** · Engineer-validated confidence, review thresholds and robustness.\n"
+            "2. **Engineering Knowledge & Rules** · Expert knowledge, engineering constraints and cross-document checks.\n"
+            "3. **ER & BRB Reasoning** · Investigate evidence fusion and explainable decisions under uncertainty.\n"
+            "4. **AI Safety & Cybersecurity** · Mandatory safety checks, human oversight, secure access and auditability."
         )
 
 
 def initial_evidence_validation():
     st.subheader("Initial Evidence Validation")
-    st.write("Evidence-based verification and human review before BOM generation.")
     st.markdown(
-        "1. **Evidence Traceability** · Inspect the drawing symbol and linked label where available.\n"
-        "2. **Cross-document Validation** · Compare extracted breaker type and current with the technical specification.\n"
-        "3. **Domain Rule Validation** · Use Python checks to assess location, label evidence and rated current.\n"
-        "4. **Discrepancy & Uncertainty Flagging** · Highlight conflicts, missing evidence and unmatched candidates.\n"
-        "5. **Human-in-the-loop Review** · The estimator selects an extraction source, records notes and flags issues.\n"
-        "6. **Controlled BOM Generation** · Only confirmed breakers proceed to the draft BOM."
+        "1. **Specification & Engineering Rule Checks** · Compare breaker type and current with requirements.\n"
+        "2. **Evidence Traceability & Conflict Detection** · Inspect the symbol and label and flag discrepancies.\n"
+        "3. **Estimator Review & Confirmation** · Confirm passing breakers before preparing the BOM."
     )
 
 
@@ -122,30 +103,20 @@ def bom_engineering_strategy():
             ":green-badge[Trustworthiness] :violet-badge[Stakeholder Engagement] :violet-badge[Adoption]"
         )
         st.markdown(
-            "1. **Intelligent Product Matching** · Link approved catalogues and versioned prices to engineering attributes. "
-            "Flag stale prices, gaps and incompatible options.\n"
-            "2. **Constraint-based Configuration & Optimisation** · Where multiple feasible configurations compete, "
-            "investigate **MILP, constraint programming and multi-objective optimisation**. Enforce electrical safety "
-            "and compatibility before ranking options.\n"
-            "3. **Dynamic Costing & Commercial Intelligence** · Include supplier prices, stock, lead times, labour, "
-            "overheads and margins in reproducible calculations.\n"
-            "4. **Trustworthy & Secure Quotation** · Trace each line to validated evidence. Protect customer files "
-            "and price lists with role-based access, audit trails and human approval before release. "
-            "[UK NCSC secure AI guidance](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/about-this-document)\n"
-            "5. **Business Integration & Adoption** · Co-design with estimators, engineers and procurement. "
-            "Integrate with ERP and measure estimating time, quote quality and adoption."
+            "1. **Intelligent Product Matching** · Approved catalogues and compatible alternatives.\n"
+            "2. **Constraint-based Optimisation** · Research MILP and constraint programming for commercial objectives within mandatory engineering constraints.\n"
+            "3. **Dynamic Costing & ERP Integration** · Supplier prices, availability, lead times and business systems.\n"
+            "4. **Trustworthy & Secure Quotation** · Pricing accuracy, traceability, secure access, stakeholder involvement and human approval. "
+            "[UK NCSC secure AI guidance](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/about-this-document)"
         )
 
 
 def initial_bom_automation():
     st.subheader("Initial BOM & Quotation Automation")
-    st.write("Transform validated engineering information into structured BOMs and draft quotations.")
     st.markdown(
-        "1. **Validated Engineering Inputs** · Use estimator-confirmed breakers or a labelled, manually verified demo reference.\n"
-        "2. **Python-based Matching** · Match equipment to catalogue entries by type, current, poles and protection rating.\n"
-        "3. **Price List Integration** · Apply illustrative unit prices and flag missing or provisional matches.\n"
-        "4. **Automated BOM Generation** · List equipment, quantities and source evidence.\n"
-        "5. **Draft Quotation** · Calculate line costs and estimate the total for human review."
+        "1. **Validated Engineering Inputs** · Use estimator-confirmed breakers or a labelled demo reference.\n"
+        "2. **Python-based Product & Price Matching** · Match attributes and flag gaps or provisional prices.\n"
+        "3. **BOM & Draft Quotation** · Show quantities, source evidence and illustrative costs."
     )
 
 
@@ -431,25 +402,19 @@ def overview():
             "1. Automated SLD and specification interpretation.\n"
             "2. Trustworthy BOM and quotation generation.\n"
             "3. Reduced estimation time and engineering effort.\n"
-            "4. Sustainable and reusable industrial AI capabilities.\n"
-            "5. **Explore wider AI applications across engineering, manufacturing and asset maintenance.**"
+            "4. Reusable AI capabilities for wider industrial applications."
         )
         challenges.markdown(
             "**Key Challenges**\n\n"
-            "1. Diverse and complex engineering documents.\n"
-            "2. Accurate symbol, attribute and topology recognition.\n"
-            "3. Conflicting evidence, uncertainty and engineering constraints.\n"
-            "4. Cybersecurity, system integration and user adoption."
+            "1. Complex engineering documents and accurate extraction.\n"
+            "2. Uncertainty, conflicting evidence and engineering constraints.\n"
+            "3. Cybersecurity, integration and adoption."
         )
         st.markdown("**Strategic Direction**")
         st.markdown("**SLD-to-BOM → Reusable AI Capabilities → Wider AI Adoption**")
 
-    st.markdown(
-        "**Exploratory study objectives**\n\n"
-        "- Locate devices and read their labels.\n"
-        "- Compare extraction methods and check the results against technical requirements.\n"
-        "- Present source evidence for estimator review before draft BOM preparation."
-    )
+    st.write("Explore electrical symbol detection, attribute extraction and evidence-based BOM preparation "
+             "using three representative engineering examples.")
     st.markdown("**Selected examples** · 415 V Main Switchboard · Indoor Lighting Panel · 250 V DC Distribution Board")
 
 
@@ -462,15 +427,12 @@ def data_exploration_strategy():
         )
         preparation, governance = st.columns(2)
         preparation.markdown(
-            "1. **Data Diversity & Complexity** · Build representative DWG, DXF, vector/scanned PDF and image datasets.\n"
-            "2. **Automated Data Preparation** · Test deskewing, denoising, contrast, adaptive thresholding and tiling.\n"
-            "3. **Ground Truth & Data Quality** · Validate symbols, attributes, linked labels, connectivity and BOMs."
+            "1. **Data Diversity & Automated Preparation** · CAD, vector/scanned PDFs, images and automated preprocessing.\n"
+            "2. **Ground Truth & Engineering Knowledge** · Engineer-validated annotations, domain rules and acceptance criteria."
         )
         governance.markdown(
-            "4. **Domain Knowledge & Rules** · Version engineering constraints and acceptance criteria.\n"
-            "5. **Scalable Data Architecture** · Link document versions and structured evidence with stable IDs and checksums.\n"
-            "6. **Data Governance & Cybersecurity** · Plan least privilege, RBAC, encryption, secrets management, "
-            "credential rotation and audit logging."
+            "3. **Scalable Data Architecture** · Structured evidence, document versioning and traceability.\n"
+            "4. **Data Governance & Cybersecurity** · RBAC, encryption, least privilege and secure credentials."
         )
         st.markdown("**Acquire → Classify → Preprocess → Annotate → Validate → Store**")
         st.caption("Co-design datasets, annotation standards and validation criteria with estimators and electrical engineers.")
@@ -480,20 +442,11 @@ def data_exploration_strategy():
 def data_engineering_intro():
     st.subheader("Exploratory Data Engineering")
     sources, protection = st.columns(2)
-    sources.markdown("**Data Sources**  \nThree selected engineering examples.  \n**SLDs · Specifications · Domain Rules**")
-    protection.markdown(
-        "**Data Protection**  \nDemo sheets retain the circuit area and omit source margins with company identifiers, "
-        "title blocks and stamps.  \n**Anonymisation · Confidentiality**"
-    )
+    sources.markdown("**Data Sources**  \nSLDs · Specifications · Domain Rules")
+    protection.markdown("**Data Protection**  \nAnonymisation · Confidentiality")
     storage, access = st.columns(2)
-    storage.markdown(
-        "**Data Preparation & Storage**  \nCrop and rebuild the first sheets, then separate document files from structured data.  \n"
-        "**Cloudflare R2 — Raw Documents** (anonymised PDFs) · **Turso — Structured Records**"
-    )
-    access.markdown(
-        "**Secure Access**  \nCredential-based authentication using application secrets kept outside the UI.  \n"
-        "**R2 Access Keys · Turso Auth Tokens**"
-    )
+    storage.markdown("**Data Preparation & Storage**  \nCloudflare R2 · Turso")
+    access.markdown("**Secure Access**  \nAccess Keys · Auth Tokens")
 
 
 def render_pdf_page(content, page, page_count, rotation=0):
@@ -613,7 +566,7 @@ def delivery():
             "grid": {"left": 8, "right": 32, "top": 4, "bottom": 24, "containLabel": True},
             "xAxis": {"type": "value", "min": 0, "max": 36, "interval": 6},
             "yAxis": {"type": "category", "inverse": True, "data": [name for name, _, _ in ROADMAP],
-                      "axisLabel": {"width": 185, "overflow": "truncate"}},
+                      "axisLabel": {"width": 245, "overflow": "truncate"}},
             "series": [
                 {"type": "bar", "stack": "schedule", "silent": True, "itemStyle": {"opacity": 0},
                  "data": [start - 1 for _, start, _ in ROADMAP]},
@@ -637,30 +590,26 @@ def delivery():
 
     st.subheader("Knowledge Transfer & Adoption")
     st.markdown(
-        "1. **Co-design & Early Engagement** · Involve estimators and engineers throughout development.\n"
-        "2. **Incremental Deployment** · Introduce AI through controlled pilots and existing workflows.\n"
-        "3. **Training & Knowledge Transfer** · Provide practical training, documentation and knowledge sharing.\n"
-        "4. **Feedback & Continuous Improvement** · Capture user feedback and refine the system.\n"
-        "5. **Long-term Ownership** · Build internal AI capability to maintain the solution and develop future applications."
+        "1. **Co-design & Pilot Deployment** · Work with engineers and introduce AI through controlled pilots.\n"
+        "2. **Training & Knowledge Transfer** · Provide practical training and technical documentation.\n"
+        "3. **Continuous Improvement & Long-term Ownership** · Capture feedback and build sustainable internal AI capability."
     )
-    st.caption("The KTP should deliver a practical AI solution and leave R&B Switchgear able to own and develop it.")
 
 
 def show_pilot_plan():
     st.subheader("Project Success Measures")
-    st.markdown("*Baseline → Agreed Targets → Pilot Evaluation → Business Impact*")
-    st.markdown(
-        "1. **Technical Accuracy** · Measure symbol and attribute extraction, BOM completeness and quotation accuracy "
-        "with precision, recall, F1, field accuracy and BOM error rate.\n"
-        "2. **Operational Efficiency** · Track estimation time saved per quote, rework rate and turnaround time.\n"
-        "3. **Business Value** · Track annual capacity value, realised cash savings and ROI separately.\n"
-        "4. **Trustworthiness, Safety & Cybersecurity** · Check critical errors, confidence calibration, "
-        "evidence traceability, auditability and security. Mandatory engineering safety requirements are acceptance gates.\n"
-        "5. **User Adoption** · Measure usage, estimator acceptance and user satisfaction.\n"
-        "6. **Knowledge Transfer & Sustainability** · Record training completion, demonstrated staff capability "
-        "and technical handover."
-    )
-    st.caption("Establish baselines and agree measurable acceptance criteria with academic and industrial supervisors.")
+    st.table([
+        {"Dimension": name, "Key measures": measures}
+        for name, measures in (
+            ("Accuracy", "Precision, recall, F1, BOM errors"),
+            ("Efficiency", "Time saved, rework"),
+            ("Business Value", "Capacity value, savings, ROI"),
+            ("Trust & Safety", "Critical errors, auditability, security"),
+            ("Adoption", "Usage, acceptance"),
+            ("Knowledge Transfer", "Training, internal capability"),
+        )
+    ], hide_index=True, alt="Six evaluation dimensions with their key measures.")
+    st.caption("Agree baselines and targets with supervisors. Mandatory engineering safety requirements remain acceptance gates.")
     st.subheader("Business Value Calculator")
     show_capacity_calculator()
 

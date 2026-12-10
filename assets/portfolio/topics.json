@@ -5,13 +5,7 @@
     "animation": "battery-modelling.gif",
     "alt": "Battery R&D platform showing model inputs and time-series predictions.",
     "source": "https://deng0529.github.io/battery_rul.mp4",
-    "technologies": [
-      "Predictive modelling",
-      "Neural networks",
-      "Physics-guided machine learning",
-      "Battery time series"
-    ],
-    "relevance": "Applies machine learning to engineering measurements. The same model comparison and validation skills support learning from R&B’s technical datasets."
+    "skills": "Machine Learning · Engineering Modelling · Model Validation"
   },
   {
     "project": "BatteryFlex · Energy Flexibility Optimisation",
@@ -19,14 +13,7 @@
     "animation": "battery-flexibility.gif",
     "alt": "BatteryFlex walkthrough showing dispatch architecture and historical experiment results.",
     "source": "https://deng0529.github.io/BatteryFlex_LinkedIn_Demo.mp4",
-    "technologies": [
-      "Python",
-      "SciPy MILP",
-      "Model Predictive Control",
-      "Rule-based control",
-      "Time-series data"
-    ],
-    "relevance": "Compares optimisation and rule-based methods under operating constraints. This informs future equipment configuration within electrical limits."
+    "skills": "Python · MILP · MPC · Constrained Optimisation"
   },
   {
     "project": "Fermentation Analytics · Ethanol Monitoring",
@@ -34,14 +21,7 @@
     "animation": "fermentation-analytics.gif",
     "alt": "Fermentation Analytics walkthrough showing near-infrared spectra and data exploration.",
     "source": "https://deng0529.github.io/Fermentation_Analytics_Walkthrough_70s.mp4",
-    "technologies": [
-      "Python",
-      "scikit-learn",
-      "Spectral preprocessing",
-      "PLS and RBF SVR",
-      "Ridge forecasting"
-    ],
-    "relevance": "Shows how to prepare complex sensor data, validate models on held-out samples and integrate predictions into a monitoring workflow."
+    "skills": "Data Preparation · Machine Learning · Model Evaluation"
   },
   {
     "project": "Evidence-Grounded Company Risk Intelligence",
@@ -49,15 +29,7 @@
     "animation": "company-risk.gif",
     "alt": "Company Risk walkthrough showing the published assessment dashboard and its evidence trail.",
     "source": "https://deng0529.github.io/ai_risk_intelligence.mp4",
-    "technologies": [
-      "Companies House and OpenAI APIs",
-      "LLM extraction",
-      "Evidential Reasoning",
-      "Cloudflare R2",
-      "Turso",
-      "Streamlit deployment"
-    ],
-    "relevance": "Connects document ingestion, structured evidence, explainable results and deployment. The approach supports traceable extraction and system integration at R&B."
+    "skills": "LLMs · Document Extraction · Data Engineering · Deployment"
   },
   {
     "project": "Smart Claim · Liability Decision Support",
@@ -65,13 +37,7 @@
     "animation": "kennedys-smart-claim.gif",
     "alt": "Public Smart Claim decision-tree demonstration, focused on the model visualisation.",
     "source": "https://deng0529.github.io/smart_claim0.gif",
-    "technologies": [
-      "Information extraction",
-      "Decision trees",
-      "Evidential Reasoning",
-      "Dash"
-    ],
-    "relevance": "Shows how document-derived evidence can feed an interpretable decision that a reviewer can check. Relevant to reviewing OCR and extraction outputs before BOM approval."
+    "skills": "Information Extraction · Explainable AI · Decision Modelling"
   },
   {
     "project": "ESG & Reputation Risk Monitoring",
@@ -79,12 +45,6 @@
     "animation": "kennedys-esg-risk.gif",
     "alt": "Published reputation risk walkthrough showing the overall and category-level risk charts.",
     "source": "https://deng0529.github.io/esg_risk0.gif",
-    "technologies": [
-      "GPT-assisted extraction",
-      "Structured risk indicators",
-      "Evidential Reasoning",
-      "Belief Rule Base"
-    ],
-    "relevance": "Combines multiple evidence sources and makes individual factors visible for review. Relevant to explainability and uncertainty in engineering validation."
+    "skills": "LLMs · Evidential Reasoning · BRB · Evidence Fusion"
   }
 ]
