@@ -651,9 +651,13 @@ def show_capacity_calculator():
         second.caption("Payback requires positive annual capacity value after operating cost.")
 
 
-st.set_page_config(page_title="R&B Switchgear | SLD to BOM", layout="wide")
-st.title("SLD to BOM")
-st.caption("R&B Switchgear | Estimator workspace | Phase 1 demo")
+APP_TITLE = "Trustworthy AI for R&B Switchgear"
+st.set_page_config(page_title=APP_TITLE, layout="wide")
+with st.container(gap="xxsmall"):
+    st.title(APP_TITLE)
+    st.markdown("### From SLD-to-BOM Exploration to Industrial AI Strategy")
+    st.markdown("**Dr Weihua Deng**")
+    st.caption("Exploratory Study · Technical Innovation · Business Value · Knowledge Transfer")
 
 destination = st.session_state.pop("breaker-next-tab", None)
 if destination:
