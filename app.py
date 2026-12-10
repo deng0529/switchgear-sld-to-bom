@@ -6,7 +6,7 @@ import streamlit as st
 
 from comparison_ui import show_all_comparisons, show_comparison
 from breaker_evidence import BREAKER_RULES
-from breaker_review_ui import show_all_review_checks, show_confirmed_bom, show_specification_checks
+from breaker_review_ui import BOM_TAB, show_all_review_checks, show_confirmed_bom, show_specification_checks
 from estimating import CLASSES, METHODS, TRANSFORMER, comparison, diagram, iou, to_csv
 from sld_examples import anonymized_drawings, load_evidence_packs
 from sld_r2 import load_original
@@ -26,24 +26,6 @@ BOM_COLUMNS = (
     "Part", "Devices", "Class", "Feeder", "Voltage", "Rated current (A)", "Poles",
     "Duty / rating", "Qty", "Unit cost (GBP)", "Line cost (GBP)", "Review status", "Pricing status",
 )
-
-STRATEGY_DETAILS = {
-    "Draft BOM and Quotation": (
-        "Engineering Intelligence & Business Value", ("Business Rationale", "Technical Approach", "Trustworthiness", "Adoption"),
-        "- Convert confirmed detections into structured breaker records. Python matches type, current, pole evidence "
-        "and breaking or residual-current rating against a test price list.\n"
-        "- Show an estimator-controlled draft BOM with **illustrative prices**. Separate provisional allowances "
-        "from eligible matches.",
-        "- Normalise approved catalogues and supplier updates. Match by SKU or manufacturer part number, then filter "
-        "by voltage, current, poles, capacity and standards.\n"
-        "- Rank feasible alternatives by cost, stock and lead time. Explore **constraint programming or MILP** for "
-        "complex configurations and integrate with ERP and quote approval.",
-        "**Proposed commercial workflow** · Recognise → Structure requirements → Match products → Validate → "
-        "Optimise feasible options → Draft BOM and quotation → Approve",
-        "From component recognition to technically valid and commercially viable quotations.",
-    ),
-}
-
 
 def technical_strategy():
     st.header("Technical Approach")
@@ -129,34 +111,40 @@ def initial_evidence_validation():
     )
 
 
-def show_strategy_details(title):
-    topic, tags, current, future, framework, takeaway = STRATEGY_DETAILS[title]
-    colours = {
-        "Technical Approach": "blue", "Stakeholder Engagement": "violet", "Trustworthiness": "green",
-        "Accuracy": "orange", "Implementation Roadmap": "blue", "Business Rationale": "orange", "Adoption": "violet",
-    }
-    with st.expander(f"Strategy & Next Steps — {topic}", expanded=False):
-        st.markdown("**Strategic Focus** · " + " ".join(f":{colours[tag]}-badge[{tag}]" for tag in tags))
-        left, right = st.columns(2)
-        left.markdown(f"**Current Design Approach**\n\n{current}")
-        right.markdown(f"**Future Development**\n\n{future}")
-        st.markdown(framework)
-        st.info(takeaway)
-        with st.expander("Catalogue matching, optimisation and adoption"):
-            st.markdown(
-                "- **Exact → Attributes → Selection** · Resolve SKU first, filter by engineering requirements, "
-                "then compare eligible alternatives. Research semantic matching for inconsistent descriptions and "
-                "validate every proposed match.\n"
-                "- **Complex configurations** · Apply constraint programming, mixed-integer linear programming "
-                "or multi-objective optimisation after enforcing safety and compatibility constraints.\n"
-                "- **Trust and adoption** · Approved catalogues, versioned pricing and traceable calculations. "
-                "Co-design editable BOMs and approval with estimators in existing business systems."
-            )
+def bom_engineering_strategy():
+    st.header("BOM & Quotation Engineering")
+    with st.expander("Future Project Strategy", expanded=False):
+        st.markdown("### Engineering Intelligence & Business Value")
+        st.markdown(
+            ":orange-badge[Business Rationale] :blue-badge[Technical Approach] :orange-badge[Accuracy] "
+            ":green-badge[Trustworthiness] :violet-badge[Stakeholder Engagement] :violet-badge[Adoption]"
+        )
+        st.markdown(
+            "1. **Intelligent Product Matching** · Link approved catalogues and versioned prices to engineering attributes. "
+            "Flag stale prices, gaps and incompatible options.\n"
+            "2. **Constraint-based Configuration & Optimisation** · Where multiple feasible configurations compete, "
+            "investigate **MILP, constraint programming and multi-objective optimisation**. Enforce electrical safety "
+            "and compatibility before ranking options.\n"
+            "3. **Dynamic Costing & Commercial Intelligence** · Include supplier prices, stock, lead times, labour, "
+            "overheads and margins in reproducible calculations.\n"
+            "4. **Trustworthy & Secure Quotation** · Trace each line to validated evidence. Protect customer files "
+            "and price lists with role-based access, audit trails and human approval before release. "
+            "[UK NCSC secure AI guidance](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/about-this-document)\n"
+            "5. **Business Integration & Adoption** · Co-design with estimators, engineers and procurement. "
+            "Integrate with ERP and measure estimating time, quote quality and adoption."
+        )
 
 
-def page_heading(title):
-    st.header(title)
-    show_strategy_details(title)
+def initial_bom_automation():
+    st.subheader("Initial BOM & Quotation Automation")
+    st.write("Transform validated engineering information into structured BOMs and draft quotations.")
+    st.markdown(
+        "1. **Validated Engineering Inputs** · Use estimator-confirmed breakers or a labelled, manually verified demo reference.\n"
+        "2. **Python-based Matching** · Match equipment to catalogue entries by type, current, poles and protection rating.\n"
+        "3. **Price List Integration** · Apply illustrative unit prices and flag missing or provisional matches.\n"
+        "4. **Automated BOM Generation** · List equipment, quantities and source evidence.\n"
+        "5. **Draft Quotation** · Calculate line costs and estimate the total for human review."
+    )
 
 
 def detection_table(result):
@@ -751,14 +739,16 @@ if active_tab != st.session_state.get("previous-workspace-tab"):
         "2. Data Exploration": "drawing",
         "3. Technical Approach": "compare_drawing",
         "4. Evidence & Validation": "review_drawing",
+        BOM_TAB: "bom_drawing",
     }.get(active_tab)
     if selector_key:
-        st.session_state[selector_key] = ""
+        st.session_state[selector_key] = (st.session_state.get("breaker-bom-example", "")
+                                          if destination == BOM_TAB else "")
     st.session_state["previous-workspace-tab"] = active_tab
 
 overview_tab, drawings_tab, compare_tab, review_tab, bom_tab, delivery_tab, pilot_tab = st.tabs(
     ["1. Project Overview", "2. Data Exploration", "3. Technical Approach", "4. Evidence & Validation",
-     "5. Draft BOM and Quotation", "6. Delivery & Adoption", "7. Pilot Measures"],
+     BOM_TAB, "6. Delivery & Adoption", "7. Pilot Measures"],
     key="workspace_tab", on_change="rerun",
 )
 with overview_tab:
@@ -814,14 +804,18 @@ with review_tab:
             initial_evidence_validation()
 
 with bom_tab:
-    page_heading("Draft BOM and Quotation")
+    bom_engineering_strategy()
     if bom_tab.open:
-        bom_pack = packs.get(st.session_state.get("breaker-bom-example"))
-        if bom_pack:
+        selection = st.selectbox(
+            "Engineering example", ("", *packs), label_visibility="collapsed", key="bom_drawing",
+            format_func=lambda item: packs[item].drawing.title if item else "Select an engineering example",
+        )
+        if selection:
+            bom_pack = packs[selection]
             st.subheader(bom_pack.drawing.title)
             show_confirmed_bom(bom_pack)
         else:
-            st.caption("Confirm passing breakers in Review Evidence to open the draft BOM for that example.")
+            initial_bom_automation()
 
 with delivery_tab:
     st.header("Delivery & Adoption")

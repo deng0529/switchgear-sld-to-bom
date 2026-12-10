@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 from collections import Counter
 from csv import DictReader
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 from io import BytesIO
 from uuid import uuid4
@@ -104,6 +105,7 @@ def view_consistent_run(pack, public, records, method):
 
 REVIEW_SCOPE = "confirmed_breaker_scope_v1"
 BOM_APPROVAL = "breaker_bom_confirmation_v1"
+BOM_TAB = "5. BOM & Quotation Engineering"
 BREAKER_NAMES = {"ACB": "Air circuit breaker", "MCCB": "Moulded-case circuit breaker",
                  "MCB": "Miniature circuit breaker", "RCCB": "Residual-current circuit breaker"}
 
@@ -366,7 +368,7 @@ def show_specification_checks(pack):
         st.error(str(error))
     else:
         st.session_state["breaker-bom-example"] = pack.drawing.id
-        st.session_state["breaker-next-tab"] = "5. Draft BOM and Quotation"
+        st.session_state["breaker-next-tab"] = BOM_TAB
         st.rerun()
 
 
@@ -375,31 +377,54 @@ def show_confirmed_bom(pack):
     try:
         records = read_records(public.id, (*REVIEW_KEYS, REVIEW_SCOPE))
         scope = records.get(REVIEW_SCOPE, {})
-        if scope.get("version") != scope_version(records):
-            st.info("Confirm passing breakers in Review Evidence to prepare this BOM.")
+        reference = records.get("manual_reference") or {}
+        page = pack.source_pages[0]
+        if (reference.get("drawing_id"), reference.get("source_page")) != (pack.drawing.id, page):
+            st.error("The saved reference does not match this example's first SLD sheet.")
             return
     except DatabaseError as error:
         st.error(str(error))
         return
-    confirmed = scope.get("confirmed", [])
-    if not confirmed:
+    expected, verified = targets_from_records(records)
+    targets = {row["id"]: row for row in verified}
+    requirements = checked_requirements(records.get("specification") or {}, page)
+    user_confirmed = scope.get("version") == scope_version(records)
+    if user_confirmed:
+        equipment = scope.get("confirmed", [])
+        st.caption("User-confirmed engineering data · validated scope from Evidence & Validation.")
+    elif expected and len(verified) == expected:
+        equipment = [
+            {"id": target["id"], "location_id": target["id"], "location": target["location"],
+             "type": target["type"], "current": target["current"],
+             "specification_id": automatic_link(requirements, page, {}, target)}
+            for target in verified
+        ]
+        scope = {}
+        st.caption("Pre-validated demonstration data · manually verified drawing reference. "
+                   "Estimator confirmation for this draft is pending.")
+    else:
+        st.info("A complete verified reference or an estimator-confirmed scope is required to prepare a draft.")
+        return
+    if not equipment:
         st.info("No breakers have been confirmed for this sheet.")
         return
-    targets = {row["id"]: row for row in targets_from_records(records)[1]}
-    requirements = checked_requirements(records.get("specification") or {}, pack.source_pages[0])
-    fixture_group = {4: "MSB", 54: "ACP", 31: "DC"}[pack.source_pages[0]]
+    fixture_group = {4: "MSB", 54: "ACP", 31: "DC"}[page]
     with (EXAMPLES / "SYNTHETIC_TEST_PRICES.csv").open(encoding="utf-8-sig", newline="") as source:
         prices = [p for p in DictReader(source) if p["example_id"] == fixture_group
                   and p["match_status"] in ("eligible", "allowance")
                   and p["price_origin"] == "SYNTHETIC_TEST_ONLY"]
     rows = []
-    for record in confirmed:
+    subtotal = Decimal("0")
+    priced = allowances = 0
+    for record in equipment:
         target = targets.get(record["location_id"], {})
         requirement = requirements.get(record["specification_id"])
         part = None
         match_status = "Check the specification link"
-        if requirement and requirement["basis"] == "Source-backed" and (
-            record["type"], record["current"]) == spec_values(requirement):
+        if requirement and requirement["basis"] == "Source-backed":
+            match_status = "Breaker type or current conflicts with the specification"
+        if (requirement and requirement["basis"] == "Source-backed"
+                and (record["type"], record["current"]) == spec_values(requirement)):
             values = requirement["values"]
             options = [p for p in prices if (
                 p["device_type"], amperes(p["rated_current_A"]), p["pole_configuration"],
@@ -413,25 +438,53 @@ def show_confirmed_bom(pack):
                             if target.get("poles") != values.get("pole_label") else "No unique eligible price")
             if part and part["match_status"] == "allowance":
                 match_status = f"Illustrative allowance · {part['matching_notes']}"
+        quantity = 1  # Each reviewed record or reference locator represents one breaker.
+        unit_price = None
+        if part:
+            try:
+                candidate_price = Decimal(part["unit_price"])
+            except InvalidOperation:
+                candidate_price = None
+            if candidate_price is not None and candidate_price.is_finite() and candidate_price >= 0:
+                unit_price = candidate_price
+            else:
+                match_status = f"{match_status} · Missing or invalid price"
+        line_total = unit_price * quantity if unit_price is not None else None
+        if line_total is not None:
+            subtotal += line_total
+            priced += 1
+            allowances += part["match_status"] == "allowance"
         rows.append({"Breaker": record["id"], "Type": record["type"],
                      "Breaker name": BREAKER_NAMES.get(record["type"], record["type"]),
                      "Feeder or tag": record.get("tag") or record["location"],
                      "Drawing label": record.get("label") or "Not extracted",
                      "Rated current": current_label(record["current"]), "Poles": target.get("poles") or "Not verified",
-                     "Quantity": 1, "Catalogue part": part["fixture_sku"] if part else "—",
-                     "Unit price (GBP)": part["unit_price"] if part else "Unpriced", "Price match": match_status})
+                     "Quantity": quantity, "Catalogue part": part["fixture_sku"] if part else "Unmatched",
+                     "Unit price (GBP)": f"{unit_price:,.2f}" if unit_price is not None else "Unpriced",
+                     "Line total (GBP)": f"{line_total:,.2f}" if line_total is not None else "Unpriced",
+                     "Price match": match_status,
+                     "Engineering source": f"SLD p. {page} · {record['location']}" +
+                     (f" · {requirement['source']}" if requirement and requirement["basis"] == "Source-backed" else ""),
+                     "Pricing source": f"Illustrative test price list · {part['original_pdf_evidence']}" if part else "—"})
+    st.subheader("Draft BOM and quotation")
     st.caption("Price-list matching uses the selected example, breaker type, rated current, poles and required "
-               "breaking capacity or residual-current rating where applicable. Prices are illustrative. "
-               "Allowances are provisional and require the checks listed in the table. "
-               "A breaker stays unpriced when the evidence gives no unique price-list match.")
-    st.dataframe(rows, hide_index=True, alt="Confirmed breakers with their labels, ratings and illustrative price matches.")
+               "breaking capacity or residual-current rating where applicable. All prices are illustrative. "
+               "The draft requires human approval before release.")
+    st.dataframe(rows, hide_index=True, alt="Breaker quantities, drawing and specification sources, and illustrative line prices.")
+    unpriced = len(rows) - priced
+    if priced:
+        st.metric("Priced subtotal" if unpriced else "Total estimated cost", f"£{subtotal:,.2f}")
+    if unpriced:
+        st.warning(f"{unpriced} unpriced line(s) require review. A complete estimate is unavailable.")
+    if allowances:
+        st.caption(f"The estimate includes {allowances} provisional allowance(s). Resolve the checks listed before product selection.")
     if scope.get("flagged"):
         st.caption(f"{len(scope['flagged'])} flagged candidates are held for follow-up.")
     if scope.get("note"):
         st.write(f"Estimator note · {scope['note']}")
     st.download_button("Download BOM CSV", to_csv(rows, tuple(rows[0])), f"{public.id}-breaker-bom.csv",
                        "text/csv", on_click="ignore")
-    if st.button("Confirm BOM and continue", key=f"confirm-bom-{public.id}", type="primary"):
+    if user_confirmed and st.button("Confirm BOM and continue", key=f"confirm-bom-{public.id}", type="primary"):
         try:
             publish(public.id, {BOM_APPROVAL: {"scope_recorded_utc": scope["recorded_utc"],
                                                "rows": rows, "recorded_utc": datetime.now(timezone.utc).isoformat()}})
