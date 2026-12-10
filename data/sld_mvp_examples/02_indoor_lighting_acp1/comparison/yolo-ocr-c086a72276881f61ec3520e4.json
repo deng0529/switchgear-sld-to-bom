@@ -1,0 +1,1680 @@
+{
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "render_sha256": "75208dd1d8d8f183ddbd42598b91695b35d3613a7d9ea9123904daf5a5099f37",
+  "page": 54,
+  "yolo_model": "YOLO11 · experiment 2 · sha256:bd2b69cc1a40087d43dfa4df2a62f36ce5f7dc8cbc87b5fe0224babe6a6d83fd",
+  "yolo_settings": {
+    "tile": 512,
+    "stride": 384,
+    "confidence": 0.5,
+    "page_nms": 0.3,
+    "tile_nms": 0.4,
+    "imgsz": 512,
+    "batch": 8,
+    "threads": 8,
+    "device": "cpu",
+    "runner_sha256": "07b880222921125149d7319eb4ea6b2dd9276070aad4190fe5da16c0e2f9eab8",
+    "frozen_settings_sha256": "889b4ecfcb1e7769614b0987ba12aeca8457f9b77bf870060628d09efc5b4548"
+  },
+  "ocr_packages": [
+    "colorama-0.4.6.dist-info",
+    "flatbuffers-25.12.19.dist-info",
+    "numpy-2.5.5.dist-info",
+    "onnxruntime-1.32.0.dist-info",
+    "opencv_python-5.1.0.95.dist-info",
+    "packaging-26.4.dist-info",
+    "pillow-13.0.0.dist-info",
+    "protobuf-7.36.2.dist-info",
+    "pyclipper-1.4.0.dist-info",
+    "pyyaml-6.0.4.dist-info",
+    "rapidocr_onnxruntime-1.4.4.dist-info",
+    "shapely-2.2.0.dist-info",
+    "six-1.17.0.dist-info",
+    "tqdm-4.70.1.dist-info"
+  ],
+  "association_sha256": "cddd2a2ba797f241eab2bfa424b2047c73479c5068abd74f88d172270b6f81d2",
+  "ocr_version": "1.4.4",
+  "raw_candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        709.9597473144531,
+        303.927978515625,
+        743.4264831542969,
+        353.830078125
+      ],
+      "score": 0.9931426048278809,
+      "id": "B1"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        998.0797119140625,
+        305.337646484375,
+        1030.9276733398438,
+        353.86083984375
+      ],
+      "score": 0.9893268346786499,
+      "id": "B2"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1286.0814819335938,
+        303.6964416503906,
+        1318.496337890625,
+        353.8157043457031
+      ],
+      "score": 0.9881953001022339,
+      "id": "B3"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        348.66925048828125,
+        491.4528350830078,
+        382.55767822265625,
+        544.7238006591797
+      ],
+      "score": 0.9844563603401184,
+      "id": "B4"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1429.9754943847656,
+        301.86572265625,
+        1463.2284545898438,
+        353.787109375
+      ],
+      "score": 0.9838207960128784,
+      "id": "B5"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        310.3388671875,
+        493.6515655517578,
+        341.3533935546875,
+        544.5419464111328
+      ],
+      "score": 0.983630359172821,
+      "id": "B6"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1142.3535766601562,
+        303.8551025390625,
+        1174.9271240234375,
+        354.18048095703125
+      ],
+      "score": 0.9821420907974243,
+      "id": "B7"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        854.3077774047852,
+        304.31683349609375,
+        887.2793045043945,
+        353.89227294921875
+      ],
+      "score": 0.9787842631340027,
+      "id": "B8"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        565.5910339355469,
+        303.9267578125,
+        598.7373962402344,
+        354.0943603515625
+      ],
+      "score": 0.9765475392341614,
+      "id": "B9"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1572.130859375,
+        301.29803466796875,
+        1606.0671997070312,
+        354.17681884765625
+      ],
+      "score": 0.9653868079185486,
+      "id": "B10"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        270.292236328125,
+        492.46107482910156,
+        303.46868896484375,
+        543.6712799072266
+      ],
+      "score": 0.9601097106933594,
+      "id": "B11"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        388.5627679824829,
+        362.33807373046875,
+        419.2472915649414,
+        409.89373779296875
+      ],
+      "score": 0.9014694690704346,
+      "id": "B12"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        310.25732421875,
+        360.10528564453125,
+        341.1759033203125,
+        410.1654052734375
+      ],
+      "score": 0.8406322598457336,
+      "id": "B13"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        350.4130859375,
+        360.419677734375,
+        380.8946533203125,
+        410.4307861328125
+      ],
+      "score": 0.8246894478797913,
+      "id": "B14"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        269.99908447265625,
+        358.32769775390625,
+        302.05865478515625,
+        404.06317138671875
+      ],
+      "score": 0.8233458399772644,
+      "id": "B15"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        718.9644775390625,
+        626.7458953857422,
+        747.733154296875,
+        659.2053833007812
+      ],
+      "score": 0.6487265825271606,
+      "id": "B16"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1437.963623046875,
+        627.2660217285156,
+        1467.8060302734375,
+        659.7072448730469
+      ],
+      "score": 0.6142498254776001,
+      "id": "B17"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        574.4993286132812,
+        626.4890441894531,
+        604.138671875,
+        658.7862854003906
+      ],
+      "score": 0.6138721704483032,
+      "id": "B18"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1294.0704650878906,
+        626.9736175537109,
+        1323.8149108886719,
+        659.903076171875
+      ],
+      "score": 0.602360188961029,
+      "id": "B19"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1475.1919555664062,
+        630.8236083984375,
+        1504.8348999023438,
+        661.2236328125
+      ],
+      "score": 0.5749915242195129,
+      "id": "B20"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1007.500732421875,
+        628.1917114257812,
+        1035.8526611328125,
+        659.5651245117188
+      ],
+      "score": 0.5693392157554626,
+      "id": "B21"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1331.351806640625,
+        630.4467315673828,
+        1360.3958129882812,
+        661.6328735351562
+      ],
+      "score": 0.553787112236023,
+      "id": "B22"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        863.9390869140625,
+        628.3125610351562,
+        891.7676086425781,
+        659.7637329101562
+      ],
+      "score": 0.5446145534515381,
+      "id": "B23"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1150.8402099609375,
+        627.6605377197266,
+        1180.3742065429688,
+        659.240478515625
+      ],
+      "score": 0.516119658946991,
+      "id": "B24"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1187.678108215332,
+        629.7840728759766,
+        1216.4524765014648,
+        660.8074951171875
+      ],
+      "score": 0.5031864643096924,
+      "id": "B25"
+    }
+  ],
+  "ocr_lines": [
+    {
+      "box": [
+        965.5,
+        308.75,
+        991.5,
+        322.5
+      ],
+      "text": "16A",
+      "confidence": 0.998089055220286
+    },
+    {
+      "box": [
+        1109.75,
+        308.75,
+        1135.5,
+        322.0
+      ],
+      "text": "16A",
+      "confidence": 0.995629628499349
+    },
+    {
+      "box": [
+        533.5,
+        309.0,
+        559.0,
+        321.5
+      ],
+      "text": "16A",
+      "confidence": 0.9972068270047506
+    },
+    {
+      "box": [
+        677.75,
+        309.0,
+        703.75,
+        322.0
+      ],
+      "text": "16A",
+      "confidence": 0.9983879725138346
+    },
+    {
+      "box": [
+        822.25,
+        309.0,
+        847.5,
+        322.25
+      ],
+      "text": "16A",
+      "confidence": 0.997188131014506
+    },
+    {
+      "box": [
+        1253.75,
+        309.0,
+        1279.25,
+        322.0
+      ],
+      "text": "16A",
+      "confidence": 0.9981816013654073
+    },
+    {
+      "box": [
+        1541.0,
+        309.0,
+        1566.25,
+        322.0
+      ],
+      "text": "16A",
+      "confidence": 0.9970208009084066
+    },
+    {
+      "box": [
+        1397.75,
+        309.25,
+        1422.75,
+        322.0
+      ],
+      "text": "16A",
+      "confidence": 0.9980326692263285
+    },
+    {
+      "box": [
+        676.75,
+        320.0,
+        696.25,
+        334.0
+      ],
+      "text": "SP",
+      "confidence": 0.9832302033901215
+    },
+    {
+      "box": [
+        533.25,
+        320.5,
+        551.75,
+        333.25
+      ],
+      "text": "SP",
+      "confidence": 0.9927074611186981
+    },
+    {
+      "box": [
+        1252.75,
+        320.5,
+        1271.75,
+        334.0
+      ],
+      "text": "SP",
+      "confidence": 0.9987367689609528
+    },
+    {
+      "box": [
+        1396.75,
+        320.5,
+        1415.75,
+        334.0
+      ],
+      "text": "SP",
+      "confidence": 0.9993988871574402
+    },
+    {
+      "box": [
+        821.75,
+        320.75,
+        840.25,
+        333.5
+      ],
+      "text": "SP",
+      "confidence": 0.9978894889354706
+    },
+    {
+      "box": [
+        1540.25,
+        320.75,
+        1558.75,
+        333.5
+      ],
+      "text": "SP",
+      "confidence": 0.9989445209503174
+    },
+    {
+      "box": [
+        965.25,
+        321.0,
+        984.0,
+        333.5
+      ],
+      "text": "SP",
+      "confidence": 0.9995012283325195
+    },
+    {
+      "box": [
+        1109.25,
+        321.0,
+        1127.75,
+        333.75
+      ],
+      "text": "SP",
+      "confidence": 0.9979885220527649
+    },
+    {
+      "box": [
+        678.25,
+        333.25,
+        706.25,
+        347.0
+      ],
+      "text": "MCB",
+      "confidence": 0.9965874950091044
+    },
+    {
+      "box": [
+        966.0,
+        333.25,
+        994.5,
+        347.0
+      ],
+      "text": "MCB",
+      "confidence": 0.9945815404256185
+    },
+    {
+      "box": [
+        534.0,
+        333.5,
+        561.75,
+        346.0
+      ],
+      "text": "MCB",
+      "confidence": 0.995307445526123
+    },
+    {
+      "box": [
+        822.25,
+        333.5,
+        850.5,
+        346.75
+      ],
+      "text": "MCB",
+      "confidence": 0.9947003920873007
+    },
+    {
+      "box": [
+        1541.25,
+        333.5,
+        1569.25,
+        347.0
+      ],
+      "text": "MCB",
+      "confidence": 0.9969806671142578
+    },
+    {
+      "box": [
+        1110.0,
+        333.75,
+        1138.25,
+        346.75
+      ],
+      "text": "MCB",
+      "confidence": 0.9954494833946228
+    },
+    {
+      "box": [
+        1253.75,
+        333.75,
+        1282.0,
+        346.75
+      ],
+      "text": "MCB",
+      "confidence": 0.9932581981023153
+    },
+    {
+      "box": [
+        1397.75,
+        333.75,
+        1426.0,
+        347.0
+      ],
+      "text": "MCB",
+      "confidence": 0.9367440740267435
+    },
+    {
+      "box": [
+        237.5,
+        369.0,
+        264.25,
+        381.5
+      ],
+      "text": "63A",
+      "confidence": 0.9984291394551595
+    },
+    {
+      "box": [
+        238.25,
+        381.25,
+        255.25,
+        391.75
+      ],
+      "text": "FP",
+      "confidence": 0.9974707365036011
+    },
+    {
+      "box": [
+        238.25,
+        392.75,
+        300.0,
+        406.75
+      ],
+      "text": "RCCB~O",
+      "confidence": 0.8432870705922445
+    },
+    {
+      "box": [
+        238.25,
+        498.25,
+        263.75,
+        511.25
+      ],
+      "text": "63A",
+      "confidence": 0.9976842800776163
+    },
+    {
+      "box": [
+        237.5,
+        509.75,
+        254.0,
+        522.25
+      ],
+      "text": "TP",
+      "confidence": 0.999287873506546
+    },
+    {
+      "box": [
+        238.25,
+        523.0,
+        266.25,
+        535.75
+      ],
+      "text": "MCB",
+      "confidence": 0.9979821046193441
+    },
+    {
+      "box": [
+        1304.0,
+        674.0,
+        1316.0,
+        689.75
+      ],
+      "text": "V",
+      "confidence": 0.5251613855361938
+    }
+  ],
+  "label_blocks": [
+    {
+      "id": "L1",
+      "box": [
+        965.25,
+        308.75,
+        994.5,
+        347.0
+      ],
+      "lines": [
+        {
+          "box": [
+            965.5,
+            308.75,
+            991.5,
+            322.5
+          ],
+          "text": "16A",
+          "confidence": 0.998089055220286
+        },
+        {
+          "box": [
+            965.25,
+            321.0,
+            984.0,
+            333.5
+          ],
+          "text": "SP",
+          "confidence": 0.9995012283325195
+        },
+        {
+          "box": [
+            966.0,
+            333.25,
+            994.5,
+            347.0
+          ],
+          "text": "MCB",
+          "confidence": 0.9945815404256185
+        }
+      ],
+      "text": "16A SP MCB"
+    },
+    {
+      "id": "L2",
+      "box": [
+        1109.25,
+        308.75,
+        1138.25,
+        346.75
+      ],
+      "lines": [
+        {
+          "box": [
+            1109.75,
+            308.75,
+            1135.5,
+            322.0
+          ],
+          "text": "16A",
+          "confidence": 0.995629628499349
+        },
+        {
+          "box": [
+            1109.25,
+            321.0,
+            1127.75,
+            333.75
+          ],
+          "text": "SP",
+          "confidence": 0.9979885220527649
+        },
+        {
+          "box": [
+            1110.0,
+            333.75,
+            1138.25,
+            346.75
+          ],
+          "text": "MCB",
+          "confidence": 0.9954494833946228
+        }
+      ],
+      "text": "16A SP MCB"
+    },
+    {
+      "id": "L3",
+      "box": [
+        533.25,
+        309.0,
+        561.75,
+        346.0
+      ],
+      "lines": [
+        {
+          "box": [
+            533.5,
+            309.0,
+            559.0,
+            321.5
+          ],
+          "text": "16A",
+          "confidence": 0.9972068270047506
+        },
+        {
+          "box": [
+            533.25,
+            320.5,
+            551.75,
+            333.25
+          ],
+          "text": "SP",
+          "confidence": 0.9927074611186981
+        },
+        {
+          "box": [
+            534.0,
+            333.5,
+            561.75,
+            346.0
+          ],
+          "text": "MCB",
+          "confidence": 0.995307445526123
+        }
+      ],
+      "text": "16A SP MCB"
+    },
+    {
+      "id": "L4",
+      "box": [
+        676.75,
+        309.0,
+        706.25,
+        347.0
+      ],
+      "lines": [
+        {
+          "box": [
+            677.75,
+            309.0,
+            703.75,
+            322.0
+          ],
+          "text": "16A",
+          "confidence": 0.9983879725138346
+        },
+        {
+          "box": [
+            676.75,
+            320.0,
+            696.25,
+            334.0
+          ],
+          "text": "SP",
+          "confidence": 0.9832302033901215
+        },
+        {
+          "box": [
+            678.25,
+            333.25,
+            706.25,
+            347.0
+          ],
+          "text": "MCB",
+          "confidence": 0.9965874950091044
+        }
+      ],
+      "text": "16A SP MCB"
+    },
+    {
+      "id": "L5",
+      "box": [
+        821.75,
+        309.0,
+        850.5,
+        346.75
+      ],
+      "lines": [
+        {
+          "box": [
+            822.25,
+            309.0,
+            847.5,
+            322.25
+          ],
+          "text": "16A",
+          "confidence": 0.997188131014506
+        },
+        {
+          "box": [
+            821.75,
+            320.75,
+            840.25,
+            333.5
+          ],
+          "text": "SP",
+          "confidence": 0.9978894889354706
+        },
+        {
+          "box": [
+            822.25,
+            333.5,
+            850.5,
+            346.75
+          ],
+          "text": "MCB",
+          "confidence": 0.9947003920873007
+        }
+      ],
+      "text": "16A SP MCB"
+    },
+    {
+      "id": "L6",
+      "box": [
+        1252.75,
+        309.0,
+        1282.0,
+        346.75
+      ],
+      "lines": [
+        {
+          "box": [
+            1253.75,
+            309.0,
+            1279.25,
+            322.0
+          ],
+          "text": "16A",
+          "confidence": 0.9981816013654073
+        },
+        {
+          "box": [
+            1252.75,
+            320.5,
+            1271.75,
+            334.0
+          ],
+          "text": "SP",
+          "confidence": 0.9987367689609528
+        },
+        {
+          "box": [
+            1253.75,
+            333.75,
+            1282.0,
+            346.75
+          ],
+          "text": "MCB",
+          "confidence": 0.9932581981023153
+        }
+      ],
+      "text": "16A SP MCB"
+    },
+    {
+      "id": "L7",
+      "box": [
+        1540.25,
+        309.0,
+        1569.25,
+        347.0
+      ],
+      "lines": [
+        {
+          "box": [
+            1541.0,
+            309.0,
+            1566.25,
+            322.0
+          ],
+          "text": "16A",
+          "confidence": 0.9970208009084066
+        },
+        {
+          "box": [
+            1540.25,
+            320.75,
+            1558.75,
+            333.5
+          ],
+          "text": "SP",
+          "confidence": 0.9989445209503174
+        },
+        {
+          "box": [
+            1541.25,
+            333.5,
+            1569.25,
+            347.0
+          ],
+          "text": "MCB",
+          "confidence": 0.9969806671142578
+        }
+      ],
+      "text": "16A SP MCB"
+    },
+    {
+      "id": "L8",
+      "box": [
+        1396.75,
+        309.25,
+        1426.0,
+        347.0
+      ],
+      "lines": [
+        {
+          "box": [
+            1397.75,
+            309.25,
+            1422.75,
+            322.0
+          ],
+          "text": "16A",
+          "confidence": 0.9980326692263285
+        },
+        {
+          "box": [
+            1396.75,
+            320.5,
+            1415.75,
+            334.0
+          ],
+          "text": "SP",
+          "confidence": 0.9993988871574402
+        },
+        {
+          "box": [
+            1397.75,
+            333.75,
+            1426.0,
+            347.0
+          ],
+          "text": "MCB",
+          "confidence": 0.9367440740267435
+        }
+      ],
+      "text": "16A SP MCB"
+    },
+    {
+      "id": "L9",
+      "box": [
+        237.5,
+        369.0,
+        300.0,
+        406.75
+      ],
+      "lines": [
+        {
+          "box": [
+            237.5,
+            369.0,
+            264.25,
+            381.5
+          ],
+          "text": "63A",
+          "confidence": 0.9984291394551595
+        },
+        {
+          "box": [
+            238.25,
+            381.25,
+            255.25,
+            391.75
+          ],
+          "text": "FP",
+          "confidence": 0.9974707365036011
+        },
+        {
+          "box": [
+            238.25,
+            392.75,
+            300.0,
+            406.75
+          ],
+          "text": "RCCB~O",
+          "confidence": 0.8432870705922445
+        }
+      ],
+      "text": "63A FP RCCB~O"
+    },
+    {
+      "id": "L10",
+      "box": [
+        237.5,
+        498.25,
+        266.25,
+        535.75
+      ],
+      "lines": [
+        {
+          "box": [
+            238.25,
+            498.25,
+            263.75,
+            511.25
+          ],
+          "text": "63A",
+          "confidence": 0.9976842800776163
+        },
+        {
+          "box": [
+            237.5,
+            509.75,
+            254.0,
+            522.25
+          ],
+          "text": "TP",
+          "confidence": 0.999287873506546
+        },
+        {
+          "box": [
+            238.25,
+            523.0,
+            266.25,
+            535.75
+          ],
+          "text": "MCB",
+          "confidence": 0.9979821046193441
+        }
+      ],
+      "text": "63A TP MCB"
+    },
+    {
+      "id": "L11",
+      "box": [
+        1304.0,
+        674.0,
+        1316.0,
+        689.75
+      ],
+      "lines": [
+        {
+          "box": [
+            1304.0,
+            674.0,
+            1316.0,
+            689.75
+          ],
+          "text": "V",
+          "confidence": 0.5251613855361938
+        }
+      ],
+      "text": "V"
+    }
+  ],
+  "crop_bounds": {
+    "B1": [
+      627,
+      267,
+      792,
+      390
+    ],
+    "B2": [
+      916,
+      269,
+      1079,
+      390
+    ],
+    "B3": [
+      1204,
+      267,
+      1367,
+      390
+    ],
+    "B4": [
+      266,
+      455,
+      431,
+      581
+    ],
+    "B5": [
+      1347,
+      265,
+      1512,
+      390
+    ],
+    "B6": [
+      228,
+      457,
+      390,
+      581
+    ],
+    "B7": [
+      1060,
+      267,
+      1223,
+      391
+    ],
+    "B8": [
+      772,
+      268,
+      936,
+      390
+    ],
+    "B9": [
+      483,
+      267,
+      647,
+      391
+    ],
+    "B10": [
+      1490,
+      265,
+      1655,
+      391
+    ],
+    "B11": [
+      188,
+      456,
+      352,
+      580
+    ],
+    "B12": [
+      306,
+      326,
+      468,
+      446
+    ],
+    "B13": [
+      228,
+      324,
+      390,
+      447
+    ],
+    "B14": [
+      268,
+      324,
+      429,
+      447
+    ],
+    "B15": [
+      187,
+      322,
+      351,
+      441
+    ],
+    "B16": [
+      636,
+      590,
+      796,
+      696
+    ],
+    "B17": [
+      1355,
+      591,
+      1516,
+      696
+    ],
+    "B18": [
+      492,
+      590,
+      653,
+      695
+    ],
+    "B19": [
+      1212,
+      590,
+      1372,
+      696
+    ],
+    "B20": [
+      1393,
+      594,
+      1553,
+      698
+    ],
+    "B21": [
+      925,
+      592,
+      1084,
+      696
+    ],
+    "B22": [
+      1249,
+      594,
+      1409,
+      698
+    ],
+    "B23": [
+      781,
+      592,
+      940,
+      696
+    ],
+    "B24": [
+      1068,
+      591,
+      1229,
+      696
+    ],
+    "B25": [
+      1105,
+      593,
+      1265,
+      697
+    ],
+    "B12+B13+B14+B15": [
+      187,
+      322,
+      468,
+      447
+    ],
+    "B4+B6+B11": [
+      188,
+      455,
+      431,
+      581
+    ]
+  },
+  "devices": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        709.9597473144531,
+        303.927978515625,
+        743.4264831542969,
+        353.830078125
+      ],
+      "score": 0.9931426048278809,
+      "id": "B1",
+      "members": [
+        "B1"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 16.0,
+      "poles": "1",
+      "label_ids": [
+        "L4"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "16A SP MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        998.0797119140625,
+        305.337646484375,
+        1030.9276733398438,
+        353.86083984375
+      ],
+      "score": 0.9893268346786499,
+      "id": "B2",
+      "members": [
+        "B2"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 16.0,
+      "poles": "1",
+      "label_ids": [
+        "L1"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "16A SP MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1286.0814819335938,
+        303.6964416503906,
+        1318.496337890625,
+        353.8157043457031
+      ],
+      "score": 0.9881953001022339,
+      "id": "B3",
+      "members": [
+        "B3"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 16.0,
+      "poles": "1",
+      "label_ids": [
+        "L6"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "16A SP MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1429.9754943847656,
+        301.86572265625,
+        1463.2284545898438,
+        353.787109375
+      ],
+      "score": 0.9838207960128784,
+      "id": "B5",
+      "members": [
+        "B5"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 16.0,
+      "poles": "1",
+      "label_ids": [
+        "L8"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "16A SP MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1142.3535766601562,
+        303.8551025390625,
+        1174.9271240234375,
+        354.18048095703125
+      ],
+      "score": 0.9821420907974243,
+      "id": "B7",
+      "members": [
+        "B7"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 16.0,
+      "poles": "1",
+      "label_ids": [
+        "L2"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "16A SP MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        854.3077774047852,
+        304.31683349609375,
+        887.2793045043945,
+        353.89227294921875
+      ],
+      "score": 0.9787842631340027,
+      "id": "B8",
+      "members": [
+        "B8"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 16.0,
+      "poles": "1",
+      "label_ids": [
+        "L5"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "16A SP MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        565.5910339355469,
+        303.9267578125,
+        598.7373962402344,
+        354.0943603515625
+      ],
+      "score": 0.9765475392341614,
+      "id": "B9",
+      "members": [
+        "B9"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 16.0,
+      "poles": "1",
+      "label_ids": [
+        "L3"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "16A SP MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1572.130859375,
+        301.29803466796875,
+        1606.0671997070312,
+        354.17681884765625
+      ],
+      "score": 0.9653868079185486,
+      "id": "B10",
+      "members": [
+        "B10"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 16.0,
+      "poles": "1",
+      "label_ids": [
+        "L7"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "16A SP MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        718.9644775390625,
+        626.7458953857422,
+        747.733154296875,
+        659.2053833007812
+      ],
+      "score": 0.6487265825271606,
+      "id": "B16",
+      "members": [
+        "B16"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [],
+      "explanation": "No legible breaker label in the same feeder region."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1437.963623046875,
+        627.2660217285156,
+        1467.8060302734375,
+        659.7072448730469
+      ],
+      "score": 0.6142498254776001,
+      "id": "B17",
+      "members": [
+        "B17"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [],
+      "explanation": "No legible breaker label in the same feeder region."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        574.4993286132812,
+        626.4890441894531,
+        604.138671875,
+        658.7862854003906
+      ],
+      "score": 0.6138721704483032,
+      "id": "B18",
+      "members": [
+        "B18"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [],
+      "explanation": "No legible breaker label in the same feeder region."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1294.0704650878906,
+        626.9736175537109,
+        1323.8149108886719,
+        659.903076171875
+      ],
+      "score": 0.602360188961029,
+      "id": "B19",
+      "members": [
+        "B19"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [],
+      "explanation": "No legible breaker label in the same feeder region."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1475.1919555664062,
+        630.8236083984375,
+        1504.8348999023438,
+        661.2236328125
+      ],
+      "score": 0.5749915242195129,
+      "id": "B20",
+      "members": [
+        "B20"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [],
+      "explanation": "No legible breaker label in the same feeder region."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1007.500732421875,
+        628.1917114257812,
+        1035.8526611328125,
+        659.5651245117188
+      ],
+      "score": 0.5693392157554626,
+      "id": "B21",
+      "members": [
+        "B21"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [],
+      "explanation": "No legible breaker label in the same feeder region."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1331.351806640625,
+        630.4467315673828,
+        1360.3958129882812,
+        661.6328735351562
+      ],
+      "score": 0.553787112236023,
+      "id": "B22",
+      "members": [
+        "B22"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [],
+      "explanation": "No legible breaker label in the same feeder region."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        863.9390869140625,
+        628.3125610351562,
+        891.7676086425781,
+        659.7637329101562
+      ],
+      "score": 0.5446145534515381,
+      "id": "B23",
+      "members": [
+        "B23"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [],
+      "explanation": "No legible breaker label in the same feeder region."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1150.8402099609375,
+        627.6605377197266,
+        1180.3742065429688,
+        659.240478515625
+      ],
+      "score": 0.516119658946991,
+      "id": "B24",
+      "members": [
+        "B24"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [],
+      "explanation": "No legible breaker label in the same feeder region."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1187.678108215332,
+        629.7840728759766,
+        1216.4524765014648,
+        660.8074951171875
+      ],
+      "score": 0.5031864643096924,
+      "id": "B25",
+      "members": [
+        "B25"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [],
+      "explanation": "No legible breaker label in the same feeder region."
+    },
+    {
+      "id": "B12+B13+B14+B15",
+      "members": [
+        "B12",
+        "B13",
+        "B14",
+        "B15"
+      ],
+      "class_name": "Breaker",
+      "box": [
+        269.99908447265625,
+        358.32769775390625,
+        419.2472915649414,
+        410.4307861328125
+      ],
+      "linkage": "Visible dashed mechanical linkage on the ACP-1 incomer.",
+      "status": "OCR-supported",
+      "subtype": "RCCB",
+      "current_a": 63.0,
+      "poles": "4",
+      "label_ids": [
+        "L9"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height. Visible dashed mechanical linkage on the ACP-1 incomer.",
+      "raw_label": "63A FP RCCB~O"
+    },
+    {
+      "id": "B4+B6+B11",
+      "members": [
+        "B4",
+        "B6",
+        "B11"
+      ],
+      "class_name": "Breaker",
+      "box": [
+        270.292236328125,
+        491.4528350830078,
+        382.55767822265625,
+        544.7238006591797
+      ],
+      "linkage": "Visible dashed mechanical linkage on the ACP-1 incomer.",
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 63.0,
+      "poles": "3",
+      "label_ids": [
+        "L10"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height. Visible dashed mechanical linkage on the ACP-1 incomer.",
+      "raw_label": "63A TP MCB"
+    }
+  ],
+  "overlay_file": "yolo-ocr-c086a72276881f61ec3520e4.png",
+  "runtime_measurement": {
+    "total_seconds": 44.069,
+    "yolo_seconds": 17.412,
+    "ocr_seconds": 26.657,
+    "kind": "local_replay",
+    "runs": 1,
+    "includes": "YOLO process and model startup, OCR startup, text recognition, matching, and overlay generation"
+  }
+}

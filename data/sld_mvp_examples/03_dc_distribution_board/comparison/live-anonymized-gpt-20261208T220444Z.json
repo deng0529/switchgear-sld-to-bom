@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "drawing_id": "example-03",
+  "document_number": "example-03",
+  "source_sha256": "18e179d4aa4ace676a4110af6793b0d1c4702204a2949d893eb6cf679428c50e",
+  "page": 1,
+  "render_sha256": "efaee7f2ea918f13c312de9410eade80070183d92bb511bfea1f98bfde8a80c6",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 0
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "Anonymized PDF circuit crop (2×)",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Identify the circuit breakers and functional fuse groups actually drawn\nin the supplied single-line diagram. Inspect the circuit systematically:\ntrace each busbar branch from left to right, including incoming, outgoing,\nbattery, metering, relay, indication and voltage-transformer branches\nwhere present. Make a second pass for small fuse symbols on auxiliary\nbranches and for repeated feeders that may have been skipped.\n\nReturn one record per physical breaker shown or functional fuse group.\nCount mechanically linked poles as one breaker. Exclude load-break\nswitches, disconnectors, line-end marks and schedule-only entries.\nDistinguish a drawn spare breaker from a spare position with no breaker.\nTreat a single standalone fuse as a group of one where the symbol clearly\nshows one element. Record the element count only when explicit labels\nor separately visible elements establish it.\n\nFor every record, identify the symbol location and give the visible\nevidence for its class, tag and rating. Read each rating from its own\nlinked text. Use null for unreadable or ambiguous fields. Do not infer\nidentical ratings just because feeder symbols repeat. Return the existing\ndetections JSON schema, with an optional evidence field if supported.\nReturn a bounding box only where you can locate the device reliably.\n\nReturn only a JSON object with a detections array. Each record has\nclass_name (Breaker or Fuse group), abbreviation, full_name, rating_a\n(numeric amperes), tag, location (plain English), fuse_elements (positive\ninteger or null), and optional evidence (plain English). If present, box\nis [left,top,right,bottom] on a 0–1000 grid relative to the supplied image,\nwith origin at its top-left.",
+    "variant": "C",
+    "image_bounds_xyxy": [
+      205,
+      93,
+      1630,
+      673
+    ],
+    "input_size_px": [
+      2850,
+      1160
+    ],
+    "render_scale_relative": 2,
+    "render_pipeline": "canonical-png-or-pdfium-rerender-v1"
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796767502,
+    "created_at": 1796767487,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0bbd1635c4c6daec016b187eff22f487d2a942e210e1f9956b",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Far left outgoing vertical feeder from the top busbar (leftmost breaker symbol on first drop)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label text '100A DP MCCB' adjacent.\",\n      \"box\": [20, 335, 135, 575]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Second vertical feeder from left from the top busbar (breaker above the battery connection branch with shunt ammeter nearby)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label text '100A DP MCCB' adjacent.\",\n      \"box\": [170, 335, 300, 590]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Third vertical feeder from left from the top busbar (next breaker to the right of the shunt/ammeter branch)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label text '100A DP MCCB' adjacent.\",\n      \"box\": [340, 345, 465, 585]\n    },\n    {\n      \"class_name\": \"Fuse group\",\n      \"abbreviation\": null,\n      \"full_name\": \"Fuse (single element)\",\n      \"rating_a\": null,\n      \"tag\": null,\n      \"location\": \"Auxiliary/metering branch near left-center: small rectangular fuse symbol above the 'SWITCH' block feeding the voltmeter/relay circuit\",\n      \"fuse_elements\": 1,\n      \"evidence\": \"Small inline fuse symbol shown above the 'SWITCH' label; no readable amp rating linked to the fuse.\",\n      \"box\": [507, 175, 528, 275]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"First outgoing feeder to the right of the 100A loadbreak switch section (leftmost of the repeated 32A feeders)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label text '32A DPDC MCB' adjacent.\",\n      \"box\": [740, 260, 835, 445]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Second 32A outgoing feeder from the top busbar (second repeated 32A breaker to the right)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label text '32A DPDC MCB' adjacent.\",\n      \"box\": [850, 260, 945, 445]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Third 32A outgoing feeder from the top busbar (third repeated 32A breaker to the right)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label text '32A DPDC MCB' adjacent.\",\n      \"box\": [975, 260, 1000, 445]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Fourth 32A outgoing feeder from the top busbar (next repeated 32A breaker further right)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label text '32A DPDC MCB' adjacent.\",\n      \"box\": [1000, 260, 1000, 445]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Fifth 32A outgoing feeder from the top busbar (next repeated 32A breaker further right)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label text '32A DPDC MCB' adjacent.\",\n      \"box\": [1000, 260, 1000, 445]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Sixth 32A outgoing feeder from the top busbar (next repeated 32A breaker further right)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label text '32A DPDC MCB' adjacent.\",\n      \"box\": [1000, 260, 1000, 445]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Seventh 32A outgoing feeder from the top busbar (rightmost repeated 32A breaker shown)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label text '32A DPDC MCB' adjacent.\",\n      \"box\": [1000, 260, 1000, 445]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0bbd1635c4c6daec016b187efffa9087d2a4cdc55ed5dbc675",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2425,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1536
+      },
+      "output_tokens": 1358,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3783
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        233.5,
+        287.3,
+        397.375,
+        426.5
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Far left outgoing vertical feeder from the top busbar (leftmost breaker symbol on first drop)",
+      "evidence": "Breaker symbol with label text '100A DP MCCB' adjacent."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        447.25,
+        287.3,
+        632.5,
+        435.2
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Second vertical feeder from left from the top busbar (breaker above the battery connection branch with shunt ammeter nearby)",
+      "evidence": "Breaker symbol with label text '100A DP MCCB' adjacent."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        689.5,
+        293.1,
+        867.625,
+        432.3
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Third vertical feeder from left from the top busbar (next breaker to the right of the shunt/ammeter branch)",
+      "evidence": "Breaker symbol with label text '100A DP MCCB' adjacent."
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        927.475,
+        194.5,
+        957.4,
+        252.5
+      ],
+      "rating_a": null,
+      "fuse_elements": 1,
+      "abbreviation": null,
+      "full_name": "Fuse (single element)",
+      "tag": null,
+      "location": "Auxiliary/metering branch near left-center: small rectangular fuse symbol above the 'SWITCH' block feeding the voltmeter/relay circuit",
+      "evidence": "Small inline fuse symbol shown above the 'SWITCH' label; no readable amp rating linked to the fuse."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1259.5,
+        243.8,
+        1394.875,
+        351.1
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "First outgoing feeder to the right of the 100A loadbreak switch section (leftmost of the repeated 32A feeders)",
+      "evidence": "Breaker symbol with label text '32A DPDC MCB' adjacent."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1416.25,
+        243.8,
+        1551.625,
+        351.1
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Second 32A outgoing feeder from the top busbar (second repeated 32A breaker to the right)",
+      "evidence": "Breaker symbol with label text '32A DPDC MCB' adjacent."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1594.375,
+        243.8,
+        1630.0,
+        351.1
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Third 32A outgoing feeder from the top busbar (third repeated 32A breaker to the right)",
+      "evidence": "Breaker symbol with label text '32A DPDC MCB' adjacent."
+    },
+    {
+      "class_name": "Breaker",
+      "box": null,
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Fourth 32A outgoing feeder from the top busbar (next repeated 32A breaker further right)",
+      "evidence": "Breaker symbol with label text '32A DPDC MCB' adjacent."
+    },
+    {
+      "class_name": "Breaker",
+      "box": null,
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Fifth 32A outgoing feeder from the top busbar (next repeated 32A breaker further right)",
+      "evidence": "Breaker symbol with label text '32A DPDC MCB' adjacent."
+    },
+    {
+      "class_name": "Breaker",
+      "box": null,
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Sixth 32A outgoing feeder from the top busbar (next repeated 32A breaker further right)",
+      "evidence": "Breaker symbol with label text '32A DPDC MCB' adjacent."
+    },
+    {
+      "class_name": "Breaker",
+      "box": null,
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Seventh 32A outgoing feeder from the top busbar (rightmost repeated 32A breaker shown)",
+      "evidence": "Breaker symbol with label text '32A DPDC MCB' adjacent."
+    }
+  ],
+  "grouped_rows": [
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCCB",
+      "Full name": "Moulded Case Circuit Breaker",
+      "Rating": "100 A",
+      "Count": 3,
+      "Where to look": "Far left outgoing vertical feeder from the top busbar (leftmost breaker symbol on first drop) · Box 1 [234, 287, 397, 426] · Second vertical feeder from left from the top busbar (breaker above the battery connection branch with shunt ammeter nearby) · Box 2 [447, 287, 632, 435] · Third vertical feeder from left from the top busbar (next breaker to the right of the shunt/ammeter branch) · Box 3 [690, 293, 868, 432]"
+    },
+    {
+      "Device": "Fuse group",
+      "Abbreviation": "Not extracted",
+      "Full name": "Fuse (single element)",
+      "Rating": "Not extracted",
+      "Count": 1,
+      "Where to look": "Auxiliary/metering branch near left-center: small rectangular fuse symbol above the 'SWITCH' block feeding the voltmeter/relay circuit · Box 4 [927, 194, 957, 252]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCB",
+      "Full name": "Miniature Circuit Breaker",
+      "Rating": "32 A",
+      "Count": 7,
+      "Where to look": "First outgoing feeder to the right of the 100A loadbreak switch section (leftmost of the repeated 32A feeders) · Box 5 [1260, 244, 1395, 351] · Second 32A outgoing feeder from the top busbar (second repeated 32A breaker to the right) · Box 6 [1416, 244, 1552, 351] · Third 32A outgoing feeder from the top busbar (third repeated 32A breaker to the right) · Box 7 [1594, 244, 1630, 351] · Fourth 32A outgoing feeder from the top busbar (next repeated 32A breaker further right) · Fifth 32A outgoing feeder from the top busbar (next repeated 32A breaker further right) · Sixth 32A outgoing feeder from the top busbar (next repeated 32A breaker further right) · Seventh 32A outgoing feeder from the top busbar (rightmost repeated 32A breaker shown)"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2425,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1536
+    },
+    "output_tokens": 1358,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3783
+  },
+  "api_latency_seconds": 17.726,
+  "input_sha256": "9366a526d01ed88119678f6a72095be06cb1a93af5e8a7adab14ac12e56dc752",
+  "tiles": [
+    [
+      205,
+      93,
+      1630,
+      673
+    ]
+  ],
+  "status": "Completed",
+  "run_origin": "fresh_openai_api",
+  "started_utc": "20261208T220444Z",
+  "seconds": 17.91
+}

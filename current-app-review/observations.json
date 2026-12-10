@@ -1,0 +1,2099 @@
+[
+  {
+    "name": "01-project-overview-default",
+    "seconds": 0.94,
+    "height": 768,
+    "text": "Project Overview\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nExploratory study objectives\n\nLocate devices and read their labels.\nCompare extraction methods and check the results against technical requirements.\nPresent source evidence for estimator review before draft BOM preparation.\n\nSelected examples · 415 V Main Switchboard · Indoor Lighting Panel · 250 V DC Distribution Board",
+    "headings": [
+      "Project Overview"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "01-project-overview-strategy",
+    "seconds": null,
+    "height": 1102,
+    "text": "Project Overview\nkeyboard_arrow_down\n\nFuture Project Strategy\n\nStrategic Focus · Business Rationale Technical Approach Trustworthiness Adoption\n\nProject Objectives\n\nAutomated SLD and specification interpretation.\nTrustworthy BOM and quotation generation.\nReduced estimation time and engineering effort.\nSustainable and reusable industrial AI capabilities.\nExplore wider AI applications across engineering, manufacturing and asset maintenance.\n\nKey Challenges\n\nDiverse and complex engineering documents.\nAccurate symbol, attribute and topology recognition.\nConflicting evidence, uncertainty and engineering constraints.\nCybersecurity, system integration and user adoption.\n\nStrategic Direction\n\nSLD-to-BOM → Reusable AI Capabilities → Wider AI Adoption\n\nExploratory study objectives\n\nLocate devices and read their labels.\nCompare extraction methods and check the results against technical requirements.\nPresent source evidence for estimator review before draft BOM preparation.\n\nSelected examples · 415 V Main Switchboard · Indoor Lighting Panel · 250 V DC Distribution Board",
+    "headings": [
+      "Project Overview"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_down\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": true
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "02-data-exploration-default",
+    "seconds": 0.03,
+    "height": 883,
+    "text": "Data Exploration\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nExploratory Data Engineering\n\nData Sources\nThree selected engineering examples.\nSLDs · Specifications · Domain Rules\n\nData Protection\nDemo sheets retain the circuit area and omit source margins with company identifiers, title blocks and stamps.\nAnonymisation · Confidentiality\n\nData Preparation & Storage\nCrop and rebuild the first sheets, then separate document files from structured data.\nCloudflare R2 — Raw Documents (anonymised PDFs) · Turso — Structured Records\n\nSecure Access\nCredential-based authentication using application secrets kept outside the UI.\nR2 Access Keys · Turso Auth Tokens",
+    "headings": [
+      "Data Exploration",
+      "Exploratory Data Engineering"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "Please select the engineering example",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "02-data-exploration-strategy",
+    "seconds": null,
+    "height": 1273,
+    "text": "Data Exploration\nkeyboard_arrow_down\n\nFuture Project Strategy\n\nStrategic Focus · Technical Approach Stakeholder Engagement Trustworthiness Accuracy\n\nData Diversity & Complexity · Build representative DWG, DXF, vector/scanned PDF and image datasets.\nAutomated Data Preparation · Test deskewing, denoising, contrast, adaptive thresholding and tiling.\nGround Truth & Data Quality · Validate symbols, attributes, linked labels, connectivity and BOMs.\nDomain Knowledge & Rules · Version engineering constraints and acceptance criteria.\nScalable Data Architecture · Link document versions and structured evidence with stable IDs and checksums.\nData Governance & Cybersecurity · Plan least privilege, RBAC, encryption, secrets management, credential rotation and audit logging.\n\nAcquire → Classify → Preprocess → Annotate → Validate → Store\n\nCo-design datasets, annotation standards and validation criteria with estimators and electrical engineers.\n\nReliable AI starts with reliable, secure and representative engineering data.\n\nExploratory Data Engineering\n\nData Sources\nThree selected engineering examples.\nSLDs · Specifications · Domain Rules\n\nData Protection\nDemo sheets retain the circuit area and omit source margins with company identifiers, title blocks and stamps.\nAnonymisation · Confidentiality\n\nData Preparation & Storage\nCrop and rebuild the first sheets, then separate document files from structured data.\nCloudflare R2 — Raw Documents (anonymised PDFs) · Turso — Structured Records\n\nSecure Access\nCredential-based authentication using application secrets kept outside the UI.\nR2 Access Keys · Turso Auth Tokens",
+    "headings": [
+      "Data Exploration",
+      "Exploratory Data Engineering"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_down\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": true
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "Please select the engineering example",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "03-technical-approach-default",
+    "seconds": 0.28,
+    "height": 1208,
+    "text": "Technical Approach\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nRun all four methods\n\nInitial Technical Exploration\n\nExploratory experiments to understand the problem, assess existing AI capabilities and inform future research.\n\nMethods Investigated\n\nGPT Vision\nMultimodal understanding\n\nFine-tuned YOLO\nElectrical symbol detection\n\nFine-tuned YOLO + RapidOCR\nSymbol and label extraction\n\nTuned Grounding DINO\nPrompt-based object detection\n\nExperimental Focus\n\nCircuit breaker detection and localisation\nBreaker type, rated current and label association\nDetailed quantitative comparison of GPT Vision vs. YOLO + OCR\nBenchmarking against manually verified references\nIdentification of limitations and research opportunities",
+    "headings": [
+      "Technical Approach",
+      "",
+      "",
+      "Initial Technical Exploration"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "SLD example",
+        "value": "Select an SLD example",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Run all four methods",
+        "value": "",
+        "disabled": true,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "03-technical-approach-strategy",
+    "seconds": null,
+    "height": 1550,
+    "text": "Technical Approach\nkeyboard_arrow_down\n\nFuture Project Strategy\n\nResearch-driven Technical Innovation\n\nTechnical Approach Stakeholder Engagement Accuracy Trustworthiness\n\nFuture Development\nResearch & Academic Collaboration · Track emerging AI and academic research. Work with university and industry supervisors.\nAdvanced Vision & Document Understanding · Investigate VLMs (GPT Vision, Gemini), detectors (YOLO, DETR, Grounding DINO) and OCR (CRNN, TrOCR, PaddleOCR).\nComplex Drawing & Topology Understanding · Extend to diverse symbols, CAD and vector parsing, symbol–label association and graph-based connectivity.\nModel Optimisation & Benchmarking · Test fine-tuning, transfer learning, active learning and hyperparameter optimisation against systematic benchmarks.\nSecure & Model-agnostic AI Architecture · Combine interchangeable methods and protect customer data with approved enterprise APIs, redaction and controlled access.\n\nRun all four methods\n\nInitial Technical Exploration\n\nExploratory experiments to understand the problem, assess existing AI capabilities and inform future research.\n\nMethods Investigated\n\nGPT Vision\nMultimodal understanding\n\nFine-tuned YOLO\nElectrical symbol detection\n\nFine-tuned YOLO + RapidOCR\nSymbol and label extraction\n\nTuned Grounding DINO\nPrompt-based object detection\n\nExperimental Focus\n\nCircuit breaker detection and localisation\nBreaker type, rated current and label association\nDetailed quantitative comparison of GPT Vision vs. YOLO + OCR\nBenchmarking against manually verified references\nIdentification of limitations and research opportunities",
+    "headings": [
+      "Technical Approach",
+      "Research-driven Technical Innovation",
+      "Future Development",
+      "Initial Technical Exploration"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_down\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": true
+      },
+      {
+        "type": "INPUT",
+        "label": "SLD example",
+        "value": "Select an SLD example",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Run all four methods",
+        "value": "",
+        "disabled": true,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "04-evidence-validation-default",
+    "seconds": 0.28,
+    "height": 902,
+    "text": "Evidence & Validation\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nInitial Evidence Validation\n\nEvidence-based verification and human review before BOM generation.\n\nEvidence Traceability · Inspect the drawing symbol and linked label where available.\nCross-document Validation · Compare extracted breaker type and current with the technical specification.\nDomain Rule Validation · Use Python checks to assess location, label evidence and rated current.\nDiscrepancy & Uncertainty Flagging · Highlight conflicts, missing evidence and unmatched candidates.\nHuman-in-the-loop Review · The estimator selects an extraction source, records notes and flags issues.\nControlled BOM Generation · Only confirmed breakers proceed to the draft BOM.",
+    "headings": [
+      "Evidence & Validation",
+      "",
+      "",
+      "Initial Evidence Validation"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "Select an engineering example",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "04-evidence-validation-strategy",
+    "seconds": null,
+    "height": 1270,
+    "text": "Evidence & Validation\nkeyboard_arrow_down\n\nFuture Project Strategy\n\nTrustworthy AI & Explainable Decision-making\n\nTechnical Approach Accuracy Trustworthiness Stakeholder Engagement Adoption\n\nFuture Development\nConfidence Calibration & Uncertainty · Calibrate confidence against engineer-validated ground truth and set thresholds for review.\nEngineering Knowledge & Rule Base · Work with electrical engineers and estimators to version engineering constraints and acceptance criteria.\nEvidence Fusion & Explainable Reasoning · Investigate Evidential Reasoning (ER) and Belief Rule Base (BRB) to combine evidence, encode expert knowledge and explain uncertainty. Mandatory safety rules remain binding.\nCross-document Validation & AI Assurance · Detect contradictions, missing attributes and unsupported claims. Test accuracy, robustness and failure modes.\nHuman Oversight, AI Safety & Cybersecurity · Design risk-based review, secure approvals, role-based access and auditable decision records.\nInitial Evidence Validation\n\nEvidence-based verification and human review before BOM generation.\n\nEvidence Traceability · Inspect the drawing symbol and linked label where available.\nCross-document Validation · Compare extracted breaker type and current with the technical specification.\nDomain Rule Validation · Use Python checks to assess location, label evidence and rated current.\nDiscrepancy & Uncertainty Flagging · Highlight conflicts, missing evidence and unmatched candidates.\nHuman-in-the-loop Review · The estimator selects an extraction source, records notes and flags issues.\nControlled BOM Generation · Only confirmed breakers proceed to the draft BOM.",
+    "headings": [
+      "Evidence & Validation",
+      "Trustworthy AI & Explainable Decision-making",
+      "Future Development",
+      "Initial Evidence Validation"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_down\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": true
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "Select an engineering example",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "05-bom-quotation-engineering-default",
+    "seconds": 0.27,
+    "height": 873,
+    "text": "BOM & Quotation Engineering\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nInitial BOM & Quotation Automation\n\nTransform validated engineering information into structured BOMs and draft quotations.\n\nValidated Engineering Inputs · Use estimator-confirmed breakers or a labelled, manually verified demo reference.\nPython-based Matching · Match equipment to catalogue entries by type, current, poles and protection rating.\nPrice List Integration · Apply illustrative unit prices and flag missing or provisional matches.\nAutomated BOM Generation · List equipment, quantities and source evidence.\nDraft Quotation · Calculate line costs and estimate the total for human review.",
+    "headings": [
+      "BOM & Quotation Engineering",
+      "",
+      "Initial BOM & Quotation Automation"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "Select an engineering example",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "05-bom-quotation-engineering-strategy",
+    "seconds": null,
+    "height": 1205,
+    "text": "BOM & Quotation Engineering\nkeyboard_arrow_down\n\nFuture Project Strategy\n\nEngineering Intelligence & Business Value\n\nBusiness Rationale Technical Approach Accuracy Trustworthiness Stakeholder Engagement Adoption\n\nIntelligent Product Matching · Link approved catalogues and versioned prices to engineering attributes. Flag stale prices, gaps and incompatible options.\nConstraint-based Configuration & Optimisation · Where multiple feasible configurations compete, investigate MILP, constraint programming and multi-objective optimisation. Enforce electrical safety and compatibility before ranking options.\nDynamic Costing & Commercial Intelligence · Include supplier prices, stock, lead times, labour, overheads and margins in reproducible calculations.\nTrustworthy & Secure Quotation · Trace each line to validated evidence. Protect customer files and price lists with role-based access, audit trails and human approval before release. UK NCSC secure AI guidance\nBusiness Integration & Adoption · Co-design with estimators, engineers and procurement. Integrate with ERP and measure estimating time, quote quality and adoption.\nInitial BOM & Quotation Automation\n\nTransform validated engineering information into structured BOMs and draft quotations.\n\nValidated Engineering Inputs · Use estimator-confirmed breakers or a labelled, manually verified demo reference.\nPython-based Matching · Match equipment to catalogue entries by type, current, poles and protection rating.\nPrice List Integration · Apply illustrative unit prices and flag missing or provisional matches.\nAutomated BOM Generation · List equipment, quantities and source evidence.\nDraft Quotation · Calculate line costs and estimate the total for human review.",
+    "headings": [
+      "BOM & Quotation Engineering",
+      "Engineering Intelligence & Business Value",
+      "Initial BOM & Quotation Automation"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_down\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": true
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "Select an engineering example",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "06-roadmap-adoption-default",
+    "seconds": 0.02,
+    "height": 1324,
+    "text": "Roadmap & Adoption\n36-month implementation roadmap\n\nProposed plan, subject to discovery and stakeholder agreement. Release value through staged milestones.\n\nDeliver early value. Transfer knowledge. Build sustainable AI capability.\n\nYear 1 · Discover, Develop & Validate\nBaseline, data, benchmarks and shadow pilot\nValidated pilot prototype\n\nYear 2 · Industrialise & Integrate\nMultimodal AI, product data and controlled integration\nControlled operational AI system\n\nYear 3 · Scale, Embed & Sustain\nExtend coverage, monitor and hand over\nSustainable internal AI capability\n\nKnowledge Transfer & Adoption\nCo-design & Early Engagement · Involve estimators and engineers throughout development.\nIncremental Deployment · Introduce AI through controlled pilots and existing workflows.\nTraining & Knowledge Transfer · Provide practical training, documentation and knowledge sharing.\nFeedback & Continuous Improvement · Capture user feedback and refine the system.\nLong-term Ownership · Build internal AI capability to maintain the solution and develop future applications.\n\nThe KTP should deliver a practical AI solution and leave R&B Switchgear able to own and develop it.",
+    "headings": [
+      "Roadmap & Adoption",
+      "36-month implementation roadmap",
+      "Knowledge Transfer & Adoption"
+    ],
+    "controls": [
+      {
+        "type": "BUTTON",
+        "label": "Download as PNG: Proposed work through month 36. Safety and knowledge transfer run throughout, with an early pilot in year one.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Proposed work through month 36. Safety and knowledge transfer run throughout, with an early pilot in year one.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 1
+  },
+  {
+    "name": "07-success-measures-default",
+    "seconds": 0.03,
+    "height": 1509,
+    "text": "Success Measures\nProject Success Measures\n\nBaseline → Agreed Targets → Pilot Evaluation → Business Impact\n\nTechnical Accuracy · Measure symbol and attribute extraction, BOM completeness and quotation accuracy with precision, recall, F1, field accuracy and BOM error rate.\nOperational Efficiency · Track estimation time saved per quote, rework rate and turnaround time.\nBusiness Value · Track annual capacity value, realised cash savings and ROI separately.\nTrustworthiness, Safety & Cybersecurity · Check critical errors, confidence calibration, evidence traceability, auditability and security. Mandatory engineering safety requirements are acceptance gates.\nUser Adoption · Measure usage, estimator acceptance and user satisfaction.\nKnowledge Transfer & Sustainability · Record training completion, demonstrated staff capability and technical handover.\n\nEstablish baselines and agree measurable acceptance criteria with academic and industrial supervisors.\n\nBusiness Value Calculator\n\nIllustrative assumptions only — not actual R&B Switchgear business data.\n\nQuotes per month\n\nManual hours per quote\n\nAI-assisted hours including review\n\nEngineering cost (£/hour)\n\nAnnual AI operating cost (£)\n\nAI adoption rate (%)\n\nAnnual assisted quotes\n\n1,200\n\nTime reduction per quote\n\n50%\n\nAnnual engineering hours released\n\n3,000\n\nAnnual Engineering Capacity Value\n\n£120,000\n\nNet Annual Capacity Value\n\n£100,000\n\nAnnual Capacity Value − AI Operating Cost = Net Annual Capacity Value\n\n£120,000 − £20,000 = £100,000\n\nCapacity value does not necessarily represent direct cash savings. Initial investment is excluded.\n\nInitial investment (£, optional for payback)",
+    "headings": [
+      "Success Measures",
+      "Project Success Measures",
+      "Business Value Calculator"
+    ],
+    "controls": [
+      {
+        "type": "INPUT",
+        "label": "Quotes per month",
+        "value": "100",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "Manual hours per quote",
+        "value": "5.00",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "AI-assisted hours including review",
+        "value": "2.50",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering cost (£/hour)",
+        "value": "40.00",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "Annual AI operating cost (£)",
+        "value": "20000",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "AI adoption rate (%)",
+        "value": "100",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": true,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "Initial investment (£, optional for payback)",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": true,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": true,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "08-relevant-experience-default",
+    "seconds": 0.27,
+    "height": 994,
+    "text": "Relevant Experience & Project Portfolio\n\nPrevious project\n\nProject 1 / 6\n\nNext project\n\nBattery Voltage & Health Modelling\n\nBattery R&D AI Platform · independent research prototype\n\nKey Technologies\n\nPredictive modelling · Neural networks · Physics-guided machine learning · Battery time series\n\nRelevance to the 36-month R&B Switchgear KTP\n\nApplies machine learning to engineering measurements. The same model comparison and validation skills support learning from R&B’s technical datasets.",
+    "headings": [
+      "Relevant Experience & Project Portfolio",
+      "Battery Voltage & Health Modelling"
+    ],
+    "controls": [
+      {
+        "type": "BUTTON",
+        "label": "Previous project",
+        "value": "",
+        "disabled": true,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Next project",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Battery R&D platform showing model inputs and time-series predictions.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [
+      {
+        "alt": "Battery R&D platform showing model inputs and time-series predictions.",
+        "loaded": true
+      }
+    ],
+    "charts": 0
+  },
+  {
+    "name": "08-relevant-experience-project-2",
+    "seconds": 0.25,
+    "height": 1099,
+    "text": "Relevant Experience & Project Portfolio\n\nPrevious project\n\nProject 2 / 6\n\nNext project\n\nBatteryFlex · Energy Flexibility Optimisation\n\nDistributed battery dispatch · independent engineering prototype\n\nKey Technologies\n\nPython · SciPy MILP · Model Predictive Control · Rule-based control · Time-series data\n\nRelevance to the 36-month R&B Switchgear KTP\n\nCompares optimisation and rule-based methods under operating constraints. This informs future equipment configuration within electrical limits.",
+    "headings": [
+      "Relevant Experience & Project Portfolio",
+      "BatteryFlex · Energy Flexibility Optimisation"
+    ],
+    "controls": [
+      {
+        "type": "BUTTON",
+        "label": "Previous project",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Next project",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: BatteryFlex walkthrough showing dispatch architecture and historical experiment results.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [
+      {
+        "alt": "BatteryFlex walkthrough showing dispatch architecture and historical experiment results.",
+        "loaded": true
+      }
+    ],
+    "charts": 0
+  },
+  {
+    "name": "08-relevant-experience-project-3",
+    "seconds": 0.25,
+    "height": 1099,
+    "text": "Relevant Experience & Project Portfolio\n\nPrevious project\n\nProject 3 / 6\n\nNext project\n\nFermentation Analytics · Ethanol Monitoring\n\nSpectral calibration and process forecasting · independent research prototype\n\nKey Technologies\n\nPython · scikit-learn · Spectral preprocessing · PLS and RBF SVR · Ridge forecasting\n\nRelevance to the 36-month R&B Switchgear KTP\n\nShows how to prepare complex sensor data, validate models on held-out samples and integrate predictions into a monitoring workflow.",
+    "headings": [
+      "Relevant Experience & Project Portfolio",
+      "Fermentation Analytics · Ethanol Monitoring"
+    ],
+    "controls": [
+      {
+        "type": "BUTTON",
+        "label": "Previous project",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Next project",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Fermentation Analytics walkthrough showing near-infrared spectra and data exploration.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [
+      {
+        "alt": "Fermentation Analytics walkthrough showing near-infrared spectra and data exploration.",
+        "loaded": true
+      }
+    ],
+    "charts": 0
+  },
+  {
+    "name": "08-relevant-experience-project-4",
+    "seconds": 0.25,
+    "height": 1158,
+    "text": "Relevant Experience & Project Portfolio\n\nPrevious project\n\nProject 4 / 6\n\nNext project\n\nEvidence-Grounded Company Risk Intelligence\n\nIndependent prototype · public company filings\n\nKey Technologies\n\nCompanies House and OpenAI APIs · LLM extraction · Evidential Reasoning · Cloudflare R2 · Turso · Streamlit deployment\n\nRelevance to the 36-month R&B Switchgear KTP\n\nConnects document ingestion, structured evidence, explainable results and deployment. The approach supports traceable extraction and system integration at R&B.",
+    "headings": [
+      "Relevant Experience & Project Portfolio",
+      "Evidence-Grounded Company Risk Intelligence"
+    ],
+    "controls": [
+      {
+        "type": "BUTTON",
+        "label": "Previous project",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Next project",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Company Risk walkthrough showing the published assessment dashboard and its evidence trail.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [
+      {
+        "alt": "Company Risk walkthrough showing the published assessment dashboard and its evidence trail.",
+        "loaded": true
+      }
+    ],
+    "charts": 0
+  },
+  {
+    "name": "08-relevant-experience-project-5",
+    "seconds": 0.25,
+    "height": 1085,
+    "text": "Relevant Experience & Project Portfolio\n\nPrevious project\n\nProject 5 / 6\n\nNext project\n\nSmart Claim · Liability Decision Support\n\nKennedys IQ · published decision-tree excerpt\n\nKey Technologies\n\nInformation extraction · Decision trees · Evidential Reasoning · Dash\n\nRelevance to the 36-month R&B Switchgear KTP\n\nShows how document-derived evidence can feed an interpretable decision that a reviewer can check. Relevant to reviewing OCR and extraction outputs before BOM approval.",
+    "headings": [
+      "Relevant Experience & Project Portfolio",
+      "Smart Claim · Liability Decision Support"
+    ],
+    "controls": [
+      {
+        "type": "BUTTON",
+        "label": "Previous project",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Next project",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Public Smart Claim decision-tree demonstration, focused on the model visualisation.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [
+      {
+        "alt": "Public Smart Claim decision-tree demonstration, focused on the model visualisation.",
+        "loaded": true
+      }
+    ],
+    "charts": 0
+  },
+  {
+    "name": "08-relevant-experience-project-6",
+    "seconds": 0.25,
+    "height": 1085,
+    "text": "Relevant Experience & Project Portfolio\n\nPrevious project\n\nProject 6 / 6\n\nNext project\n\nESG & Reputation Risk Monitoring\n\nKennedys IQ · published chart excerpt\n\nKey Technologies\n\nGPT-assisted extraction · Structured risk indicators · Evidential Reasoning · Belief Rule Base\n\nRelevance to the 36-month R&B Switchgear KTP\n\nCombines multiple evidence sources and makes individual factors visible for review. Relevant to explainability and uncertainty in engineering validation.",
+    "headings": [
+      "Relevant Experience & Project Portfolio",
+      "ESG & Reputation Risk Monitoring"
+    ],
+    "controls": [
+      {
+        "type": "BUTTON",
+        "label": "Previous project",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Next project",
+        "value": "",
+        "disabled": true,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Published reputation risk walkthrough showing the overall and category-level risk charts.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [
+      {
+        "alt": "Published reputation risk walkthrough showing the overall and category-level risk charts.",
+        "loaded": true
+      }
+    ],
+    "charts": 0
+  },
+  {
+    "name": "09-main-switchboard-data",
+    "seconds": 1.81,
+    "height": 1120,
+    "text": "Data Exploration\nkeyboard_arrow_right\n\nFuture Project Strategy\n\n415 V Main Switchboard\n\nAC switchboard with two incomers, a bus coupler and outgoing feeders.\n\nAnonymized SLD\n\nAnonymized sheet 1 of 1 · Loaded from R2\n\nDownload anonymized SLD PDF\n\nTechnical Specification\n\nRequirements for the example. The verified SLD counts record what is drawn.\n\nFeeder or device\n\n\t\n\nBreaker type\n\n\t\n\nCurrent\n\n\t\n\nPoles\n\n\t\n\nSource\n\n\n\n\nIncomer 1, incomer 2 and bus coupler\n\n\t\n\nACB\n\n\t\n\n630 A\n\n\t\n\n3P\n\n\t\n\nBOM sheet 6, A1\n\n\n\n\nOutgoing feeders 1F1 / 1F2 on both sheets\n\n\t\n\nMCCB\n\n\t\n\n250 A\n\n\t\n\n4P\n\n\t\n\nBOM sheet 6, C1\n\n\n\n\nOutgoing feeders 1F3 on both sheets and 1F4 on sheet 4\n\n\t\n\nMCCB\n\n\t\n\n63 A\n\n\t\n\n4P\n\n\t\n\nBOM sheet 6, C3\n\nValidation Rules\n\nCheck\n\n\t\n\nRule\n\n\n\n\nAssembly count\n\n\t\n\nCount a visibly linked multipole breaker once.\n\n\n\n\nFeeder and label\n\n\t\n\nMatch each breaker and its rating to its own feeder or device tag.\n\n\n\n\nRating\n\n\t\n\nCheck the linked current against the specification. Keep busbar voltage separate.\n\n\n\n\nReview\n\n\t\n\nSend missing labels, uncertain matches and rating conflicts for estimator review.",
+    "headings": [
+      "Data Exploration",
+      "415 V Main Switchboard",
+      "Anonymized SLD",
+      "Technical Specification",
+      "Validation Rules"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "415 V Main Switchboard",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: 415 V Main Switchboard symbols and rating annotations",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download anonymized SLD PDF",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [
+      {
+        "alt": "415 V Main Switchboard symbols and rating annotations",
+        "loaded": true
+      }
+    ],
+    "charts": 0
+  },
+  {
+    "name": "10-main-switchboard-comparison-ready",
+    "seconds": 0.34,
+    "height": 768,
+    "text": "Technical Approach\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nRun all four methods\n\nThis comparison covers circuit breakers on the first SLD page of each example. Counts and labels are shown with their drawing evidence.",
+    "headings": [
+      "Technical Approach",
+      "",
+      ""
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "SLD example",
+        "value": "415 V Main Switchboard",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Run all four methods",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "11-main-switchboard-comparison",
+    "seconds": 1.25,
+    "height": 3134,
+    "text": "Technical Approach\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nRun all four methods\n\nThis comparison covers circuit breakers on the first SLD page of each example. Counts and labels are shown with their drawing evidence.\n\nMethod\n\n\t\n\nBreaker candidates\n\n\t\n\nVisible labels\n\n\t\n\nRuntime\n\n\t\n\nStatus\n\n\n\n\nManually verified reference\n\n\t\n\n6\n\n\t\n\n6\n\n\t\n\n—\n\n\t\n\nUser verified\n\n\n\n\nGPT Vision\n\n\t\n\n6\n\n\t\n\n6\n\n\t\n\n10.53 s (API)\n\n\t\n\nSaved in Turso\n\n\n\n\nFine-tuned YOLO\n\n\t\n\n9\n\n\t\n\nNot extracted\n\n\t\n\n10.80 s\n\n\t\n\nSaved in Turso\n\n\n\n\nFine-tuned YOLO + OCR\n\n\t\n\n9\n\n\t\n\n6\n\n\t\n\n32.24 s (local replay)\n\n\t\n\n5 OCR-supported · 4 need review\n\n\n\n\nTuned Grounding DINO\n\n\t\n\n1\n\n\t\n\nNot extracted\n\n\t\n\n114.72 s (local crop)\n\n\t\n\nSaved in Turso\n\nGPT Vision shows the saved API request time. YOLO + OCR shows the measured local pipeline time. Both timings come from the saved Turso records.\n\nGPT Vision\n\nCompleted · 10.53 s (API) · Saved result · gpt-5.2-2025-12-11 · Anonymized electrical sheet · Variant B\n\nBreaker candidates · 6\n\nkeyboard_arrow_right\n\nGPT Vision drawing evidence\n\nkeyboard_arrow_right\n\nGPT Vision model and run settings\n\nFine-tuned YOLO\n\nCompleted · 10.80 s · Saved result · YOLO11 · experiment 2 · sha256:bd2b69cc1a40087d43dfa4df2a62f36ce5f7dc8cbc87b5fe0224babe6a6d83fd\n\nBreaker candidates · 9\n\nDevice\n\n\t\n\nCandidates\n\n\t\n\nOriginal detector boxes\n\n\n\n\nBreaker\n\n\t\n\n9\n\n\t\n\n9\n\nkeyboard_arrow_right\n\nFine-tuned YOLO drawing evidence\n\nkeyboard_arrow_right\n\nFine-tuned YOLO model and run settings\n\nFine-tuned YOLO + OCR\n\nSheet 1 · RapidOCR 1.4.4\n\nMeasured local replay · 16.67 s YOLO + 15.57 s OCR, matching and overlay generation\n\n9 breaker candidates · 5 OCR-supported · 4 need review\n\nOCR-supported types · ACB: 2 · MCCB: 3\n\nYOLO locates the breaker, OCR reads nearby text, and feeder position or a leader line links the label.\n\nkeyboard_arrow_right\n\nDrawing evidence\n\nkeyboard_arrow_right\n\nModel and run settings\n\nTuned Grounding DINO\n\nCompleted · 114.72 s (local crop) · Saved result · IDEA-Research/grounding-dino-tiny · sha256:1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3 · Electrical circuit crop (1430 × 580 px)\n\nBreaker candidates · 1\n\nSome candidate boxes cover large areas of the circuit. Check the drawing evidence before treating them as individual devices.\n\nkeyboard_arrow_right\n\nTuned Grounding DINO drawing evidence\n\nkeyboard_arrow_right\n\nTuned Grounding DINO model and run settings\n\nGPT Vision vs Fine-tuned YOLO + OCR\n\nMeasure\n\n\t\n\nManually verified reference\n\n\t\n\nGPT Vision\n\n\t\n\nFine-tuned YOLO + OCR\n\n\n\n\nBreakers shown / candidates\n\n\t\n\n6\n\n\t\n\n6\n\n\t\n\n9\n\n\n\n\nBreakers with readable reference labels / candidates with extracted labels\n\n\t\n\n6\n\n\t\n\n6\n\n\t\n\n6\n\n\n\n\nCorrectly located\n\n\t\n\n6\n\n\t\n\n6\n\n\t\n\n6\n\n\n\n\nMissed or unlocated\n\n\t\n\n0\n\n\t\n\n0\n\n\t\n\n0\n\n\n\n\nExtra or unmatched\n\n\t\n\n0\n\n\t\n\n0\n\n\t\n\n3\n\n\n\n\nComplete records\n\n\t\n\n6\n\n\t\n\n6/6 (100%)\n\n\t\n\n5/6 (83.3%)\n\nA complete record matches the breaker location, type and rated current. Review Evidence shows the individual checks and exceptions.",
+    "headings": [
+      "Technical Approach",
+      "",
+      "",
+      "GPT Vision",
+      "Fine-tuned YOLO",
+      "Fine-tuned YOLO + OCR",
+      "Tuned Grounding DINO",
+      "GPT Vision vs Fine-tuned YOLO + OCR"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "SLD example",
+        "value": "415 V Main Switchboard",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Run all four methods",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: GPT Vision counts grouped by device type and rating, with drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: GPT Vision counts grouped by device type and rating, with drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: GPT Vision counts grouped by device type and rating, with drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: GPT Vision counts grouped by device type and rating, with drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nGPT Vision drawing evidence",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: First SLD sheet with numbered GPT Vision boxes.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Individual GPT Vision detections and their drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Individual GPT Vision detections and their drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Individual GPT Vision detections and their drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Individual GPT Vision detections and their drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nGPT Vision model and run settings",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFine-tuned YOLO drawing evidence",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Source sheet with blue YOLO breaker boxes.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Raw YOLO detector IDs, scores and breaker boxes.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Raw YOLO detector IDs, scores and breaker boxes.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Raw YOLO detector IDs, scores and breaker boxes.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Raw YOLO detector IDs, scores and breaker boxes.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFine-tuned YOLO model and run settings",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Breaker candidates with linked OCR labels and review status.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Breaker candidates with linked OCR labels and review status.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Breaker candidates with linked OCR labels and review status.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Breaker candidates with linked OCR labels and review status.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nDrawing evidence",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nModel and run settings",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Tuned Grounding DINO counts grouped by device type and rating, with drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Tuned Grounding DINO counts grouped by device type and rating, with drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Tuned Grounding DINO counts grouped by device type and rating, with drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Tuned Grounding DINO counts grouped by device type and rating, with drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nTuned Grounding DINO drawing evidence",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: First SLD sheet with numbered Tuned Grounding DINO boxes.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Individual Tuned Grounding DINO detections and their drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Individual Tuned Grounding DINO detections and their drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Individual Tuned Grounding DINO detections and their drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Individual Tuned Grounding DINO detections and their drawing locations.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nTuned Grounding DINO model and run settings",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      }
+    ],
+    "images": [
+      {
+        "alt": "First SLD sheet with numbered GPT Vision boxes.",
+        "loaded": true
+      },
+      {
+        "alt": "Source sheet with blue YOLO breaker boxes.",
+        "loaded": true
+      },
+      {
+        "alt": "First SLD sheet with numbered Tuned Grounding DINO boxes.",
+        "loaded": true
+      }
+    ],
+    "charts": 6
+  },
+  {
+    "name": "12-technical-aggregate",
+    "seconds": 0.89,
+    "height": 1233,
+    "text": "Technical Approach\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nComparison across all three examples\n\nWhat the tests showed\n\nGPT Vision · 26/26 (100%) complete records, with 0 missed or unlocated and 0 extra or unmatched. It finds the breaker, reads its label and links the two in one pass.\nFine-tuned YOLO + OCR · 24/26 (92.3%) complete records, with 0 missed or unlocated and 14 extra or unmatched. YOLO finds breaker candidates, OCR reads nearby labels, and a separate step matches the labels to the candidates.\nTest scope · A complete record matches the breaker location, type and rated current. These results cover the three example sheets. Test on unseen drawings before relying on either method.",
+    "headings": [
+      "Technical Approach",
+      "",
+      "",
+      "Comparison across all three examples"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "SLD example",
+        "value": "All three examples",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as PNG: Percentage of complete breaker records for GPT Vision and YOLO plus OCR by example and overall.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Percentage of complete breaker records for GPT Vision and YOLO plus OCR by example and overall.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 1
+  },
+  {
+    "name": "13-main-switchboard-validation",
+    "seconds": 0.59,
+    "height": 2213,
+    "text": "Evidence & Validation\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nSpecification and Rule Checks\n\nAnonymized SLD · Sheet 1 · Source PDF page 4\n\nkeyboard_arrow_right\n\nHow the Python checks work\n\nTechnical specification checks\nValidation rule checks\nkeyboard_arrow_right\n\nFind drawing evidence\n\nEstimator decision\n\nExtraction results to use for the draft BOM\n\nFlag breakers or extra candidates for follow-up\n\nEstimator note\n\n6 breakers are ready to confirm. 0 selected for follow-up.\n\nConfirm passing breakers and continue",
+    "headings": [
+      "Evidence & Validation",
+      "",
+      "",
+      "Specification and Rule Checks",
+      "Technical specification checks",
+      "Validation rule checks",
+      "Estimator decision"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "415 V Main Switchboard",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nHow the Python checks work",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFind drawing evidence",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "Extraction results to use for the draft BOM",
+        "value": "GPT Vision",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "INPUT",
+        "label": "Flag breakers or extra candidates for follow-up",
+        "value": "",
+        "disabled": true,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": true,
+        "expanded": "false"
+      },
+      {
+        "type": "TEXTAREA",
+        "label": "Estimator note",
+        "value": "all pass",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Confirm passing breakers and continue",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 4
+  },
+  {
+    "name": "14-main-switchboard-drawing-evidence",
+    "seconds": null,
+    "height": 2608,
+    "text": "Evidence & Validation\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nSpecification and Rule Checks\n\nAnonymized SLD · Sheet 1 · Source PDF page 4\n\nkeyboard_arrow_right\n\nHow the Python checks work\n\nTechnical specification checks\nValidation rule checks\nkeyboard_arrow_down\n\nFind drawing evidence\n\nBreaker or extra candidate\n\nGPT Vision\n\nBreaker symbol on vertical feeder (pair of opposing semicircles/contact symbol) with printed label '250A FP MCCB' beside it.\n\nFine-tuned YOLO + OCR\n\n250A FP MCCB\n\nOpen drawing PDF\n\nEstimator decision\n\nExtraction results to use for the draft BOM\n\nFlag breakers or extra candidates for follow-up\n\nEstimator note\n\n6 breakers are ready to confirm. 0 selected for follow-up.\n\nConfirm passing breakers and continue",
+    "headings": [
+      "Evidence & Validation",
+      "",
+      "",
+      "Specification and Rule Checks",
+      "Technical specification checks",
+      "Validation rule checks",
+      "Estimator decision"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "415 V Main Switchboard",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nHow the Python checks work",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_down\n\nFind drawing evidence",
+        "value": null,
+        "disabled": false,
+        "expanded": true
+      },
+      {
+        "type": "INPUT",
+        "label": "Breaker or extra candidate",
+        "value": "B1 · 1F1",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: B1 symbol and label evidence from GPT Vision.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: B1 symbol and label evidence from Fine-tuned YOLO + OCR.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open drawing PDF",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "Extraction results to use for the draft BOM",
+        "value": "GPT Vision",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "INPUT",
+        "label": "Flag breakers or extra candidates for follow-up",
+        "value": "",
+        "disabled": true,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": true,
+        "expanded": "false"
+      },
+      {
+        "type": "TEXTAREA",
+        "label": "Estimator note",
+        "value": "all pass",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Confirm passing breakers and continue",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [
+      {
+        "alt": "B1 symbol and label evidence from GPT Vision.",
+        "loaded": true
+      },
+      {
+        "alt": "B1 symbol and label evidence from Fine-tuned YOLO + OCR.",
+        "loaded": true
+      }
+    ],
+    "charts": 4
+  },
+  {
+    "name": "15-main-switchboard-review-ready",
+    "seconds": 0.18,
+    "height": 2614,
+    "text": "Evidence & Validation\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nSpecification and Rule Checks\n\nAnonymized SLD · Sheet 1 · Source PDF page 4\n\nkeyboard_arrow_right\n\nHow the Python checks work\n\nTechnical specification checks\nValidation rule checks\nkeyboard_arrow_down\n\nFind drawing evidence\n\nBreaker or extra candidate\n\nGPT Vision\n\nBreaker symbol on vertical feeder (pair of opposing semicircles/contact symbol) with printed label '250A FP MCCB' beside it.\n\nFine-tuned YOLO + OCR\n\n250A FP MCCB\n\nOpen drawing PDF\n\nEstimator decision\n\nExtraction results to use for the draft BOM\n\nFlag breakers or extra candidates for follow-up\n\nEstimator note\n\n6 breakers are ready to confirm. 0 selected for follow-up.\n\nConfirm passing breakers and continue",
+    "headings": [
+      "Evidence & Validation",
+      "",
+      "",
+      "Specification and Rule Checks",
+      "Technical specification checks",
+      "Validation rule checks",
+      "Estimator decision"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "415 V Main Switchboard",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nHow the Python checks work",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Required values and field checks for both methods by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Both methods’ rule outcomes and evidence by breaker.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_down\n\nFind drawing evidence",
+        "value": null,
+        "disabled": false,
+        "expanded": true
+      },
+      {
+        "type": "INPUT",
+        "label": "Breaker or extra candidate",
+        "value": "B1 · 1F1",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: B1 symbol and label evidence from GPT Vision.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: B1 symbol and label evidence from Fine-tuned YOLO + OCR.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open drawing PDF",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "Extraction results to use for the draft BOM",
+        "value": "GPT Vision",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "INPUT",
+        "label": "Flag breakers or extra candidates for follow-up",
+        "value": "",
+        "disabled": true,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": true,
+        "expanded": "false"
+      },
+      {
+        "type": "TEXTAREA",
+        "label": "Estimator note",
+        "value": "all pass",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Confirm passing breakers and continue",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [
+      {
+        "alt": "B1 symbol and label evidence from GPT Vision.",
+        "loaded": true
+      },
+      {
+        "alt": "B1 symbol and label evidence from Fine-tuned YOLO + OCR.",
+        "loaded": true
+      }
+    ],
+    "charts": 4
+  },
+  {
+    "name": "16-validation-aggregate",
+    "seconds": 0.84,
+    "height": 1208,
+    "text": "Evidence & Validation\nkeyboard_arrow_right\n\nFuture Project Strategy\n\nSpecification and rule checks across all three examples\n\nWhat the checks showed\n\nGPT Vision · 26/26 verified breakers met the checked specification requirements and 26/26 passed every automatic rule.\nFine-tuned YOLO + OCR · 24/26 verified breakers met the checked specification requirements and 24/26 passed every automatic rule. A candidate was matched to 26 of 26 breaker locations, but some records did not pass all checks. 14 extra candidates remained unmatched.\nEstimator sign-off · These checks cover the three first sheets. Estimator confirmation is still required before a breaker enters the draft BOM.",
+    "headings": [
+      "Evidence & Validation",
+      "",
+      "",
+      "Specification and rule checks across all three examples"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "All three examples",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as PNG: Counts of verified breakers meeting the specification and passing all rules for each method.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Counts of verified breakers meeting the specification and passing all rules for each method.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 1
+  },
+  {
+    "name": "17-main-switchboard-bom-quotation",
+    "seconds": 0.41,
+    "height": 1380,
+    "text": "BOM & Quotation Engineering\nkeyboard_arrow_right\n\nFuture Project Strategy\n\n415 V Main Switchboard\n\nUser-confirmed engineering data · validated scope from Evidence & Validation.\n\nDraft BOM and quotation\n\nPrice-list matching uses the selected example, breaker type, rated current, poles and required breaking capacity or residual-current rating where applicable. All prices are illustrative. The draft requires human approval before release.\n\nTotal estimated cost\n\n£5,976.00\n\nThe estimate includes 2 provisional allowance(s). Resolve the checks listed before product selection.\n\nEstimator note · all pass\n\nDownload BOM CSV\n\nConfirm BOM and continue",
+    "headings": [
+      "BOM & Quotation Engineering",
+      "",
+      "415 V Main Switchboard",
+      "Draft BOM and quotation"
+    ],
+    "controls": [
+      {
+        "type": "SUMMARY",
+        "label": "keyboard_arrow_right\n\nFuture Project Strategy",
+        "value": null,
+        "disabled": false,
+        "expanded": false
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering example",
+        "value": "415 V Main Switchboard",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Open",
+        "value": "",
+        "disabled": false,
+        "expanded": "false"
+      },
+      {
+        "type": "BUTTON",
+        "label": "Show/hide columns: Breaker quantities, drawing and specification sources, and illustrative line prices.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download as CSV: Breaker quantities, drawing and specification sources, and illustrative line prices.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Search: Breaker quantities, drawing and specification sources, and illustrative line prices.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Breaker quantities, drawing and specification sources, and illustrative line prices.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Download BOM CSV",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Confirm BOM and continue",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 2
+  },
+  {
+    "name": "18-calculator-99-quotes-transient",
+    "seconds": 0.41,
+    "height": 1509,
+    "text": "Success Measures\nProject Success Measures\n\nBaseline → Agreed Targets → Pilot Evaluation → Business Impact\n\nTechnical Accuracy · Measure symbol and attribute extraction, BOM completeness and quotation accuracy with precision, recall, F1, field accuracy and BOM error rate.\nOperational Efficiency · Track estimation time saved per quote, rework rate and turnaround time.\nBusiness Value · Track annual capacity value, realised cash savings and ROI separately.\nTrustworthiness, Safety & Cybersecurity · Check critical errors, confidence calibration, evidence traceability, auditability and security. Mandatory engineering safety requirements are acceptance gates.\nUser Adoption · Measure usage, estimator acceptance and user satisfaction.\nKnowledge Transfer & Sustainability · Record training completion, demonstrated staff capability and technical handover.\n\nEstablish baselines and agree measurable acceptance criteria with academic and industrial supervisors.\n\nBusiness Value Calculator\n\nIllustrative assumptions only — not actual R&B Switchgear business data.\n\nQuotes per month\n\nManual hours per quote\n\nAI-assisted hours including review\n\nEngineering cost (£/hour)\n\nAnnual AI operating cost (£)\n\nAI adoption rate (%)\n\nAnnual assisted quotes\n\n1,188\n\nTime reduction per quote\n\n50%\n\nAnnual engineering hours released\n\n2,970\n\nAnnual Engineering Capacity Value\n\n£118,800\n\nNet Annual Capacity Value\n\n£98,800\n\nAnnual Capacity Value − AI Operating Cost = Net Annual Capacity Value\n\n£118,800 − £20,000 = £98,800\n\nCapacity value does not necessarily represent direct cash savings. Initial investment is excluded.\n\nInitial investment (£, optional for payback)",
+    "headings": [
+      "Success Measures",
+      "Project Success Measures",
+      "Business Value Calculator"
+    ],
+    "controls": [
+      {
+        "type": "INPUT",
+        "label": "Quotes per month",
+        "value": "99",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "Manual hours per quote",
+        "value": "5.00",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "AI-assisted hours including review",
+        "value": "2.50",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "Engineering cost (£/hour)",
+        "value": "40.00",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "Annual AI operating cost (£)",
+        "value": "20000",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "AI adoption rate (%)",
+        "value": "100",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": true,
+        "expanded": null
+      },
+      {
+        "type": "INPUT",
+        "label": "Initial investment (£, optional for payback)",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Decrement",
+        "value": "",
+        "disabled": true,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Increment",
+        "value": "",
+        "disabled": true,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 0
+  },
+  {
+    "name": "19-roadmap-workstream-tooltip",
+    "seconds": null,
+    "height": 1324,
+    "text": "Roadmap & Adoption\n36-month implementation roadmap\n\nProposed plan, subject to discovery and stakeholder agreement. Release value through staged milestones.\n\nDeliver early value. Transfer knowledge. Build sustainable AI capability.\n\nDiscovery & baseline · Months 1–3\n\nYear 1 · Discover, Develop & Validate\nBaseline, data, benchmarks and shadow pilot\nValidated pilot prototype\n\nYear 2 · Industrialise & Integrate\nMultimodal AI, product data and controlled integration\nControlled operational AI system\n\nYear 3 · Scale, Embed & Sustain\nExtend coverage, monitor and hand over\nSustainable internal AI capability\n\nKnowledge Transfer & Adoption\nCo-design & Early Engagement · Involve estimators and engineers throughout development.\nIncremental Deployment · Introduce AI through controlled pilots and existing workflows.\nTraining & Knowledge Transfer · Provide practical training, documentation and knowledge sharing.\nFeedback & Continuous Improvement · Capture user feedback and refine the system.\nLong-term Ownership · Build internal AI capability to maintain the solution and develop future applications.\n\nThe KTP should deliver a practical AI solution and leave R&B Switchgear able to own and develop it.",
+    "headings": [
+      "Roadmap & Adoption",
+      "36-month implementation roadmap",
+      "Knowledge Transfer & Adoption"
+    ],
+    "controls": [
+      {
+        "type": "BUTTON",
+        "label": "Download as PNG: Proposed work through month 36. Safety and knowledge transfer run throughout, with an early pilot in year one.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      },
+      {
+        "type": "BUTTON",
+        "label": "Fullscreen: Proposed work through month 36. Safety and knowledge transfer run throughout, with an early pilot in year one.",
+        "value": "",
+        "disabled": false,
+        "expanded": null
+      }
+    ],
+    "images": [],
+    "charts": 1
+  }
+]

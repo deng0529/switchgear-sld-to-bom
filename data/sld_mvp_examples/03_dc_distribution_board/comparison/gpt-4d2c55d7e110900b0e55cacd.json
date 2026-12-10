@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-DC",
+  "document_number": "ASPL/LIPL/22076E",
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "page": 31,
+  "render_sha256": "0f1ea0c3350c1953a266b32b87ba68f8d5fc6abb2ebeeef0b8b0dfa24780e5c7",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 90
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "full-page PNG",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Inspect only the supplied single-line diagram image. Return a JSON object with a detections array. Return one record per drawn circuit breaker or functional fuse group. Count mechanically linked poles as one breaker and linked fuse elements as one group. Exclude lookalikes, schedules and devices mentioned only in text. Each record has class_name (Breaker or Fuse group), abbreviation, full_name, rating_a (a number in amperes), tag (printed feeder or device ID), and location (a plain-English description of where the symbol appears on the page). Use null for any unreadable or uncertain abbreviation, name, rating or tag. Include fuse_elements as a positive integer only if a label explicitly states the quantity of individual fuse elements in that group, otherwise null. Include box only if you can locate the device reliably, as [left,top,right,bottom] on a 0\u20131000 grid from the image's top-left corner. Omit box or use null if the location is verbal only. Use visible linked evidence for labels and ratings and never infer them from repetition.",
+    "variant": "A",
+    "image_bounds_xyxy": [
+      0,
+      0,
+      1800,
+      1273
+    ],
+    "input_size_px": [
+      1800,
+      1273
+    ],
+    "render_scale_relative": 1,
+    "render_pipeline": "canonical-png-or-pdfium-rerender-v1"
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796761365,
+    "created_at": 1796761352,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0c2143c090b9f54b016b186708804487d2a198833914e6d765",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Molded Case Circuit Breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Upper left half of page: first vertical outgoing feeder from the top bus, leftmost 100A DP MCCB symbol\",\n      \"box\": [\n        170,\n        282,\n        206,\n        340\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Molded Case Circuit Breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Upper left half of page: second vertical outgoing feeder from the top bus, 100A DP MCCB symbol\",\n      \"box\": [\n        261,\n        283,\n        298,\n        341\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Molded Case Circuit Breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Upper left half of page: third vertical outgoing feeder from the top bus, 100A DP MCCB symbol\",\n      \"box\": [\n        355,\n        282,\n        391,\n        341\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper middle-right: first 32A DPDC MCB outgoing from the top bus (leftmost of the 32A group)\",\n      \"box\": [\n        523,\n        232,\n        560,\n        345\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper middle-right: second 32A DPDC MCB outgoing from the top bus\",\n      \"box\": [\n        596,\n        231,\n        633,\n        345\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper middle-right: third 32A DPDC MCB outgoing from the top bus\",\n      \"box\": [\n        667,\n        231,\n        705,\n        345\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper middle-right: fourth 32A DPDC MCB outgoing from the top bus\",\n      \"box\": [\n        741,\n        231,\n        779,\n        345\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper right: fifth 32A DPDC MCB outgoing from the top bus\",\n      \"box\": [\n        815,\n        231,\n        853,\n        345\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper right: sixth 32A DPDC MCB outgoing from the top bus\",\n      \"box\": [\n        889,\n        231,\n        927,\n        345\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper far right: seventh (rightmost) 32A DPDC MCB outgoing from the top bus\",\n      \"box\": [\n        959,\n        231,\n        998,\n        345\n      ]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0c2143c090b9f54b016b186709ceec87d2a0ffefddceb67487",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2958,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1536
+      },
+      "output_tokens": 984,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3942
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        306.0,
+        358.986,
+        370.8,
+        432.82
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Molded Case Circuit Breaker",
+      "tag": null,
+      "location": "Upper left half of page: first vertical outgoing feeder from the top bus, leftmost 100A DP MCCB symbol",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        469.8,
+        360.259,
+        536.4,
+        434.093
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Molded Case Circuit Breaker",
+      "tag": null,
+      "location": "Upper left half of page: second vertical outgoing feeder from the top bus, 100A DP MCCB symbol",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        639.0,
+        358.986,
+        703.8,
+        434.093
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Molded Case Circuit Breaker",
+      "tag": null,
+      "location": "Upper left half of page: third vertical outgoing feeder from the top bus, 100A DP MCCB symbol",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        941.4,
+        295.336,
+        1008.0,
+        439.185
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Upper middle-right: first 32A DPDC MCB outgoing from the top bus (leftmost of the 32A group)",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1072.8,
+        294.063,
+        1139.4,
+        439.185
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Upper middle-right: second 32A DPDC MCB outgoing from the top bus",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1200.6,
+        294.063,
+        1269.0,
+        439.185
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Upper middle-right: third 32A DPDC MCB outgoing from the top bus",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1333.8,
+        294.063,
+        1402.2,
+        439.185
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Upper middle-right: fourth 32A DPDC MCB outgoing from the top bus",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1467.0,
+        294.063,
+        1535.4,
+        439.185
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Upper right: fifth 32A DPDC MCB outgoing from the top bus",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1600.2,
+        294.063,
+        1668.6,
+        439.185
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Upper right: sixth 32A DPDC MCB outgoing from the top bus",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1726.2,
+        294.063,
+        1796.4,
+        439.185
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Upper far right: seventh (rightmost) 32A DPDC MCB outgoing from the top bus",
+      "evidence": null
+    }
+  ],
+  "grouped_rows": [
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCCB",
+      "Full name": "Molded Case Circuit Breaker",
+      "Rating": "100 A",
+      "Count": 3,
+      "Where to look": "Upper left half of page: first vertical outgoing feeder from the top bus, leftmost 100A DP MCCB symbol \u00b7 Box 1 [306, 359, 371, 433] \u00b7 Upper left half of page: second vertical outgoing feeder from the top bus, 100A DP MCCB symbol \u00b7 Box 2 [470, 360, 536, 434] \u00b7 Upper left half of page: third vertical outgoing feeder from the top bus, 100A DP MCCB symbol \u00b7 Box 3 [639, 359, 704, 434]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCB",
+      "Full name": "Miniature Circuit Breaker",
+      "Rating": "32 A",
+      "Count": 7,
+      "Where to look": "Upper middle-right: first 32A DPDC MCB outgoing from the top bus (leftmost of the 32A group) \u00b7 Box 4 [941, 295, 1008, 439] \u00b7 Upper middle-right: second 32A DPDC MCB outgoing from the top bus \u00b7 Box 5 [1073, 294, 1139, 439] \u00b7 Upper middle-right: third 32A DPDC MCB outgoing from the top bus \u00b7 Box 6 [1201, 294, 1269, 439] \u00b7 Upper middle-right: fourth 32A DPDC MCB outgoing from the top bus \u00b7 Box 7 [1334, 294, 1402, 439] \u00b7 Upper right: fifth 32A DPDC MCB outgoing from the top bus \u00b7 Box 8 [1467, 294, 1535, 439] \u00b7 Upper right: sixth 32A DPDC MCB outgoing from the top bus \u00b7 Box 9 [1600, 294, 1669, 439] \u00b7 Upper far right: seventh (rightmost) 32A DPDC MCB outgoing from the top bus \u00b7 Box 10 [1726, 294, 1796, 439]"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2958,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1536
+    },
+    "output_tokens": 984,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3942
+  },
+  "api_latency_seconds": 14.438,
+  "input_sha256": "0f1ea0c3350c1953a266b32b87ba68f8d5fc6abb2ebeeef0b8b0dfa24780e5c7",
+  "tiles": [
+    [
+      0,
+      0,
+      1800,
+      1273
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 14.447,
+  "adapter_sha256": null
+}

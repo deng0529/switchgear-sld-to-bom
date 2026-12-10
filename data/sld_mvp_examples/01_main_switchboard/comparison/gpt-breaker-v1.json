@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "drawing_id": "example-01",
+  "document_number": "example-01",
+  "source_sha256": "b713c44e295fbb74a4d2fa7855114a2a282b619f66b7cb8f7246450fc9411976",
+  "page": 1,
+  "render_sha256": "6504e0922c3270c02d093a892bbae9273670aa441c6b789acb09792e9f7ce7f7",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 0
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "Anonymized electrical sheet",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Identify only circuit breakers actually drawn in this single-line diagram.\nTrace the busbar and branches from left to right. Review repeated and spare feeders in a second pass.\nCount visibly linked poles as one breaker assembly. Exclude switches, disconnectors, line-end marks,\nauxiliary protection symbols and schedule-only entries. Inspect the printed label linked to each\nsymbol and read its type and current separately. Keep busbar voltage separate from breaker current.\nReturn JSON with a detections array. Use class_name \"Breaker\", abbreviation, full_name, rating_a\n(numeric amperes), tag, location (plain English), and evidence (visible symbol and label evidence).\nUse null for unreadable or ambiguous fields. Give box only if reliably located, as\n[left,top,right,bottom] on a 0–1000 grid with the top-left of the supplied image as origin.",
+    "variant": "B",
+    "image_bounds_xyxy": [
+      0,
+      0,
+      1800,
+      1273
+    ],
+    "input_size_px": [
+      1800,
+      1273
+    ],
+    "render_scale_relative": 1,
+    "render_pipeline": "canonical-png-or-pdfium-rerender-v1",
+    "scope_version": "breaker-v1"
+  },
+  "supported": [
+    "Breaker",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796811525,
+    "created_at": 1796811517,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_042bee2a9edb81b1016b192afd0d2487d29a926e297c6f5ae9",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 250,\n      \"tag\": null,\n      \"location\": \"Left side, first outgoing feeder drop from the main 415V busbar\",\n      \"evidence\": \"Breaker symbol on vertical feeder (pair of opposing semicircles/contact symbol) with printed label '250A FP MCCB' beside it.\",\n      \"box\": [165, 165, 255, 330]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 250,\n      \"tag\": null,\n      \"location\": \"Left side, second outgoing feeder drop from the main 415V busbar\",\n      \"evidence\": \"Breaker symbol on vertical feeder with printed label '250A FP MCCB' beside it.\",\n      \"box\": [320, 165, 410, 330]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Left-middle, third outgoing feeder drop from the main 415V busbar\",\n      \"evidence\": \"Breaker symbol on vertical feeder with printed label '63A FP MCCB' beside it.\",\n      \"box\": [470, 165, 555, 330]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Middle-left, fourth outgoing feeder drop from the main 415V busbar\",\n      \"evidence\": \"Breaker symbol on vertical feeder with printed label '63A FP MCCB' beside it.\",\n      \"box\": [620, 165, 705, 330]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"ACB\",\n      \"full_name\": \"Air Circuit Breaker\",\n      \"rating_a\": 630,\n      \"tag\": null,\n      \"location\": \"Middle-right, main incomer/protection branch connected down from the busbar into relay/CT/PT metering area\",\n      \"evidence\": \"Breaker symbol (ACB contact/CB depiction) with printed label '630A TP+N, EDO ACB' adjacent.\",\n      \"box\": [740, 120, 815, 255]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"ACB\",\n      \"full_name\": \"Air Circuit Breaker\",\n      \"rating_a\": 630,\n      \"tag\": \"2Q\",\n      \"location\": \"Far right, additional incomer/tie branch shown with ACB and metering/relay blocks\",\n      \"evidence\": \"Breaker symbol with printed label '2Q 630A TP+N, EDO ACB' adjacent.\",\n      \"box\": [900, 120, 985, 270]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_042bee2a9edb81b1016b192afe0a3887d2832baa5f8c8e40c1",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2918,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 712,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3630
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        297.0,
+        210.045,
+        459.0,
+        420.09
+      ],
+      "rating_a": 250,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Left side, first outgoing feeder drop from the main 415V busbar",
+      "evidence": "Breaker symbol on vertical feeder (pair of opposing semicircles/contact symbol) with printed label '250A FP MCCB' beside it."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        576.0,
+        210.045,
+        738.0,
+        420.09
+      ],
+      "rating_a": 250,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Left side, second outgoing feeder drop from the main 415V busbar",
+      "evidence": "Breaker symbol on vertical feeder with printed label '250A FP MCCB' beside it."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        846.0,
+        210.045,
+        999.0,
+        420.09
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Left-middle, third outgoing feeder drop from the main 415V busbar",
+      "evidence": "Breaker symbol on vertical feeder with printed label '63A FP MCCB' beside it."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1116.0,
+        210.045,
+        1269.0,
+        420.09
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Middle-left, fourth outgoing feeder drop from the main 415V busbar",
+      "evidence": "Breaker symbol on vertical feeder with printed label '63A FP MCCB' beside it."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1332.0,
+        152.76,
+        1467.0,
+        324.615
+      ],
+      "rating_a": 630,
+      "fuse_elements": null,
+      "abbreviation": "ACB",
+      "full_name": "Air Circuit Breaker",
+      "tag": null,
+      "location": "Middle-right, main incomer/protection branch connected down from the busbar into relay/CT/PT metering area",
+      "evidence": "Breaker symbol (ACB contact/CB depiction) with printed label '630A TP+N, EDO ACB' adjacent."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1620.0,
+        152.76,
+        1773.0,
+        343.71
+      ],
+      "rating_a": 630,
+      "fuse_elements": null,
+      "abbreviation": "ACB",
+      "full_name": "Air Circuit Breaker",
+      "tag": "2Q",
+      "location": "Far right, additional incomer/tie branch shown with ACB and metering/relay blocks",
+      "evidence": "Breaker symbol with printed label '2Q 630A TP+N, EDO ACB' adjacent."
+    }
+  ],
+  "grouped_rows": [
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCCB",
+      "Full name": "Moulded Case Circuit Breaker",
+      "Rating": "250 A",
+      "Count": 2,
+      "Where to look": "Left side, first outgoing feeder drop from the main 415V busbar · Box 1 [297, 210, 459, 420] · Left side, second outgoing feeder drop from the main 415V busbar · Box 2 [576, 210, 738, 420]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCCB",
+      "Full name": "Moulded Case Circuit Breaker",
+      "Rating": "63 A",
+      "Count": 2,
+      "Where to look": "Left-middle, third outgoing feeder drop from the main 415V busbar · Box 3 [846, 210, 999, 420] · Middle-left, fourth outgoing feeder drop from the main 415V busbar · Box 4 [1116, 210, 1269, 420]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "ACB",
+      "Full name": "Air Circuit Breaker",
+      "Rating": "630 A",
+      "Count": 2,
+      "Where to look": "Middle-right, main incomer/protection branch connected down from the busbar into relay/CT/PT metering area · Box 5 [1332, 153, 1467, 325] · Far right, additional incomer/tie branch shown with ACB and metering/relay blocks (2Q) · Box 6 [1620, 153, 1773, 344]"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2918,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 712,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3630
+  },
+  "api_latency_seconds": 10.53,
+  "input_sha256": "6504e0922c3270c02d093a892bbae9273670aa441c6b789acb09792e9f7ce7f7",
+  "tiles": [
+    [
+      0,
+      0,
+      1800,
+      1273
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 10.533,
+  "recorded_utc": "2026-12-09T10:18:45.656632+00:00"
+}

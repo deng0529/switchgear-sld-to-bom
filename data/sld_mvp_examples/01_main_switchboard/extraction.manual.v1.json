@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-MSB",
+  "provenance": "Manual SLD-only baseline from the scanned drawing sheets. Circuit locations describe visible branches. Missing labels remain blank.",
+  "source_sheets": [
+    4,
+    5
+  ],
+  "complete_device_sheets": [
+    4,
+    5
+  ],
+  "devices": [
+    {
+      "sheet": 4,
+      "circuit": "1F1",
+      "kind": "MCCB",
+      "current_a": 250,
+      "pole_label": "4P"
+    },
+    {
+      "sheet": 4,
+      "circuit": "1F2",
+      "kind": "MCCB",
+      "current_a": 250,
+      "pole_label": "4P"
+    },
+    {
+      "sheet": 4,
+      "circuit": "1F3",
+      "kind": "MCCB",
+      "current_a": 63,
+      "pole_label": "4P"
+    },
+    {
+      "sheet": 4,
+      "circuit": "1F4",
+      "kind": "MCCB",
+      "current_a": 63,
+      "pole_label": "4P"
+    },
+    {
+      "sheet": 4,
+      "circuit": "2F1/2F2/2F3",
+      "kind": "ACB",
+      "current_a": 630,
+      "pole_label": "TP+N"
+    },
+    {
+      "sheet": 4,
+      "circuit": "3F1/3F2/3F3",
+      "kind": "ACB",
+      "current_a": 630,
+      "pole_label": "TP+N"
+    },
+    {
+      "sheet": 5,
+      "circuit": "2F1/2F2/2F3",
+      "kind": "ACB",
+      "current_a": 630,
+      "pole_label": "TP+N"
+    },
+    {
+      "sheet": 5,
+      "circuit": "1F1",
+      "kind": "MCCB",
+      "current_a": 250,
+      "pole_label": "4P"
+    },
+    {
+      "sheet": 5,
+      "circuit": "1F2",
+      "kind": "MCCB",
+      "current_a": 250,
+      "pole_label": "4P"
+    },
+    {
+      "sheet": 5,
+      "circuit": "1F3",
+      "kind": "MCCB",
+      "current_a": 63,
+      "pole_label": "4P"
+    },
+    {
+      "sheet": 4,
+      "circuit": "PT circuit 1F-3F",
+      "kind": "Fuse",
+      "link_current_a": 6,
+      "counting_unit": "fuse group"
+    },
+    {
+      "sheet": 4,
+      "circuit": "PT circuit 4F-6F",
+      "kind": "Fuse",
+      "link_current_a": 6,
+      "counting_unit": "fuse group"
+    },
+    {
+      "sheet": 5,
+      "circuit": "PT circuit 1F-3F",
+      "kind": "Fuse",
+      "link_current_a": 6,
+      "counting_unit": "fuse group"
+    },
+    {
+      "sheet": 5,
+      "circuit": "PT circuit 4F-6F",
+      "kind": "Fuse",
+      "link_current_a": 6,
+      "counting_unit": "fuse group"
+    }
+  ]
+}

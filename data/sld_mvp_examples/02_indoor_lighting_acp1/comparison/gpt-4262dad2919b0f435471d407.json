@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-ACP1",
+  "document_number": "ASPL/LIPL/22076I",
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "page": 54,
+  "render_sha256": "75208dd1d8d8f183ddbd42598b91695b35d3613a7d9ea9123904daf5a5099f37",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 90
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "full-page PNG",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Identify the circuit breakers and functional fuse groups actually drawn\nin the supplied single-line diagram. Inspect the circuit systematically:\ntrace each busbar branch from left to right, including incoming, outgoing,\nbattery, metering, relay, indication and voltage-transformer branches\nwhere present. Make a second pass for small fuse symbols on auxiliary\nbranches and for repeated feeders that may have been skipped.\n\nReturn one record per physical breaker shown or functional fuse group.\nCount mechanically linked poles as one breaker. Exclude load-break\nswitches, disconnectors, line-end marks and schedule-only entries.\nDistinguish a drawn spare breaker from a spare position with no breaker.\nTreat a single standalone fuse as a group of one where the symbol clearly\nshows one element. Record the element count only when explicit labels\nor separately visible elements establish it.\n\nFor every record, identify the symbol location and give the visible\nevidence for its class, tag and rating. Read each rating from its own\nlinked text. Use null for unreadable or ambiguous fields. Do not infer\nidentical ratings just because feeder symbols repeat. Return the existing\ndetections JSON schema, with an optional evidence field if supported.\nReturn a bounding box only where you can locate the device reliably.\n\nReturn only a JSON object with a detections array. Each record has\nclass_name (Breaker or Fuse group), abbreviation, full_name, rating_a\n(numeric amperes), tag, location (plain English), fuse_elements (positive\ninteger or null), and optional evidence (plain English). If present, box\nis [left,top,right,bottom] on a 0\u20131000 grid relative to the supplied image,\nwith origin at its top-left.",
+    "variant": "B",
+    "image_bounds_xyxy": [
+      0,
+      0,
+      1800,
+      1273
+    ],
+    "input_size_px": [
+      1800,
+      1273
+    ],
+    "render_scale_relative": 1,
+    "render_pipeline": "canonical-png-or-pdfium-rerender-v1"
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796761438,
+    "created_at": 1796761418,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_08490c67c40f8d1f016b18674a1ab487d2a0b71d113c18175d",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"RCCB\",\n      \"full_name\": \"Residual Current Circuit Breaker\",\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Left side of diagram below the busbar, on the incomer vertical drop (4-pole device with dashed linkage between poles), above the TP MCB\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Device is explicitly labeled \\\"63A FP RCCB\\\" next to a 4-pole breaker symbol (four contacts mechanically linked by a dashed line).\",\n      \"box\": [\n        85,\n        285,\n        175,\n        375\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Left side of diagram below the busbar, on the incomer vertical drop, directly below the 63A FP RCCB (3-pole symbol)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Device is explicitly labeled \\\"63A TP MCB\\\" next to a 3-pole breaker symbol (three contacts mechanically linked by a dashed line).\",\n      \"box\": [\n        85,\n        400,\n        165,\n        470\n      ]\n    },\n    {\n      \"class_name\": \"Fuse group\",\n      \"abbreviation\": \"F\",\n      \"full_name\": \"Fuse group\",\n      \"rating_a\": null,\n      \"tag\": null,\n      \"location\": \"Upper left quadrant, small auxiliary branch fed from the left busbar drop; three small rectangular fuse symbols drawn in parallel/stacked within a small boxed-off auxiliary circuit\",\n      \"fuse_elements\": 3,\n      \"evidence\": \"Three distinct fuse elements are visible as three separate small rectangular fuse symbols in the auxiliary branch; no readable ampere rating text is directly linked to these fuse symbols.\",\n      \"box\": [\n        205,\n        255,\n        320,\n        315\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"First outgoing feeder to the right of the incomer section (left-central area), single-pole symbol labeled beside the vertical feeder drop\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label \\\"16A SP MCB\\\" placed adjacent to the feeder.\",\n      \"box\": [\n        332,\n        290,\n        400,\n        380\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Second outgoing feeder (moving left to right), in the central-left area; single-pole symbol labeled beside the vertical drop\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label \\\"16A SP MCB\\\" next to the feeder.\",\n      \"box\": [\n        430,\n        290,\n        500,\n        380\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Third outgoing feeder (center area), single-pole symbol labeled beside the vertical drop\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label \\\"16A SP MCB\\\" next to the feeder.\",\n      \"box\": [\n        533,\n        290,\n        603,\n        380\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Fourth outgoing feeder (slightly right of center), single-pole symbol labeled beside the vertical drop\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label \\\"16A SP MCB\\\" next to the feeder.\",\n      \"box\": [\n        635,\n        290,\n        705,\n        380\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Fifth outgoing feeder (right of center), single-pole symbol labeled beside the vertical drop\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label \\\"16A SP MCB\\\" next to the feeder.\",\n      \"box\": [\n        735,\n        290,\n        805,\n        380\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Sixth outgoing feeder (right-central), single-pole symbol labeled beside the vertical drop\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label \\\"16A SP MCB\\\" next to the feeder.\",\n      \"box\": [\n        820,\n        290,\n        895,\n        380\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Seventh outgoing feeder (right side), single-pole symbol labeled beside the vertical drop\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label \\\"16A SP MCB\\\" next to the feeder.\",\n      \"box\": [\n        885,\n        290,\n        960,\n        380\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Eighth outgoing feeder (far right), single-pole symbol labeled beside the vertical drop\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol with label \\\"16A SP MCB\\\" next to the feeder.\",\n      \"box\": [\n        930,\n        290,\n        995,\n        380\n      ]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_08490c67c40f8d1f016b18674b185487d2908c5d28a334a564",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 3088,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1476,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4564
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        153.0,
+        362.805,
+        315.0,
+        477.375
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "RCCB",
+      "full_name": "Residual Current Circuit Breaker",
+      "tag": null,
+      "location": "Left side of diagram below the busbar, on the incomer vertical drop (4-pole device with dashed linkage between poles), above the TP MCB",
+      "evidence": "Device is explicitly labeled \"63A FP RCCB\" next to a 4-pole breaker symbol (four contacts mechanically linked by a dashed line)."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        153.0,
+        509.2,
+        297.0,
+        598.31
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Left side of diagram below the busbar, on the incomer vertical drop, directly below the 63A FP RCCB (3-pole symbol)",
+      "evidence": "Device is explicitly labeled \"63A TP MCB\" next to a 3-pole breaker symbol (three contacts mechanically linked by a dashed line)."
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        369.0,
+        324.615,
+        576.0,
+        400.995
+      ],
+      "rating_a": null,
+      "fuse_elements": 3,
+      "abbreviation": "F",
+      "full_name": "Fuse group",
+      "tag": null,
+      "location": "Upper left quadrant, small auxiliary branch fed from the left busbar drop; three small rectangular fuse symbols drawn in parallel/stacked within a small boxed-off auxiliary circuit",
+      "evidence": "Three distinct fuse elements are visible as three separate small rectangular fuse symbols in the auxiliary branch; no readable ampere rating text is directly linked to these fuse symbols."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        597.6,
+        369.17,
+        720.0,
+        483.74
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "First outgoing feeder to the right of the incomer section (left-central area), single-pole symbol labeled beside the vertical feeder drop",
+      "evidence": "Breaker symbol with label \"16A SP MCB\" placed adjacent to the feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        774.0,
+        369.17,
+        900.0,
+        483.74
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Second outgoing feeder (moving left to right), in the central-left area; single-pole symbol labeled beside the vertical drop",
+      "evidence": "Breaker symbol with label \"16A SP MCB\" next to the feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        959.4,
+        369.17,
+        1085.4,
+        483.74
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Third outgoing feeder (center area), single-pole symbol labeled beside the vertical drop",
+      "evidence": "Breaker symbol with label \"16A SP MCB\" next to the feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1143.0,
+        369.17,
+        1269.0,
+        483.74
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Fourth outgoing feeder (slightly right of center), single-pole symbol labeled beside the vertical drop",
+      "evidence": "Breaker symbol with label \"16A SP MCB\" next to the feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1323.0,
+        369.17,
+        1449.0,
+        483.74
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Fifth outgoing feeder (right of center), single-pole symbol labeled beside the vertical drop",
+      "evidence": "Breaker symbol with label \"16A SP MCB\" next to the feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1476.0,
+        369.17,
+        1611.0,
+        483.74
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Sixth outgoing feeder (right-central), single-pole symbol labeled beside the vertical drop",
+      "evidence": "Breaker symbol with label \"16A SP MCB\" next to the feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1593.0,
+        369.17,
+        1728.0,
+        483.74
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Seventh outgoing feeder (right side), single-pole symbol labeled beside the vertical drop",
+      "evidence": "Breaker symbol with label \"16A SP MCB\" next to the feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1674.0,
+        369.17,
+        1791.0,
+        483.74
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Eighth outgoing feeder (far right), single-pole symbol labeled beside the vertical drop",
+      "evidence": "Breaker symbol with label \"16A SP MCB\" next to the feeder."
+    }
+  ],
+  "grouped_rows": [
+    {
+      "Device": "Breaker",
+      "Abbreviation": "RCCB",
+      "Full name": "Residual Current Circuit Breaker",
+      "Rating": "63 A",
+      "Count": 1,
+      "Where to look": "Left side of diagram below the busbar, on the incomer vertical drop (4-pole device with dashed linkage between poles), above the TP MCB \u00b7 Box 1 [153, 363, 315, 477]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCB",
+      "Full name": "Miniature Circuit Breaker",
+      "Rating": "63 A",
+      "Count": 1,
+      "Where to look": "Left side of diagram below the busbar, on the incomer vertical drop, directly below the 63A FP RCCB (3-pole symbol) \u00b7 Box 2 [153, 509, 297, 598]"
+    },
+    {
+      "Device": "Fuse group",
+      "Abbreviation": "F",
+      "Full name": "Fuse group",
+      "Rating": "Not extracted",
+      "Count": 1,
+      "Where to look": "Upper left quadrant, small auxiliary branch fed from the left busbar drop; three small rectangular fuse symbols drawn in parallel/stacked within a small boxed-off auxiliary circuit \u00b7 Box 3 [369, 325, 576, 401]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCB",
+      "Full name": "Miniature Circuit Breaker",
+      "Rating": "16 A",
+      "Count": 8,
+      "Where to look": "First outgoing feeder to the right of the incomer section (left-central area), single-pole symbol labeled beside the vertical feeder drop \u00b7 Box 4 [598, 369, 720, 484] \u00b7 Second outgoing feeder (moving left to right), in the central-left area; single-pole symbol labeled beside the vertical drop \u00b7 Box 5 [774, 369, 900, 484] \u00b7 Third outgoing feeder (center area), single-pole symbol labeled beside the vertical drop \u00b7 Box 6 [959, 369, 1085, 484] \u00b7 Fourth outgoing feeder (slightly right of center), single-pole symbol labeled beside the vertical drop \u00b7 Box 7 [1143, 369, 1269, 484] \u00b7 Fifth outgoing feeder (right of center), single-pole symbol labeled beside the vertical drop \u00b7 Box 8 [1323, 369, 1449, 484] \u00b7 Sixth outgoing feeder (right-central), single-pole symbol labeled beside the vertical drop \u00b7 Box 9 [1476, 369, 1611, 484] \u00b7 Seventh outgoing feeder (right side), single-pole symbol labeled beside the vertical drop \u00b7 Box 10 [1593, 369, 1728, 484] \u00b7 Eighth outgoing feeder (far right), single-pole symbol labeled beside the vertical drop \u00b7 Box 11 [1674, 369, 1791, 484]"
+    }
+  ],
+  "usage": {
+    "input_tokens": 3088,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1476,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4564
+  },
+  "api_latency_seconds": 20.69,
+  "input_sha256": "75208dd1d8d8f183ddbd42598b91695b35d3613a7d9ea9123904daf5a5099f37",
+  "tiles": [
+    [
+      0,
+      0,
+      1800,
+      1273
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 20.705,
+  "adapter_sha256": null
+}

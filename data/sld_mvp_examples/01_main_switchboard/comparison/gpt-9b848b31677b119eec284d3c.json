@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-MSB",
+  "document_number": "ASPL/LIPL/22076A",
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "page": 4,
+  "render_sha256": "801ada09c8f86504abf1d711aabc945b96e74ce77b653a0b74a691f19d02c873",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 90
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "full-page PNG",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Inspect only the supplied single-line diagram image. Return a JSON object with a detections array. Return one record per drawn circuit breaker or functional fuse group. Count mechanically linked poles as one breaker and linked fuse elements as one group. Exclude lookalikes, schedules and devices mentioned only in text. Each record has class_name (Breaker or Fuse group), abbreviation, full_name, rating_a (a number in amperes), tag (printed feeder or device ID), and location (a plain-English description of where the symbol appears on the page). Use null for any unreadable or uncertain abbreviation, name, rating or tag. Include fuse_elements as a positive integer only if a label explicitly states the quantity of individual fuse elements in that group, otherwise null. Include box only if you can locate the device reliably, as [left,top,right,bottom] on a 0\u20131000 grid from the image's top-left corner. Omit box or use null if the location is verbal only. Use visible linked evidence for labels and ratings and never infer them from repetition."
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796759063,
+    "created_at": 1796759053,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_013589e6cf212245016b185e0d2de887d291819b96df009c2c",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": null,\n      \"rating_a\": 250,\n      \"tag\": \"1F1\",\n      \"location\": \"Upper left area (around grid 11\u201312), first outgoing feeder drop from the 630A busbar\",\n      \"box\": [175, 165, 245, 295]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": null,\n      \"rating_a\": 250,\n      \"tag\": \"1F2\",\n      \"location\": \"Upper left/center (around grid 12\u201313), second outgoing feeder drop from the 630A busbar\",\n      \"box\": [322, 165, 392, 295]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": null,\n      \"rating_a\": 63,\n      \"tag\": \"1F3\",\n      \"location\": \"Upper center (around grid 13), third outgoing feeder drop from the 630A busbar\",\n      \"box\": [450, 165, 520, 295]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": null,\n      \"rating_a\": 63,\n      \"tag\": \"1F4\",\n      \"location\": \"Upper center/right (around grid 14), fourth outgoing feeder drop from the 630A busbar\",\n      \"box\": [560, 165, 635, 295]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"ACB\",\n      \"full_name\": null,\n      \"rating_a\": 630,\n      \"tag\": null,\n      \"location\": \"Upper right of center (around grid 15), incomer ACB shown with relay/CT block and label '630A TP+N,EDO ACB'\",\n      \"box\": [705, 120, 790, 230]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"ACB\",\n      \"full_name\": null,\n      \"rating_a\": 630,\n      \"tag\": \"2Q\",\n      \"location\": \"Top-right (around grid 17), bus coupler ACB labeled '2Q 630A TP+N,EDO ACB'\",\n      \"box\": [833, 120, 945, 265]\n    },\n    {\n      \"class_name\": \"Fuse group\",\n      \"abbreviation\": \"FUSE\",\n      \"full_name\": null,\n      \"rating_a\": 6,\n      \"tag\": \"1F-3F\",\n      \"location\": \"Upper right of center below the incomer ACB circuit, left side of the PT block, labeled '1F-3F 6A,FUSE'\",\n      \"fuse_elements\": null,\n      \"box\": [645, 470, 715, 515]\n    },\n    {\n      \"class_name\": \"Fuse group\",\n      \"abbreviation\": \"FUSE\",\n      \"full_name\": null,\n      \"rating_a\": 6,\n      \"tag\": \"4F-6F\",\n      \"location\": \"Upper right of center below the incomer ACB circuit, right side of the PT block near voltmeter, labeled '4F-6F 6A,FUSE'\",\n      \"fuse_elements\": null,\n      \"box\": [795, 470, 865, 515]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_013589e6cf212245016b185e0ea74c87d2b70a35d4a5ea44ba",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2958,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 785,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3743
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        315.0,
+        210.045,
+        441.0,
+        375.535
+      ],
+      "rating_a": 250,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": null,
+      "tag": "1F1",
+      "location": "Upper left area (around grid 11\u201312), first outgoing feeder drop from the 630A busbar"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        579.6,
+        210.045,
+        705.6,
+        375.535
+      ],
+      "rating_a": 250,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": null,
+      "tag": "1F2",
+      "location": "Upper left/center (around grid 12\u201313), second outgoing feeder drop from the 630A busbar"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        810.0,
+        210.045,
+        936.0,
+        375.535
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": null,
+      "tag": "1F3",
+      "location": "Upper center (around grid 13), third outgoing feeder drop from the 630A busbar"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1008.0,
+        210.045,
+        1143.0,
+        375.535
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": null,
+      "tag": "1F4",
+      "location": "Upper center/right (around grid 14), fourth outgoing feeder drop from the 630A busbar"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1269.0,
+        152.76,
+        1422.0,
+        292.79
+      ],
+      "rating_a": 630,
+      "fuse_elements": null,
+      "abbreviation": "ACB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper right of center (around grid 15), incomer ACB shown with relay/CT block and label '630A TP+N,EDO ACB'"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1499.4,
+        152.76,
+        1701.0,
+        337.345
+      ],
+      "rating_a": 630,
+      "fuse_elements": null,
+      "abbreviation": "ACB",
+      "full_name": null,
+      "tag": "2Q",
+      "location": "Top-right (around grid 17), bus coupler ACB labeled '2Q 630A TP+N,EDO ACB'"
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        1161.0,
+        598.31,
+        1287.0,
+        655.595
+      ],
+      "rating_a": 6,
+      "fuse_elements": null,
+      "abbreviation": "FUSE",
+      "full_name": null,
+      "tag": "1F-3F",
+      "location": "Upper right of center below the incomer ACB circuit, left side of the PT block, labeled '1F-3F 6A,FUSE'"
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        1431.0,
+        598.31,
+        1557.0,
+        655.595
+      ],
+      "rating_a": 6,
+      "fuse_elements": null,
+      "abbreviation": "FUSE",
+      "full_name": null,
+      "tag": "4F-6F",
+      "location": "Upper right of center below the incomer ACB circuit, right side of the PT block near voltmeter, labeled '4F-6F 6A,FUSE'"
+    }
+  ],
+  "tiles": [
+    [
+      0,
+      0,
+      1800,
+      1273
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 13.072,
+  "adapter_sha256": null
+}

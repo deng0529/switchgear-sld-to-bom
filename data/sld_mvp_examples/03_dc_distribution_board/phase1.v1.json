@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-DC",
+  "document_number": "ASPL/LIPL/22076E",
+  "source_sheets": [
+    31,
+    32
+  ],
+  "requirements": [
+    {
+      "device": "Circuit breaker",
+      "circuit_label": "Incoming and battery branches, by position",
+      "source": "BOM sheet 6 (source PDF p. 33), A1; General Notes sheet 2 (PDF p. 29), note 3",
+      "positions": [
+        {
+          "sheet": 31,
+          "circuit": "Incoming and battery branch #1"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Incoming and battery branch #2"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Incoming and battery branch #3"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Incoming and battery branch #1"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Incoming and battery branch #2"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Incoming and battery branch #3"
+        }
+      ],
+      "values": {
+        "subtype": "MCCB",
+        "current_a": 100,
+        "pole_label": "2P",
+        "breaking_capacity_ka": 4,
+        "supply": "DC"
+      },
+      "quantity": 6,
+      "counting_unit": "breaker",
+      "caveat": null,
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Circuit breaker",
+      "circuit_label": "Outgoing DC branches, by position",
+      "source": "BOM sheet 6 (source PDF p. 33), C1; General Notes sheet 2 (PDF p. 29), note 3",
+      "positions": [
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #1"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #2"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #3"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #4"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #5"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #6"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #7"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #1"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #2"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #3"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #4"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #5"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #6"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #7"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #8"
+        }
+      ],
+      "values": {
+        "subtype": "MCB",
+        "current_a": 32,
+        "pole_label": "2P",
+        "breaking_capacity_ka": 4,
+        "supply": "DC"
+      },
+      "quantity": 15,
+      "counting_unit": "breaker",
+      "caveat": null,
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Fuse",
+      "circuit_label": "Control fuse-base entry",
+      "source": "BOM sheet 6 (source PDF p. 33), B7",
+      "positions": [],
+      "values": {
+        "fuse_type": "HRC"
+      },
+      "quantity": 8,
+      "counting_unit": "BOM entry (NOS.)",
+      "caveat": "No source-backed requirement available for link or base current. The BOM entry does not establish eight in-scope drawn fuse links.",
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Fuse",
+      "circuit_label": "Outgoing DC feeder branches only",
+      "source": "SLD sheets 4-5 (source PDF pp. 31-32); BOM sheet 6, C1",
+      "positions": [
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #1"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #2"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #3"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #4"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #5"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #6"
+        },
+        {
+          "sheet": 31,
+          "circuit": "Outgoing branch #7"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #1"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #2"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #3"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #4"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #5"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #6"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #7"
+        },
+        {
+          "sheet": 32,
+          "circuit": "Outgoing branch #8"
+        }
+      ],
+      "values": {},
+      "quantity": 0,
+      "counting_unit": "fuse symbol",
+      "caveat": "Absence check scoped to outgoing branches. Control-circuit links remain subject to review.",
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Fuse",
+      "circuit_label": "Voltage monitoring branch",
+      "source": "Demo assumption for the 250 V DC board; SLD source PDF p. 31 identifies the branch only",
+      "positions": [
+        {
+          "sheet": 31,
+          "circuit": "Voltage monitoring branch"
+        }
+      ],
+      "values": {
+        "link_current_a": 2
+      },
+      "quantity": null,
+      "counting_unit": null,
+      "caveat": null,
+      "basis": "Demo assumption"
+    }
+  ],
+  "board_rule": "Use sheet and branch when feeder tags are blank. Exclude load-break disconnectors. Do not transfer the busbar's 4 kA label to a breaker or count the control fuse base as a link."
+}

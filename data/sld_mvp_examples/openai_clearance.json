@@ -1,0 +1,23 @@
+[
+  {
+    "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+    "page": 4,
+    "provider": "OpenAI Responses",
+    "status": "approved",
+    "approval_reference": "Project user explicitly authorized GPT Vision testing of the first BSPTCL MSB sheet in this chat on 2026-12-08."
+  },
+  {
+    "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+    "page": 54,
+    "provider": "OpenAI Responses",
+    "status": "approved",
+    "approval_reference": "Project user explicitly authorized GPT Vision testing of the first BSPTCL ACP-1 sheet in this chat on 2026-12-08."
+  },
+  {
+    "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+    "page": 31,
+    "provider": "OpenAI Responses",
+    "status": "approved",
+    "approval_reference": "Project user explicitly authorized GPT Vision testing of the first BSPTCL DC sheet in this chat on 2026-12-08."
+  }
+]

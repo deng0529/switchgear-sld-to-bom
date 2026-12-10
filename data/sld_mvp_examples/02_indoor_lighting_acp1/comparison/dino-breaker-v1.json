@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "drawing_id": "example-02",
+  "document_number": "example-02",
+  "source_sha256": "64b67917b6956be09043cb36ce076e7e7f079eb757e124d24d9a29b5dd1d35dc",
+  "page": 1,
+  "render_sha256": "c6faccbc86940d80664df308661621b7ff92dd28ed9aade4b04a48bab5ab4e98",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 0
+  },
+  "method": "dino",
+  "model": "IDEA-Research/grounding-dino-tiny · sha256:1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+  "settings": {
+    "experiment": "Grounding DINO Tuning Smoke Test · selected on p4",
+    "tile": 768,
+    "stride": 576,
+    "page_nms": 0.4,
+    "nms_scope": "per query and class",
+    "layout": "recovered baseline; edge-aligned final tiles",
+    "threads": 8,
+    "device": "cpu",
+    "queries": {
+      "Breaker": {
+        "prompt": "circuit breaker symbol.",
+        "box": 0.4,
+        "text": 0.25,
+        "token": "breaker"
+      }
+    },
+    "snapshot_sha256": {
+      "model.safetensors": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+      "config.json": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a",
+      "preprocessor_config.json": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "tokenizer_config.json": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56",
+      "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "scope_version": "breaker-v1",
+    "input": "Anonymized electrical circuit crop",
+    "input_bounds_xyxy": [
+      177,
+      91,
+      1679,
+      706
+    ],
+    "input_size_px": [
+      1502,
+      615
+    ]
+  },
+  "supported": [
+    "Breaker"
+  ],
+  "raw": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        182.66727447509766,
+        111.34935760498047,
+        944.7532958984375,
+        703.00537109375
+      ],
+      "score": 0.46278560161590576,
+      "evidence": "circuit breaker symbol",
+      "tile": 1
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        753.1274871826172,
+        125.18187713623047,
+        1521,
+        706
+      ],
+      "score": 0.6211614012718201,
+      "evidence": "circuit breaker symbol",
+      "tile": 2
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        911.2393417358398,
+        122.54819297790527,
+        1671.5799560546875,
+        706
+      ],
+      "score": 0.6930216550827026,
+      "evidence": "circuit breaker symbol",
+      "tile": 3
+    }
+  ],
+  "tiles": [
+    [
+      177,
+      91,
+      945,
+      706
+    ],
+    [
+      753,
+      91,
+      1521,
+      706
+    ],
+    [
+      911,
+      91,
+      1679,
+      706
+    ]
+  ],
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        911.2393417358398,
+        122.54819297790527,
+        1671.5799560546875,
+        706
+      ],
+      "score": 0.6930216550827026,
+      "evidence": "circuit breaker symbol",
+      "tile": 3
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        182.66727447509766,
+        111.34935760498047,
+        944.7532958984375,
+        703.00537109375
+      ],
+      "score": 0.46278560161590576,
+      "evidence": "circuit breaker symbol",
+      "tile": 1
+    }
+  ],
+  "processor_sizes_hw": [
+    [
+      800,
+      999
+    ]
+  ],
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.3"
+  },
+  "inference_seconds": 42.203279400011525,
+  "input_sha256": "5b91718e58bc6356d4f425b83d87c65c9f635769ba05261a852e4a3d065a3085",
+  "status": "Completed",
+  "seconds": 44.339,
+  "recorded_utc": "2026-12-09T10:21:13.461353+00:00"
+}

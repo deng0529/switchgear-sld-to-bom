@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-DC",
+  "document_number": "ASPL/LIPL/22076E",
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "page": 31,
+  "render_sha256": "0f1ea0c3350c1953a266b32b87ba68f8d5fc6abb2ebeeef0b8b0dfa24780e5c7",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 90
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "full-page PNG",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Inspect only the supplied single-line diagram image. Return a JSON object with a detections array. Return one record per drawn circuit breaker or functional fuse group. Count mechanically linked poles as one breaker and linked fuse elements as one group. Exclude lookalikes, schedules and devices mentioned only in text. Each record has class_name (Breaker or Fuse group), abbreviation, full_name, rating_a (a number in amperes), tag (printed feeder or device ID), and location (a plain-English description of where the symbol appears on the page). Use null for any unreadable or uncertain abbreviation, name, rating or tag. Include fuse_elements as a positive integer only if a label explicitly states the quantity of individual fuse elements in that group, otherwise null. Include box only if you can locate the device reliably, as [left,top,right,bottom] on a 0\u20131000 grid from the image's top-left corner. Omit box or use null if the location is verbal only. Use visible linked evidence for labels and ratings and never infer them from repetition."
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796759092,
+    "created_at": 1796759079,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0394a6f6748cf63c016b185e26e3c087d2aa282bfb95b959d1",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DP MCCB\",\n      \"full_name\": \"Double-pole moulded case circuit breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Upper half, left side: first outgoing vertical feeder from the top bus, with symbol and label '100A DP MCCB'.\",\n      \"box\": [\n        155,\n        287,\n        207,\n        446\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DP MCCB\",\n      \"full_name\": \"Double-pole moulded case circuit breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Upper half, left side: second outgoing vertical feeder from the top bus, with symbol and label '100A DP MCCB'.\",\n      \"box\": [\n        254,\n        288,\n        312,\n        446\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DP MCCB\",\n      \"full_name\": \"Double-pole moulded case circuit breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Upper half, left-of-center: third outgoing vertical feeder from the top bus, with symbol and label '100A DP MCCB'.\",\n      \"box\": [\n        352,\n        287,\n        411,\n        446\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": null,\n      \"full_name\": \"Loadbreak switch\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Top bus near the middle: inline switch labeled '100ADP LOADBREAK SWITCH'.\",\n      \"box\": [\n        460,\n        145,\n        545,\n        190\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper half, right-of-center: first of the series of vertical outgoing feeders on the bus, labeled '32A DPDC MCB'.\",\n      \"box\": [\n        590,\n        270,\n        638,\n        405\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper half, right-of-center: second vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'.\",\n      \"box\": [\n        663,\n        270,\n        715,\n        405\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper half, right-of-center: third vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'.\",\n      \"box\": [\n        745,\n        270,\n        790,\n        405\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper half, right-of-center: fourth vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'.\",\n      \"box\": [\n        821,\n        270,\n        870,\n        405\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper half, right side: fifth vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'.\",\n      \"box\": [\n        889,\n        270,\n        945,\n        405\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper half, right side: sixth vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'.\",\n      \"box\": [\n        951,\n        270,\n        986,\n        405\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Upper half, far right: seventh vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'.\",\n      \"box\": [\n        975,\n        270,\n        1000,\n        405\n      ]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0394a6f6748cf63c016b185e286aec87d2ba50d9e2f1c05a75",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2958,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1185,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4143
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        279.0,
+        365.351,
+        372.6,
+        567.758
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "DP MCCB",
+      "full_name": "Double-pole moulded case circuit breaker",
+      "tag": null,
+      "location": "Upper half, left side: first outgoing vertical feeder from the top bus, with symbol and label '100A DP MCCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        457.2,
+        366.624,
+        561.6,
+        567.758
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "DP MCCB",
+      "full_name": "Double-pole moulded case circuit breaker",
+      "tag": null,
+      "location": "Upper half, left side: second outgoing vertical feeder from the top bus, with symbol and label '100A DP MCCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        633.6,
+        365.351,
+        739.8,
+        567.758
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "DP MCCB",
+      "full_name": "Double-pole moulded case circuit breaker",
+      "tag": null,
+      "location": "Upper half, left-of-center: third outgoing vertical feeder from the top bus, with symbol and label '100A DP MCCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        828.0,
+        184.585,
+        981.0,
+        241.87
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": null,
+      "full_name": "Loadbreak switch",
+      "tag": null,
+      "location": "Top bus near the middle: inline switch labeled '100ADP LOADBREAK SWITCH'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1062.0,
+        343.71,
+        1148.4,
+        515.565
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Upper half, right-of-center: first of the series of vertical outgoing feeders on the bus, labeled '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1193.4,
+        343.71,
+        1287.0,
+        515.565
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Upper half, right-of-center: second vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1341.0,
+        343.71,
+        1422.0,
+        515.565
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Upper half, right-of-center: third vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1477.8,
+        343.71,
+        1566.0,
+        515.565
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Upper half, right-of-center: fourth vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1600.2,
+        343.71,
+        1701.0,
+        515.565
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Upper half, right side: fifth vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1711.8,
+        343.71,
+        1774.8,
+        515.565
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Upper half, right side: sixth vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1755.0,
+        343.71,
+        1800.0,
+        515.565
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Upper half, far right: seventh vertical outgoing feeder on the bus in the MCB section, labeled '32A DPDC MCB'."
+    }
+  ],
+  "tiles": [
+    [
+      0,
+      0,
+      1800,
+      1273
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 14.327,
+  "adapter_sha256": null
+}

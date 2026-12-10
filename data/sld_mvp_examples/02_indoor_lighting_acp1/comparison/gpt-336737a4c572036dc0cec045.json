@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-ACP1",
+  "document_number": "ASPL/LIPL/22076I",
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "page": 54,
+  "render_sha256": "75208dd1d8d8f183ddbd42598b91695b35d3613a7d9ea9123904daf5a5099f37",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 90
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "full-page PNG",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Inspect only the supplied single-line diagram image. Return a JSON object with a detections array. Return one record per drawn circuit breaker or functional fuse group. Count mechanically linked poles as one breaker and linked fuse elements as one group. Exclude lookalikes, schedules and devices mentioned only in text. Each record has class_name (Breaker or Fuse group), abbreviation, full_name, rating_a (a number in amperes), tag (printed feeder or device ID), and location (a plain-English description of where the symbol appears on the page). Use null for any unreadable or uncertain abbreviation, name, rating or tag. Include fuse_elements as a positive integer only if a label explicitly states the quantity of individual fuse elements in that group, otherwise null. Include box only if you can locate the device reliably, as [left,top,right,bottom] on a 0\u20131000 grid from the image's top-left corner. Omit box or use null if the location is verbal only. Use visible linked evidence for labels and ratings and never infer them from repetition."
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796759077,
+    "created_at": 1796759066,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0e53673a586016fb016b185e1a6a7087d296e75244fca55b08",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"RCCB\",\n      \"full_name\": null,\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Upper-left quadrant, below the busbar on the left feeder section; 4-pole breaker symbol labeled '63A FP RCCB'.\",\n      \"box\": [\n        121,\n        234,\n        223,\n        325\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Left side, below the RCCB in the incomer section; 3-pole breaker symbol labeled '63A TP MCB'.\",\n      \"box\": [\n        120,\n        343,\n        208,\n        416\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle-left area, first outgoing way to the right of the incomer; breaker symbol labeled '16A SP MCB'.\",\n      \"box\": [\n        294,\n        240,\n        346,\n        308\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle area; next outgoing way breaker symbol labeled '16A SP MCB'.\",\n      \"box\": [\n        401,\n        240,\n        452,\n        308\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle area; next outgoing way breaker symbol labeled '16A SP MCB'.\",\n      \"box\": [\n        508,\n        240,\n        559,\n        308\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle area; next outgoing way breaker symbol labeled '16A SP MCB'.\",\n      \"box\": [\n        616,\n        240,\n        667,\n        308\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle-right area; next outgoing way breaker symbol labeled '16A SP MCB'.\",\n      \"box\": [\n        723,\n        240,\n        774,\n        308\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle-right area; next outgoing way breaker symbol labeled '16A SP MCB'.\",\n      \"box\": [\n        830,\n        240,\n        881,\n        308\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper right area; next outgoing way breaker symbol labeled '16A SP MCB'.\",\n      \"box\": [\n        939,\n        240,\n        989,\n        308\n      ]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0e53673a586016fb016b185e1bc21487d296c4539a0592711d",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2958,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 842,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3800
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        217.8,
+        297.882,
+        401.4,
+        413.725
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "RCCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper-left quadrant, below the busbar on the left feeder section; 4-pole breaker symbol labeled '63A FP RCCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        216.0,
+        436.639,
+        374.4,
+        529.568
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Left side, below the RCCB in the incomer section; 3-pole breaker symbol labeled '63A TP MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        529.2,
+        305.52,
+        622.8,
+        392.084
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle-left area, first outgoing way to the right of the incomer; breaker symbol labeled '16A SP MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        721.8,
+        305.52,
+        813.6,
+        392.084
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle area; next outgoing way breaker symbol labeled '16A SP MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        914.4,
+        305.52,
+        1006.2,
+        392.084
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle area; next outgoing way breaker symbol labeled '16A SP MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1108.8,
+        305.52,
+        1200.6,
+        392.084
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle area; next outgoing way breaker symbol labeled '16A SP MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1301.4,
+        305.52,
+        1393.2,
+        392.084
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle-right area; next outgoing way breaker symbol labeled '16A SP MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1494.0,
+        305.52,
+        1585.8,
+        392.084
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle-right area; next outgoing way breaker symbol labeled '16A SP MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1690.2,
+        305.52,
+        1780.2,
+        392.084
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper right area; next outgoing way breaker symbol labeled '16A SP MCB'."
+    }
+  ],
+  "tiles": [
+    [
+      0,
+      0,
+      1800,
+      1273
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 11.572,
+  "adapter_sha256": null
+}

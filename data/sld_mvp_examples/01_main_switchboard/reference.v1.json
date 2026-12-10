@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-MSB",
+  "document_number": "ASPL/LIPL/22076A",
+  "bom_source": {
+    "specification_pdf_page": 2,
+    "drawing_sheet": 6
+  },
+  "notes_source": {
+    "specification_pdf_page": 1,
+    "drawing_sheet": 2
+  },
+  "bom": [
+    {
+      "section": "A",
+      "title": "Incoming and Bus Coupler",
+      "section_quantity": null,
+      "section_unit": null,
+      "items": [
+        {
+          "item_number": 1,
+          "description": "ACB 630A 3P 50KA EDO O/L & S/C TM BASED RELEASE, MC-250V DC, CC-250VDC, ST-250V DC",
+          "quantity": 3,
+          "unit": "NOS.",
+          "make": "C&S/HPL"
+        },
+        {
+          "item_number": 2,
+          "description": "BREAKER CONTROL SWITCH SPRING RETURN WITH 2NO",
+          "quantity": 3,
+          "unit": "NOS.",
+          "make": "KAYCEE"
+        },
+        {
+          "item_number": 3,
+          "description": "NUMERICAL NON DIRECTIONAL 3O/C+1E/F, DRAW OUT, CTR-/1A, AUX.-250V DC",
+          "quantity": 3,
+          "unit": "NOS.",
+          "make": "C&S/JVS/REPUTED"
+        },
+        {
+          "item_number": 4,
+          "description": "NUMERICAL UNDER VOLTAGE RELAY, SENSING-110V AC, AUX.-250V DC",
+          "quantity": 2,
+          "unit": "NOS.",
+          "make": "C&S/JVS/REPUTED"
+        },
+        {
+          "item_number": 5,
+          "description": "MASTER TRIP RELAY (HAND RESET), (3NO+2NC) AUX SUPPLY 250V DC",
+          "quantity": 2,
+          "unit": "NOS.",
+          "make": "C&S/JVS/REPUTED"
+        },
+        {
+          "item_number": 6,
+          "description": "MECHNICAL LOCK FOR ACB WITH KEY-(3LOCKS+2KEY)",
+          "quantity": 1,
+          "unit": "NOS.",
+          "make": "C&S/HPL"
+        },
+        {
+          "item_number": 7,
+          "description": "AUX CONTACTOR 2NO+ 2NC 250V DC",
+          "quantity": 1,
+          "unit": "NOS.",
+          "make": "C&S/HPL"
+        }
+      ]
+    },
+    {
+      "section": "B",
+      "title": "Incoming Metering",
+      "section_quantity": 2,
+      "section_unit": "SET.",
+      "items": [
+        {
+          "item_number": 1,
+          "description": "ANALOG AMMETER CTR-600/1A, CL-1, 96*96SQ.MM. 90DEG",
+          "quantity": 3,
+          "unit": "NOS.",
+          "make": "RISHABH"
+        },
+        {
+          "item_number": 2,
+          "description": "AMP SELECTOR SWITCH 6A",
+          "quantity": 3,
+          "unit": "NOS.",
+          "make": "VAISHNO"
+        },
+        {
+          "item_number": 3,
+          "description": "ANALOG VOLTMETER, PTR-415V/RT3/110V/RT3, 0-500V, 96*96SQ.MM",
+          "quantity": 2,
+          "unit": "NOS.",
+          "make": "RISHABH"
+        },
+        {
+          "item_number": 4,
+          "description": "VOLT SELECTOR SWITCH 6A",
+          "quantity": 2,
+          "unit": "NOS.",
+          "make": "VAISHNO"
+        },
+        {
+          "item_number": 5,
+          "description": "POTENTIAL TRANSFORMER, 415V/RT3/110/RT3, CL-0.5, 50VA, DRY TYPE",
+          "quantity": 6,
+          "unit": "NOS.",
+          "make": "V-CON/REPUTED"
+        },
+        {
+          "item_number": 6,
+          "description": "INDICATING LIGHT LED TYPE, 22.5MM, R,Y,B, ON/OFF",
+          "quantity": 12,
+          "unit": "NOS.",
+          "make": "VAISHNO"
+        },
+        {
+          "item_number": 7,
+          "description": "CURRENT TRANSFORMER, 600/1A CL-1 15VA, RESIN CAST",
+          "quantity": 9,
+          "unit": "NOS.",
+          "make": "AE"
+        },
+        {
+          "item_number": 8,
+          "description": "CURRENT TRANSFORMER, 600/1A CL-5P15 15VA, RESIN CAST",
+          "quantity": 9,
+          "unit": "NOS.",
+          "make": "AE"
+        },
+        {
+          "item_number": 9,
+          "description": "CONTROL FUSE BASE 20/2A HRC",
+          "quantity": 20,
+          "unit": "NOS.",
+          "make": "C&S/HPL"
+        },
+        {
+          "item_number": 10,
+          "description": "A/M SELECTOR SWITCH",
+          "quantity": 1,
+          "unit": "NOS.",
+          "make": "C&S/HPL"
+        },
+        {
+          "item_number": 11,
+          "description": "ON DELAY TIMER",
+          "quantity": 3,
+          "unit": "NOS.",
+          "make": "SELEC"
+        }
+      ]
+    },
+    {
+      "section": "C",
+      "title": "Outgoing",
+      "section_quantity": null,
+      "section_unit": null,
+      "items": [
+        {
+          "item_number": 1,
+          "description": "MCCB 4P 250A 20KA THERMAL MAGNETIC BASED RELEASE",
+          "quantity": 4,
+          "unit": "Nos.",
+          "make": "C&S/HPL"
+        },
+        {
+          "item_number": 2,
+          "description": "ROTARY HANDEL",
+          "quantity": 4,
+          "unit": "Nos.",
+          "make": "C&S/HPL"
+        },
+        {
+          "item_number": 3,
+          "description": "MCCB 4P 63A 20KA THERMAL MAGNETIC BASE RELEASE",
+          "quantity": 3,
+          "unit": "Nos.",
+          "make": "C&S/HPL"
+        },
+        {
+          "item_number": 4,
+          "description": "ROTARY HANDEL",
+          "quantity": 3,
+          "unit": "Nos.",
+          "make": "C&S/HPL"
+        },
+        {
+          "item_number": 5,
+          "description": "THERMOSTETE 30-110 DEGREE CET. WITH SPACE HEATER-60W",
+          "quantity": 2,
+          "unit": "Nos.",
+          "make": "ELCONE/REPUTED"
+        },
+        {
+          "item_number": 6,
+          "description": "SWITCH & SOCKET, 3PIN, 6A, 230V AC",
+          "quantity": 2,
+          "unit": "Nos.",
+          "make": "ANCHOR/REPUTED"
+        },
+        {
+          "item_number": 7,
+          "description": "BULB HOLDER WALL MOUNTED",
+          "quantity": 2,
+          "unit": "Nos.",
+          "make": "ANCHOR/REPUTED"
+        },
+        {
+          "item_number": 8,
+          "description": "DOOR SWITCH",
+          "quantity": 2,
+          "unit": "Nos.",
+          "make": "REPUTED/REPUTED"
+        },
+        {
+          "item_number": 9,
+          "description": "PANEL ILLUMINATION LAMP LED TYPE, 230V AC, 10W",
+          "quantity": 2,
+          "unit": "Nos.",
+          "make": "ANCHOR/REPUTED"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "requirement": "All dimensions are in mm."
+    },
+    {
+      "number": 2,
+      "requirement": "The panels shall be dust & vermin proof, free standing, floor mounted and compartmentalised."
+    },
+    {
+      "number": 3,
+      "requirement": "The panel shall be suitable for 3-phase, 4-wire, 415 V AC, 50 Hz supply."
+    },
+    {
+      "number": 4,
+      "requirement": "The panel shall be fabricated with:\nA. Load bearing members - 2.0 mm CRCA.\nB. Non load bearing members - 1.6 mm CRCA.\nC. Equipment mounting plate - 2.0 mm CRCA.\nD. Undrilled removable gland plate - 3.0 mm CRCA."
+    },
+    {
+      "number": 5,
+      "requirement": "Rubber gasket shall be provided inside the doors to make the panel dust and vermin proof."
+    },
+    {
+      "number": 6,
+      "requirement": "The panel shall be painted with electrostatic powder coating paint after 9 tank process."
+    },
+    {
+      "number": 7,
+      "requirement": "Bus bar shall be of electrolytic grade copper supported on non hygroscopic, non carbonising, corrosion resistance, SMC/DMC insulators."
+    },
+    {
+      "number": 8,
+      "requirement": "Bus bar shall be insulated heat shrinkable coloured PVC sleeves - red, yellow, blue and black for identification."
+    },
+    {
+      "number": 9,
+      "requirement": "Earth bus shall be provided throughout the panel length."
+    },
+    {
+      "number": 10,
+      "requirement": "Control wiring shall be carried out with 1100 V grade PVC insulated copper flexible wire and following colour standard.\nA. AC voltage circuit - Source unclear \u2014 review required (conductor size) sq mm, red, yellow, blue, black.\nB. Current circuit - 2.5 sq mm, red, yellow, blue, black.\nC. AC control CKT - Source unclear \u2014 review required (conductor size) sq mm, red, black.\nD. Grounding - 2.5 sq mm, green."
+    },
+    {
+      "number": 11,
+      "requirement": "The minimum clearance in main busbars shall be as follows:\nA. Between phase to phase - 25 mm.\nB. Between phase to neutral - 25 mm.\nC. Between phase to earth - 25 mm.\nD. Between neutral to earth - 25 mm."
+    },
+    {
+      "number": 12,
+      "requirement": "Name plate shall be provided on each feeder and panel."
+    },
+    {
+      "number": 13,
+      "requirement": "Danger plate shall be provided in each busbar chamber, front and back."
+    },
+    {
+      "number": 14,
+      "requirement": "Panel door lock shall be provided on each door."
+    },
+    {
+      "number": 15,
+      "requirement": "Cable entry as per G.A. drawing."
+    },
+    {
+      "number": 16,
+      "requirement": "Paint shade (powder coated) RAL 7032."
+    }
+  ],
+  "checks": {
+    "bom_scope_sheets": [
+      4,
+      5
+    ],
+    "feeder_groups": [
+      {
+        "section": "A",
+        "item_number": 1,
+        "kind": "ACB",
+        "current_a": 630,
+        "breaking_capacity_ka": 50,
+        "pole_label": null,
+        "feeders": {
+          "4": [
+            "2F1/2F2/2F3",
+            "3F1/3F2/3F3"
+          ],
+          "5": [
+            "2F1/2F2/2F3"
+          ]
+        }
+      },
+      {
+        "section": "C",
+        "item_number": 1,
+        "kind": "MCCB",
+        "current_a": 250,
+        "breaking_capacity_ka": 20,
+        "pole_label": "4P",
+        "feeders": {
+          "4": [
+            "1F1",
+            "1F2"
+          ],
+          "5": [
+            "1F1",
+            "1F2"
+          ]
+        }
+      },
+      {
+        "section": "C",
+        "item_number": 3,
+        "kind": "MCCB",
+        "current_a": 63,
+        "breaking_capacity_ka": 20,
+        "pole_label": "4P",
+        "feeders": {
+          "4": [
+            "1F3",
+            "1F4"
+          ],
+          "5": [
+            "1F3"
+          ]
+        }
+      }
+    ],
+    "supply_note": 3,
+    "supply": {
+      "voltage_v": 415,
+      "supply_type": "AC",
+      "phases": 3,
+      "wires": 4,
+      "frequency_hz": 50
+    }
+  }
+}

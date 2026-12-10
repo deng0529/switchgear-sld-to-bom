@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-ACP1",
+  "document_number": "ASPL/LIPL/22076I",
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "page": 54,
+  "render_sha256": "75208dd1d8d8f183ddbd42598b91695b35d3613a7d9ea9123904daf5a5099f37",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 90
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "full-page PNG",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Inspect only the supplied single-line diagram image. Return a JSON object with a detections array. Return one record per drawn circuit breaker or functional fuse group. Count mechanically linked poles as one breaker and linked fuse elements as one group. Exclude lookalikes, schedules and devices mentioned only in text. Each record has class_name (Breaker or Fuse group), abbreviation, full_name, rating_a (a number in amperes), tag (printed feeder or device ID), and location (a plain-English description of where the symbol appears on the page). Use null for any unreadable or uncertain abbreviation, name, rating or tag. Include fuse_elements as a positive integer only if a label explicitly states the quantity of individual fuse elements in that group, otherwise null. Include box only if you can locate the device reliably, as [left,top,right,bottom] on a 0\u20131000 grid from the image's top-left corner. Omit box or use null if the location is verbal only. Use visible linked evidence for labels and ratings and never infer them from repetition.",
+    "variant": "A",
+    "image_bounds_xyxy": [
+      0,
+      0,
+      1800,
+      1273
+    ],
+    "input_size_px": [
+      1800,
+      1273
+    ],
+    "render_scale_relative": 1,
+    "render_pipeline": "canonical-png-or-pdfium-rerender-v1"
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796761417,
+    "created_at": 1796761406,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0d5fdf4456de7633016b18673dcc4887d29f741f46f5a40acb",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"RCCB\",\n      \"full_name\": null,\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Upper-left quadrant, just below the busbar, at the left-side incomer section (labeled 63A FP RCCB).\",\n      \"box\": [150, 285, 240, 385]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Left side below the RCCB, near the lower-left of the breaker section (labeled 63A TP MCB).\",\n      \"box\": [145, 400, 240, 495]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle-left, first outgoing breaker to the right of the left incomer section (labeled 16A SP MCB).\",\n      \"box\": [305, 305, 365, 420]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle area, second outgoing breaker from left (labeled 16A SP MCB).\",\n      \"box\": [405, 305, 465, 420]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle area, third outgoing breaker from left (labeled 16A SP MCB).\",\n      \"box\": [505, 305, 565, 420]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle area, fourth outgoing breaker from left (labeled 16A SP MCB).\",\n      \"box\": [625, 305, 685, 420]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle-right area, fifth outgoing breaker from left (labeled 16A SP MCB).\",\n      \"box\": [725, 305, 785, 420]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper middle-right area, sixth outgoing breaker from left (labeled 16A SP MCB).\",\n      \"box\": [825, 305, 885, 420]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Upper-right area, seventh outgoing breaker from left (labeled 16A SP MCB).\",\n      \"box\": [905, 305, 965, 420]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": null,\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Far upper-right side, last outgoing breaker shown near the right border (labeled 16A SP MCB).\",\n      \"box\": [935, 300, 995, 425]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0d5fdf4456de7633016b18673ec73087d29edccbbe69a1e815",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2958,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 1536
+      },
+      "output_tokens": 875,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3833
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        270.0,
+        362.805,
+        432.0,
+        490.105
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "RCCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper-left quadrant, just below the busbar, at the left-side incomer section (labeled 63A FP RCCB).",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        261.0,
+        509.2,
+        432.0,
+        630.135
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Left side below the RCCB, near the lower-left of the breaker section (labeled 63A TP MCB).",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        549.0,
+        388.265,
+        657.0,
+        534.66
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle-left, first outgoing breaker to the right of the left incomer section (labeled 16A SP MCB).",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        729.0,
+        388.265,
+        837.0,
+        534.66
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle area, second outgoing breaker from left (labeled 16A SP MCB).",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        909.0,
+        388.265,
+        1017.0,
+        534.66
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle area, third outgoing breaker from left (labeled 16A SP MCB).",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1125.0,
+        388.265,
+        1233.0,
+        534.66
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle area, fourth outgoing breaker from left (labeled 16A SP MCB).",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1305.0,
+        388.265,
+        1413.0,
+        534.66
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle-right area, fifth outgoing breaker from left (labeled 16A SP MCB).",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1485.0,
+        388.265,
+        1593.0,
+        534.66
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper middle-right area, sixth outgoing breaker from left (labeled 16A SP MCB).",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1629.0,
+        388.265,
+        1737.0,
+        534.66
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Upper-right area, seventh outgoing breaker from left (labeled 16A SP MCB).",
+      "evidence": null
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1683.0,
+        381.9,
+        1791.0,
+        541.025
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": null,
+      "tag": null,
+      "location": "Far upper-right side, last outgoing breaker shown near the right border (labeled 16A SP MCB).",
+      "evidence": null
+    }
+  ],
+  "grouped_rows": [
+    {
+      "Device": "Breaker",
+      "Abbreviation": "RCCB",
+      "Full name": "Not extracted",
+      "Rating": "63 A",
+      "Count": 1,
+      "Where to look": "Upper-left quadrant, just below the busbar, at the left-side incomer section (labeled 63A FP RCCB). \u00b7 Box 1 [270, 363, 432, 490]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCB",
+      "Full name": "Not extracted",
+      "Rating": "63 A",
+      "Count": 1,
+      "Where to look": "Left side below the RCCB, near the lower-left of the breaker section (labeled 63A TP MCB). \u00b7 Box 2 [261, 509, 432, 630]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCB",
+      "Full name": "Not extracted",
+      "Rating": "16 A",
+      "Count": 8,
+      "Where to look": "Upper middle-left, first outgoing breaker to the right of the left incomer section (labeled 16A SP MCB). \u00b7 Box 3 [549, 388, 657, 535] \u00b7 Upper middle area, second outgoing breaker from left (labeled 16A SP MCB). \u00b7 Box 4 [729, 388, 837, 535] \u00b7 Upper middle area, third outgoing breaker from left (labeled 16A SP MCB). \u00b7 Box 5 [909, 388, 1017, 535] \u00b7 Upper middle area, fourth outgoing breaker from left (labeled 16A SP MCB). \u00b7 Box 6 [1125, 388, 1233, 535] \u00b7 Upper middle-right area, fifth outgoing breaker from left (labeled 16A SP MCB). \u00b7 Box 7 [1305, 388, 1413, 535] \u00b7 Upper middle-right area, sixth outgoing breaker from left (labeled 16A SP MCB). \u00b7 Box 8 [1485, 388, 1593, 535] \u00b7 Upper-right area, seventh outgoing breaker from left (labeled 16A SP MCB). \u00b7 Box 9 [1629, 388, 1737, 535] \u00b7 Far upper-right side, last outgoing breaker shown near the right border (labeled 16A SP MCB). \u00b7 Box 10 [1683, 382, 1791, 541]"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2958,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1536
+    },
+    "output_tokens": 875,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3833
+  },
+  "api_latency_seconds": 12.337,
+  "input_sha256": "75208dd1d8d8f183ddbd42598b91695b35d3613a7d9ea9123904daf5a5099f37",
+  "tiles": [
+    [
+      0,
+      0,
+      1800,
+      1273
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 12.35,
+  "adapter_sha256": null
+}

@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "drawing_id": "example-03",
+  "document_number": "example-03",
+  "source_sha256": "18e179d4aa4ace676a4110af6793b0d1c4702204a2949d893eb6cf679428c50e",
+  "page": 1,
+  "render_sha256": "efaee7f2ea918f13c312de9410eade80070183d92bb511bfea1f98bfde8a80c6",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 0
+  },
+  "method": "dino",
+  "model": "IDEA-Research/grounding-dino-tiny \u00b7 sha256:1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+  "settings": {
+    "experiment": "Grounding DINO Tuning Smoke Test \u00b7 selected on p4",
+    "tile": 768,
+    "stride": 576,
+    "page_nms": 0.4,
+    "nms_scope": "per query and class",
+    "layout": "recovered baseline; edge-aligned final tiles",
+    "threads": 8,
+    "device": "cpu",
+    "queries": {
+      "Breaker": {
+        "prompt": "circuit breaker symbol.",
+        "box": 0.4,
+        "text": 0.25,
+        "token": "breaker"
+      },
+      "Fuse group": {
+        "prompt": "fuse symbol.",
+        "box": 0.4,
+        "text": 0.25,
+        "token": "fuse"
+      }
+    },
+    "snapshot_sha256": {
+      "model.safetensors": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+      "config.json": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a",
+      "preprocessor_config.json": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "tokenizer_config.json": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56",
+      "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "input": "Anonymized electrical circuit crop",
+    "input_bounds_xyxy": [
+      205,
+      93,
+      1630,
+      673
+    ],
+    "input_size_px": [
+      1425,
+      580
+    ]
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group"
+  ],
+  "raw": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        253.43052673339844,
+        147.49916076660156,
+        957.7208251953125,
+        653.6845092773438
+      ],
+      "score": 0.42657119035720825,
+      "evidence": "circuit breaker symbol",
+      "tile": 1
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        781.0631713867188,
+        152.43497467041016,
+        1549,
+        673
+      ],
+      "score": 0.4911768436431885,
+      "evidence": "circuit breaker symbol",
+      "tile": 2
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        862.3990097045898,
+        151.08519744873047,
+        1611.342041015625,
+        672.8179321289062
+      ],
+      "score": 0.5781856775283813,
+      "evidence": "circuit breaker symbol",
+      "tile": 3
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        253.6423568725586,
+        146.3638572692871,
+        961.132080078125,
+        653.1175537109375
+      ],
+      "score": 0.43601980805397034,
+      "evidence": "fuse symbol",
+      "tile": 1
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        781.1274871826172,
+        153.25082397460938,
+        1549,
+        672.705322265625
+      ],
+      "score": 0.45873719453811646,
+      "evidence": "fuse symbol",
+      "tile": 2
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        862.4053268432617,
+        152.38302993774414,
+        1609.9754028320312,
+        672.8297119140625
+      ],
+      "score": 0.5394782423973083,
+      "evidence": "fuse symbol",
+      "tile": 3
+    }
+  ],
+  "tiles": [
+    [
+      205,
+      93,
+      973,
+      673
+    ],
+    [
+      781,
+      93,
+      1549,
+      673
+    ],
+    [
+      862,
+      93,
+      1630,
+      673
+    ]
+  ],
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        862.3990097045898,
+        151.08519744873047,
+        1611.342041015625,
+        672.8179321289062
+      ],
+      "score": 0.5781856775283813,
+      "evidence": "circuit breaker symbol",
+      "tile": 3
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        253.43052673339844,
+        147.49916076660156,
+        957.7208251953125,
+        653.6845092773438
+      ],
+      "score": 0.42657119035720825,
+      "evidence": "circuit breaker symbol",
+      "tile": 1
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        862.4053268432617,
+        152.38302993774414,
+        1609.9754028320312,
+        672.8297119140625
+      ],
+      "score": 0.5394782423973083,
+      "evidence": "fuse symbol",
+      "tile": 3
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        253.6423568725586,
+        146.3638572692871,
+        961.132080078125,
+        653.1175537109375
+      ],
+      "score": 0.43601980805397034,
+      "evidence": "fuse symbol",
+      "tile": 1
+    }
+  ],
+  "processor_sizes_hw": [
+    [
+      800,
+      1059
+    ]
+  ],
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.3"
+  },
+  "inference_seconds": 67.16188929998316,
+  "status": "Completed",
+  "seconds": 69.116,
+  "input_sha256": "3201028d0e6d5ee01bc3b49b951d977294afea1c416a7d02418c6dff2f271b97",
+  "started_utc": "2026-12-08T22:09:37.584607+00:00"
+}

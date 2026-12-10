@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "drawing_id": "DEMO-SLD-01",
+  "document_number": "DEMO-SLD-01",
+  "source_sha256": "e3303a5d6f9ca99c6123b6d3fd3b99a60e989d07edd99b680e8a383fb8570db7",
+  "page": 1,
+  "render_sha256": "e605cc4ffc9c1a694807ea030e10d79d72a11f3acfc30dba59171a18a3e8297d",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 0
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "full-page PNG",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Inspect only the supplied single-line diagram image. Return a JSON object with a detections array. Return one record per drawn circuit breaker or functional fuse group. Count mechanically linked poles as one breaker and linked fuse elements as one group. Exclude lookalikes, schedules and devices mentioned only in text. Each record has class_name (Breaker or Fuse group), abbreviation, full_name, rating_a (a number in amperes), tag (printed feeder or device ID), and location (a plain-English description of where the symbol appears on the page). Use null for any unreadable or uncertain abbreviation, name, rating or tag. Include fuse_elements as a positive integer only if a label explicitly states the quantity of individual fuse elements in that group, otherwise null. Include box only if you can locate the device reliably, as [left,top,right,bottom] on a 0\u20131000 grid from the image's top-left corner. Omit box or use null if the location is verbal only. Use visible linked evidence for labels and ratings and never infer them from repetition."
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796757685,
+    "created_at": 1796757678,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0f73e06c11e01157016b1858ad5db487d2967b6482612437cb",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Molded Case Circuit Breaker\",\n      \"rating_a\": 125,\n      \"tag\": \"Q0\",\n      \"location\": \"Upper middle of the board, on the incoming supply vertical line above the main horizontal busbar\",\n      \"box\": [\n        483,\n        271,\n        663,\n        430\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": \"Q1\",\n      \"location\": \"Lower left, first outgoing feeder drop from the main busbar (Feeder 1)\",\n      \"box\": [\n        150,\n        582,\n        331,\n        738\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 32,\n      \"tag\": \"Q2\",\n      \"location\": \"Lower middle-left, second outgoing feeder drop from the main busbar (Feeder 2)\",\n      \"box\": [\n        360,\n        582,\n        540,\n        738\n      ]\n    },\n    {\n      \"class_name\": \"Fuse group\",\n      \"abbreviation\": null,\n      \"full_name\": null,\n      \"rating_a\": 6,\n      \"tag\": \"F1\",\n      \"location\": \"Lower middle-right, third outgoing feeder drop from the main busbar (Feeder 3)\",\n      \"fuse_elements\": 3,\n      \"box\": [\n        610,\n        555,\n        741,\n        739\n      ]\n    },\n    {\n      \"class_name\": \"Fuse group\",\n      \"abbreviation\": null,\n      \"full_name\": null,\n      \"rating_a\": 10,\n      \"tag\": \"F2\",\n      \"location\": \"Lower right, fourth outgoing feeder drop from the main busbar (Feeder 4)\",\n      \"fuse_elements\": null,\n      \"box\": [\n        818,\n        555,\n        936,\n        718\n      ]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0f73e06c11e01157016b1858aecc3487d2a9326fd84291d9fe",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2958,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 503,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3461
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        869.4,
+        344.983,
+        1193.4,
+        547.39
+      ],
+      "rating_a": 125,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Molded Case Circuit Breaker",
+      "tag": "Q0",
+      "location": "Upper middle of the board, on the incoming supply vertical line above the main horizontal busbar"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        270.0,
+        740.886,
+        595.8,
+        939.474
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": "Q1",
+      "location": "Lower left, first outgoing feeder drop from the main busbar (Feeder 1)"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        648.0,
+        740.886,
+        972.0,
+        939.474
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": "Q2",
+      "location": "Lower middle-left, second outgoing feeder drop from the main busbar (Feeder 2)"
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        1098.0,
+        706.515,
+        1333.8,
+        940.747
+      ],
+      "rating_a": 6,
+      "fuse_elements": 3,
+      "abbreviation": null,
+      "full_name": null,
+      "tag": "F1",
+      "location": "Lower middle-right, third outgoing feeder drop from the main busbar (Feeder 3)"
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        1472.4,
+        706.515,
+        1684.8,
+        914.014
+      ],
+      "rating_a": 10,
+      "fuse_elements": null,
+      "abbreviation": null,
+      "full_name": null,
+      "tag": "F2",
+      "location": "Lower right, fourth outgoing feeder drop from the main busbar (Feeder 4)"
+    }
+  ],
+  "tiles": [
+    [
+      0,
+      0,
+      1800,
+      1273
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 9.893,
+  "adapter_sha256": null
+}

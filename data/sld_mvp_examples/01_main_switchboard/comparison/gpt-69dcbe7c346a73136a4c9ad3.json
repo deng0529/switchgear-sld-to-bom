@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-MSB",
+  "document_number": "ASPL/LIPL/22076A",
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "page": 4,
+  "render_sha256": "801ada09c8f86504abf1d711aabc945b96e74ce77b653a0b74a691f19d02c873",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 90
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "PDF circuit crop (2\u00d7)",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Identify the circuit breakers and functional fuse groups actually drawn\nin the supplied single-line diagram. Inspect the circuit systematically:\ntrace each busbar branch from left to right, including incoming, outgoing,\nbattery, metering, relay, indication and voltage-transformer branches\nwhere present. Make a second pass for small fuse symbols on auxiliary\nbranches and for repeated feeders that may have been skipped.\n\nReturn one record per physical breaker shown or functional fuse group.\nCount mechanically linked poles as one breaker. Exclude load-break\nswitches, disconnectors, line-end marks and schedule-only entries.\nDistinguish a drawn spare breaker from a spare position with no breaker.\nTreat a single standalone fuse as a group of one where the symbol clearly\nshows one element. Record the element count only when explicit labels\nor separately visible elements establish it.\n\nFor every record, identify the symbol location and give the visible\nevidence for its class, tag and rating. Read each rating from its own\nlinked text. Use null for unreadable or ambiguous fields. Do not infer\nidentical ratings just because feeder symbols repeat. Return the existing\ndetections JSON schema, with an optional evidence field if supported.\nReturn a bounding box only where you can locate the device reliably.\n\nReturn only a JSON object with a detections array. Each record has\nclass_name (Breaker or Fuse group), abbreviation, full_name, rating_a\n(numeric amperes), tag, location (plain English), fuse_elements (positive\ninteger or null), and optional evidence (plain English). If present, box\nis [left,top,right,bottom] on a 0\u20131000 grid relative to the supplied image,\nwith origin at its top-left.",
+    "variant": "C",
+    "image_bounds_xyxy": [
+      190,
+      90,
+      1620,
+      670
+    ],
+    "input_size_px": [
+      2860,
+      1160
+    ],
+    "render_scale_relative": 2,
+    "render_pipeline": "canonical-png-or-pdfium-rerender-v1"
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796761455,
+    "created_at": 1796761439,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_085dbef68115dea6016b18675f64dc87d2993c902c987b4e19",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 250,\n      \"tag\": null,\n      \"location\": \"Left side of diagram: first outgoing vertical feeder drop from the main 630A busbar\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol (semicircular contact) on feeder; text beside it reads \\\"250A FP MCCB\\\".\",\n      \"box\": [70, 150, 140, 365]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 250,\n      \"tag\": null,\n      \"location\": \"Left side of diagram: second outgoing vertical feeder drop from the main busbar (to the right of the first 250A feeder)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol on feeder; text beside it reads \\\"250A FP MCCB\\\".\",\n      \"box\": [300, 150, 370, 365]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Left/middle: third outgoing vertical feeder drop from the main busbar\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol on feeder; text beside it reads \\\"63A FP MCCB\\\".\",\n      \"box\": [530, 150, 600, 365]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCCB\",\n      \"full_name\": \"Moulded Case Circuit Breaker\",\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Left/middle: fourth outgoing vertical feeder drop from the main busbar (right of the 63A feeder)\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol on feeder; text beside it reads \\\"63A FP MCCB\\\".\",\n      \"box\": [750, 150, 820, 365]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"ACB\",\n      \"full_name\": \"Air Circuit Breaker\",\n      \"rating_a\": 630,\n      \"tag\": null,\n      \"location\": \"Middle-right: incomer/feeder vertical branch with relay/CTs shown; ACB symbol near the top of the branch below the busbar\",\n      \"fuse_elements\": null,\n      \"evidence\": \"ACB breaker symbol (open contact with operating mechanism) with nearby text \\\"630A TP+N,EDO ACB\\\".\",\n      \"box\": [1210, 95, 1325, 290]\n    },\n    {\n      \"class_name\": \"Fuse group\",\n      \"abbreviation\": \"FUSE\",\n      \"full_name\": \"Fuse group (PTR primary/aux supply fuse(s))\",\n      \"rating_a\": 6,\n      \"tag\": \"1F-3F\",\n      \"location\": \"Lower middle-right: on the left side of the potential transformer (PTR) primary supply branch, in series before PTR\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Inline fuse symbol (small filled rectangle) labeled \\\"1F-3F 6A,FUSE\\\"; element count not explicitly shown.\",\n      \"box\": [1335, 712, 1415, 760]\n    },\n    {\n      \"class_name\": \"Fuse group\",\n      \"abbreviation\": \"FUSE\",\n      \"full_name\": \"Fuse group (PTR secondary/aux supply fuse(s))\",\n      \"rating_a\": 6,\n      \"tag\": \"4F-6F\",\n      \"location\": \"Lower middle-right: on the right side of the potential transformer (PTR) secondary branch, in series feeding voltmeter/undervoltage circuits\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Inline fuse symbol labeled \\\"4F-6F 6A,FUSE\\\"; element count not explicitly shown.\",\n      \"box\": [1610, 712, 1695, 760]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"ACB\",\n      \"full_name\": \"Air Circuit Breaker\",\n      \"rating_a\": 630,\n      \"tag\": \"20\",\n      \"location\": \"Far right: separate outgoing/incomer cubicle shown boxed; ACB symbol on its vertical conductor below the busbar\",\n      \"fuse_elements\": null,\n      \"evidence\": \"ACB breaker symbol with nearby text \\\"'20' 630A TP+N,EDO ACB\\\".\",\n      \"box\": [1835, 120, 1975, 305]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_085dbef68115dea6016b186760377c87d2936e514fed8e8e3c",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2348,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1085,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3433
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        290.1,
+        177.0,
+        390.2,
+        301.7
+      ],
+      "rating_a": 250,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Left side of diagram: first outgoing vertical feeder drop from the main 630A busbar",
+      "evidence": "Breaker symbol (semicircular contact) on feeder; text beside it reads \"250A FP MCCB\"."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        619.0,
+        177.0,
+        719.1,
+        301.7
+      ],
+      "rating_a": 250,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Left side of diagram: second outgoing vertical feeder drop from the main busbar (to the right of the first 250A feeder)",
+      "evidence": "Breaker symbol on feeder; text beside it reads \"250A FP MCCB\"."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        947.9,
+        177.0,
+        1048.0,
+        301.7
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Left/middle: third outgoing vertical feeder drop from the main busbar",
+      "evidence": "Breaker symbol on feeder; text beside it reads \"63A FP MCCB\"."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1262.5,
+        177.0,
+        1362.6,
+        301.7
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "MCCB",
+      "full_name": "Moulded Case Circuit Breaker",
+      "tag": null,
+      "location": "Left/middle: fourth outgoing vertical feeder drop from the main busbar (right of the 63A feeder)",
+      "evidence": "Breaker symbol on feeder; text beside it reads \"63A FP MCCB\"."
+    },
+    {
+      "class_name": "Breaker",
+      "box": null,
+      "rating_a": 630,
+      "fuse_elements": null,
+      "abbreviation": "ACB",
+      "full_name": "Air Circuit Breaker",
+      "tag": null,
+      "location": "Middle-right: incomer/feeder vertical branch with relay/CTs shown; ACB symbol near the top of the branch below the busbar",
+      "evidence": "ACB breaker symbol (open contact with operating mechanism) with nearby text \"630A TP+N,EDO ACB\"."
+    },
+    {
+      "class_name": "Fuse group",
+      "box": null,
+      "rating_a": 6,
+      "fuse_elements": null,
+      "abbreviation": "FUSE",
+      "full_name": "Fuse group (PTR primary/aux supply fuse(s))",
+      "tag": "1F-3F",
+      "location": "Lower middle-right: on the left side of the potential transformer (PTR) primary supply branch, in series before PTR",
+      "evidence": "Inline fuse symbol (small filled rectangle) labeled \"1F-3F 6A,FUSE\"; element count not explicitly shown."
+    },
+    {
+      "class_name": "Fuse group",
+      "box": null,
+      "rating_a": 6,
+      "fuse_elements": null,
+      "abbreviation": "FUSE",
+      "full_name": "Fuse group (PTR secondary/aux supply fuse(s))",
+      "tag": "4F-6F",
+      "location": "Lower middle-right: on the right side of the potential transformer (PTR) secondary branch, in series feeding voltmeter/undervoltage circuits",
+      "evidence": "Inline fuse symbol labeled \"4F-6F 6A,FUSE\"; element count not explicitly shown."
+    },
+    {
+      "class_name": "Breaker",
+      "box": null,
+      "rating_a": 630,
+      "fuse_elements": null,
+      "abbreviation": "ACB",
+      "full_name": "Air Circuit Breaker",
+      "tag": "20",
+      "location": "Far right: separate outgoing/incomer cubicle shown boxed; ACB symbol on its vertical conductor below the busbar",
+      "evidence": "ACB breaker symbol with nearby text \"'20' 630A TP+N,EDO ACB\"."
+    }
+  ],
+  "grouped_rows": [
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCCB",
+      "Full name": "Moulded Case Circuit Breaker",
+      "Rating": "250 A",
+      "Count": 2,
+      "Where to look": "Left side of diagram: first outgoing vertical feeder drop from the main 630A busbar \u00b7 Box 1 [290, 177, 390, 302] \u00b7 Left side of diagram: second outgoing vertical feeder drop from the main busbar (to the right of the first 250A feeder) \u00b7 Box 2 [619, 177, 719, 302]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCCB",
+      "Full name": "Moulded Case Circuit Breaker",
+      "Rating": "63 A",
+      "Count": 2,
+      "Where to look": "Left/middle: third outgoing vertical feeder drop from the main busbar \u00b7 Box 3 [948, 177, 1048, 302] \u00b7 Left/middle: fourth outgoing vertical feeder drop from the main busbar (right of the 63A feeder) \u00b7 Box 4 [1262, 177, 1363, 302]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "ACB",
+      "Full name": "Air Circuit Breaker",
+      "Rating": "630 A",
+      "Count": 2,
+      "Where to look": "Middle-right: incomer/feeder vertical branch with relay/CTs shown; ACB symbol near the top of the branch below the busbar \u00b7 Far right: separate outgoing/incomer cubicle shown boxed; ACB symbol on its vertical conductor below the busbar (20)"
+    },
+    {
+      "Device": "Fuse group",
+      "Abbreviation": "FUSE",
+      "Full name": "Fuse group (PTR primary/aux supply fuse(s))",
+      "Rating": "6 A",
+      "Count": 1,
+      "Where to look": "Lower middle-right: on the left side of the potential transformer (PTR) primary supply branch, in series before PTR (1F-3F)"
+    },
+    {
+      "Device": "Fuse group",
+      "Abbreviation": "FUSE",
+      "Full name": "Fuse group (PTR secondary/aux supply fuse(s))",
+      "Rating": "6 A",
+      "Count": 1,
+      "Where to look": "Lower middle-right: on the right side of the potential transformer (PTR) secondary branch, in series feeding voltmeter/undervoltage circuits (4F-6F)"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2348,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1085,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3433
+  },
+  "api_latency_seconds": 16.851,
+  "input_sha256": "4567581636feefa3ce135b2d4c5c47d8695f0379ff001e468f5b127b77487701",
+  "tiles": [
+    [
+      190,
+      90,
+      1620,
+      670
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 17.786,
+  "adapter_sha256": null
+}

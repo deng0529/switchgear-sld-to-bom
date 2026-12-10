@@ -1,0 +1,35 @@
+{
+  "BSPTCL-MSB": {
+    "id": "example-01",
+    "title": "415 V Main Switchboard",
+    "revision": "",
+    "filename": "example-01.pdf",
+    "preferred_page": 1,
+    "page_count": 1,
+    "source_url": "",
+    "sha256": "b713c44e295fbb74a4d2fa7855114a2a282b619f66b7cb8f7246450fc9411976",
+    "r2_key": "sld/examples/example-01.pdf"
+  },
+  "BSPTCL-ACP1": {
+    "id": "example-02",
+    "title": "Indoor Lighting Panel",
+    "revision": "",
+    "filename": "example-02.pdf",
+    "preferred_page": 1,
+    "page_count": 1,
+    "source_url": "",
+    "sha256": "64b67917b6956be09043cb36ce076e7e7f079eb757e124d24d9a29b5dd1d35dc",
+    "r2_key": "sld/examples/example-02.pdf"
+  },
+  "BSPTCL-DC": {
+    "id": "example-03",
+    "title": "250 V DC Distribution Board",
+    "revision": "",
+    "filename": "example-03.pdf",
+    "preferred_page": 1,
+    "page_count": 1,
+    "source_url": "",
+    "sha256": "18e179d4aa4ace676a4110af6793b0d1c4702204a2949d893eb6cf679428c50e",
+    "r2_key": "sld/examples/example-03.pdf"
+  }
+}

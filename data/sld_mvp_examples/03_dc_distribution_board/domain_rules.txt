@@ -1,0 +1,30 @@
+03 | 250 V DC Distribution Board | ASPL/LIPL/22076E
+Source: BSPTCL approvedgtpanddrawingsLTpanels-2.pdf.
+sld.pdf pages 1-2 = source pages 31-32.
+technical_specification.pdf pages 1-2 = source pages 29 and 33.
+These are proposed MVP extraction and review rules scoped to this drawing set.
+
+DC-01. Record 250 V DC as the panel supply. Carry DC explicitly into
+catalogue matching. Do not derive a device's breaking capacity from the bus
+label. BOM A1 and C1 give 4 kA for the 100 A DP DC MCCB and the 32 A DP DC
+MCB, respectively. The two SLD sheets show six and fifteen of these devices.
+
+DC-02. The feeder-number cells are blank placeholders. Preserve unknown IDs
+and use the source page, branch position and feeder description for instance
+identity. Keep relay function numbers 27+59 and 96, meter ranges, battery
+labels and equipment ratings in distinct fields.
+
+DC-03. The SLDs label the load-break switches 100 A DP. BOM A3 lists
+125 A 3P switch disconnectors. Keep both values with their source pages and
+hold these lines unpriced until an engineer reconciles the discrepancy. The
+two priced fixture candidates are for testing that the review hold works.
+
+DC-04. The battery symbols show 250 V and 220 V on separate sheets. Treat the
+battery as a scope item requiring review. A panel voltage alone cannot
+specify a battery assembly. Use the confirmed circuit role and rating set to
+match meters, the shunt and relays.
+
+DC-05. Match only a single verified SKU with the required DC rating,
+poles, role and breaking capacity where applicable. Leave conflicts and
+missing pricing-critical ratings unpriced. Treat the specification notes as
+panel requirements for this drawing package.

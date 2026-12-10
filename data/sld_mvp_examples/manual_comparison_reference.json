@@ -1,0 +1,456 @@
+[
+  {
+    "drawing_id": "BSPTCL-MSB",
+    "document_number": "ASPL/LIPL/22076A",
+    "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+    "source_page": 4,
+    "counts": [
+      {
+        "class_name": "Breaker",
+        "subtype": "MCCB",
+        "device": "MCCB",
+        "rating_a": 250,
+        "count": 2,
+        "location": "First two left-side vertical feeders, 1F1 and 1F2."
+      },
+      {
+        "class_name": "Breaker",
+        "subtype": "MCCB",
+        "device": "MCCB",
+        "rating_a": 63,
+        "count": 2,
+        "location": "Third and fourth left-side feeders, 1F3 and 1F4."
+      },
+      {
+        "class_name": "Breaker",
+        "subtype": "ACB",
+        "device": "ACB",
+        "rating_a": 630,
+        "count": 2,
+        "location": "Main incomer and bus-coupler branches."
+      },
+      {
+        "class_name": "Fuse group",
+        "subtype": null,
+        "device": "Fuse groups",
+        "rating_a": null,
+        "count": 2,
+        "location": "Both sides of the potential transformer, 1F–3F and 4F–6F."
+      },
+      {
+        "class_name": "Individual fuse",
+        "subtype": null,
+        "device": "Individual fuses",
+        "rating_a": null,
+        "count": 6,
+        "location": "Three in each of the two PT fuse groups."
+      }
+    ],
+    "overlay": {
+      "status": "Provisional",
+      "render_sha256": "801ada09c8f86504abf1d711aabc945b96e74ce77b653a0b74a691f19d02c873",
+      "boxes": [
+        {
+          "id": "B1",
+          "class_name": "Breaker",
+          "box": [
+            306,
+            244,
+            341,
+            286
+          ]
+        },
+        {
+          "id": "B2",
+          "class_name": "Breaker",
+          "box": [
+            463,
+            243,
+            499,
+            286
+          ]
+        },
+        {
+          "id": "B3",
+          "class_name": "Breaker",
+          "box": [
+            620,
+            242,
+            657,
+            285
+          ]
+        },
+        {
+          "id": "B4",
+          "class_name": "Breaker",
+          "box": [
+            778,
+            241,
+            814,
+            284
+          ]
+        },
+        {
+          "id": "B5",
+          "class_name": "Breaker",
+          "box": [
+            962,
+            172,
+            994,
+            212
+          ]
+        },
+        {
+          "id": "B6",
+          "class_name": "Breaker",
+          "box": [
+            1449,
+            201,
+            1480,
+            241
+          ]
+        },
+        {
+          "id": "F1",
+          "class_name": "Fuse group",
+          "box": [
+            1000,
+            457,
+            1032,
+            473
+          ]
+        },
+        {
+          "id": "F2",
+          "class_name": "Fuse group",
+          "box": [
+            1145,
+            456,
+            1177,
+            473
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "drawing_id": "BSPTCL-ACP1",
+    "document_number": "ASPL/LIPL/22076I",
+    "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+    "source_page": 54,
+    "counts": [
+      {
+        "class_name": "Breaker",
+        "subtype": "RCCB",
+        "device": "Four-pole RCCB",
+        "rating_a": 63,
+        "count": 1,
+        "location": "Left-hand incomer, upper mechanically linked assembly."
+      },
+      {
+        "class_name": "Breaker",
+        "subtype": "MCB",
+        "device": "Three-pole MCB",
+        "rating_a": 63,
+        "count": 1,
+        "location": "Left-hand incomer, linked assembly below the RCCB."
+      },
+      {
+        "class_name": "Breaker",
+        "subtype": "MCB",
+        "device": "Single-pole MCB",
+        "rating_a": 16,
+        "count": 8,
+        "location": "Eight outgoing feeders to the right of the incomer."
+      },
+      {
+        "class_name": "Fuse group",
+        "subtype": null,
+        "device": "Fuse group",
+        "rating_a": null,
+        "count": 1,
+        "location": "Auxiliary branch above the left-hand incomer."
+      },
+      {
+        "class_name": "Individual fuse",
+        "subtype": null,
+        "device": "Individual fuses",
+        "rating_a": null,
+        "count": 3,
+        "location": "Three fuse elements in the auxiliary group."
+      }
+    ],
+    "overlay": {
+      "status": "Provisional",
+      "render_sha256": "75208dd1d8d8f183ddbd42598b91695b35d3613a7d9ea9123904daf5a5099f37",
+      "boxes": [
+        {
+          "id": "B1",
+          "class_name": "Breaker",
+          "box": [
+            273,
+            367,
+            416,
+            408
+          ]
+        },
+        {
+          "id": "B2",
+          "class_name": "Breaker",
+          "box": [
+            273,
+            499,
+            379,
+            542
+          ]
+        },
+        {
+          "id": "B3",
+          "class_name": "Breaker",
+          "box": [
+            567,
+            311,
+            596,
+            351
+          ]
+        },
+        {
+          "id": "B4",
+          "class_name": "Breaker",
+          "box": [
+            711,
+            311,
+            740,
+            351
+          ]
+        },
+        {
+          "id": "B5",
+          "class_name": "Breaker",
+          "box": [
+            855,
+            311,
+            884,
+            351
+          ]
+        },
+        {
+          "id": "B6",
+          "class_name": "Breaker",
+          "box": [
+            999,
+            311,
+            1028,
+            351
+          ]
+        },
+        {
+          "id": "B7",
+          "class_name": "Breaker",
+          "box": [
+            1143,
+            311,
+            1172,
+            351
+          ]
+        },
+        {
+          "id": "B8",
+          "class_name": "Breaker",
+          "box": [
+            1286,
+            311,
+            1315,
+            351
+          ]
+        },
+        {
+          "id": "B9",
+          "class_name": "Breaker",
+          "box": [
+            1430,
+            311,
+            1459,
+            351
+          ]
+        },
+        {
+          "id": "B10",
+          "class_name": "Breaker",
+          "box": [
+            1574,
+            311,
+            1603,
+            351
+          ]
+        },
+        {
+          "id": "F1",
+          "class_name": "Fuse group",
+          "box": [
+            433,
+            264,
+            467,
+            315
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "drawing_id": "BSPTCL-DC",
+    "document_number": "ASPL/LIPL/22076E",
+    "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+    "source_page": 31,
+    "counts": [
+      {
+        "class_name": "Breaker",
+        "subtype": "MCCB",
+        "device": "Double-pole MCCB",
+        "rating_a": 100,
+        "count": 3,
+        "location": "First three left-hand branches, including the battery branch."
+      },
+      {
+        "class_name": "Breaker",
+        "subtype": "MCB",
+        "device": "Double-pole DC MCB",
+        "rating_a": 32,
+        "count": 7,
+        "location": "Seven right-hand outgoing feeder branches."
+      },
+      {
+        "class_name": "Fuse group",
+        "subtype": null,
+        "device": "Fuse group",
+        "rating_a": null,
+        "count": 1,
+        "location": "Small meter/relay branch above the auxiliary switch."
+      },
+      {
+        "class_name": "Individual fuse",
+        "subtype": null,
+        "device": "Individual fuse",
+        "rating_a": null,
+        "count": 1,
+        "location": "Single fuse on the meter/relay branch."
+      }
+    ],
+    "overlay": {
+      "status": "Provisional",
+      "render_sha256": "0f1ea0c3350c1953a266b32b87ba68f8d5fc6abb2ebeeef0b8b0dfa24780e5c7",
+      "boxes": [
+        {
+          "id": "B1",
+          "class_name": "Breaker",
+          "box": [
+            309,
+            359,
+            345,
+            399
+          ]
+        },
+        {
+          "id": "B2",
+          "class_name": "Breaker",
+          "box": [
+            421,
+            359,
+            456,
+            399
+          ]
+        },
+        {
+          "id": "B3",
+          "class_name": "Breaker",
+          "box": [
+            556,
+            359,
+            591,
+            399
+          ]
+        },
+        {
+          "id": "B4",
+          "class_name": "Breaker",
+          "box": [
+            899,
+            296,
+            929,
+            336
+          ]
+        },
+        {
+          "id": "B5",
+          "class_name": "Breaker",
+          "box": [
+            1001,
+            296,
+            1031,
+            336
+          ]
+        },
+        {
+          "id": "B6",
+          "class_name": "Breaker",
+          "box": [
+            1104,
+            296,
+            1134,
+            336
+          ]
+        },
+        {
+          "id": "B7",
+          "class_name": "Breaker",
+          "box": [
+            1206,
+            296,
+            1236,
+            336
+          ]
+        },
+        {
+          "id": "B8",
+          "class_name": "Breaker",
+          "box": [
+            1308,
+            296,
+            1338,
+            336
+          ]
+        },
+        {
+          "id": "B9",
+          "class_name": "Breaker",
+          "box": [
+            1411,
+            296,
+            1441,
+            336
+          ]
+        },
+        {
+          "id": "B10",
+          "class_name": "Breaker",
+          "box": [
+            1513,
+            296,
+            1543,
+            336
+          ]
+        },
+        {
+          "id": "F1",
+          "class_name": "Fuse group",
+          "box": [
+            641,
+            221,
+            654,
+            249
+          ]
+        }
+      ]
+    }
+  }
+]

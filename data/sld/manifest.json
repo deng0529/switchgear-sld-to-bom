@@ -1,0 +1,42 @@
+{
+  "drawings": [
+    {
+      "id": "BSPTCL-MSB",
+      "title": "BSPTCL 415 V Main Switchboard Single Line Diagram",
+      "revision": "",
+      "filename": "approvedgtpanddrawingsLTpanels-2.pdf",
+      "preferred_page": 5,
+      "page_count": 72,
+      "source_url": "https://www.bsptcl.in/Downloads/ApprovedGTPDrawing/LTpanel/132KVLTpanelAsianswitchgear/approvedgtpanddrawingsLTpanels-2.pdf",
+      "sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+      "label": "BSPTCL Main Switchboard",
+      "label_note": "This drawing includes feeder IDs and explicit breaker ratings. Use it to check rating-to-device matching.",
+      "preview_rotation": 90
+    },
+    {
+      "id": "TP51989-29",
+      "title": "Regional Single Line Diagram | CPK, KWA, WIL & WWD (Sheet 29 of 40)",
+      "revision": "BM",
+      "filename": "SNI_RSLD_TP51989-29.pdf",
+      "preferred_page": 1,
+      "page_count": 1,
+      "source_url": "https://static.transpower.co.nz/public/uncontrolled_docs/SNI_RSLD_TP51989-29.pdf?VersionId=FoQPV9qvUY597DFUwiEfdz_gb.OwAeM1",
+      "sha256": "b18f085a3805acfe8a9bcb3d7457cd4884dae35232dc8d5f761eae29a3042d7b",
+      "r2_key": "sld/originals/b18f085a3805acfe8a9bcb3d7457cd4884dae35232dc8d5f761eae29a3042d7b/SNI_RSLD_TP51989-29.pdf",
+      "label": "Transpower SNI",
+      "label_note": "Numbers may identify a device or feeder. A rating needs an explicit annotation or a matching equipment schedule."
+    },
+    {
+      "id": "TRANSPOWER-NETWORK",
+      "title": "Transpower Network Diagrams",
+      "revision": "",
+      "filename": "SpdLocatordwg.pdf",
+      "preferred_page": 3,
+      "page_count": 5,
+      "source_url": "https://static.transpower.co.nz/public/bulk-upload/documents/SpdLocatordwg.pdf?VersionId=yG.TPOjUZoNEKp99wKnmlggwh7Ymk2eN",
+      "sha256": "2cb3ea5c32dda0a8c3a0807fb8de942fc56894adc5000461f2cc1be099895219",
+      "label": "Transpower Network",
+      "label_note": "Numbers may identify a device or feeder. A rating needs an explicit annotation or a matching equipment schedule."
+    }
+  ]
+}

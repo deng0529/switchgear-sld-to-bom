@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-DC",
+  "document_number": "ASPL/LIPL/22076E",
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "page": 31,
+  "render_sha256": "0f1ea0c3350c1953a266b32b87ba68f8d5fc6abb2ebeeef0b8b0dfa24780e5c7",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 90
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "PDF circuit crop (2\u00d7)",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Identify the circuit breakers and functional fuse groups actually drawn\nin the supplied single-line diagram. Inspect the circuit systematically:\ntrace each busbar branch from left to right, including incoming, outgoing,\nbattery, metering, relay, indication and voltage-transformer branches\nwhere present. Make a second pass for small fuse symbols on auxiliary\nbranches and for repeated feeders that may have been skipped.\n\nReturn one record per physical breaker shown or functional fuse group.\nCount mechanically linked poles as one breaker. Exclude load-break\nswitches, disconnectors, line-end marks and schedule-only entries.\nDistinguish a drawn spare breaker from a spare position with no breaker.\nTreat a single standalone fuse as a group of one where the symbol clearly\nshows one element. Record the element count only when explicit labels\nor separately visible elements establish it.\n\nFor every record, identify the symbol location and give the visible\nevidence for its class, tag and rating. Read each rating from its own\nlinked text. Use null for unreadable or ambiguous fields. Do not infer\nidentical ratings just because feeder symbols repeat. Return the existing\ndetections JSON schema, with an optional evidence field if supported.\nReturn a bounding box only where you can locate the device reliably.\n\nReturn only a JSON object with a detections array. Each record has\nclass_name (Breaker or Fuse group), abbreviation, full_name, rating_a\n(numeric amperes), tag, location (plain English), fuse_elements (positive\ninteger or null), and optional evidence (plain English). If present, box\nis [left,top,right,bottom] on a 0\u20131000 grid relative to the supplied image,\nwith origin at its top-left.",
+    "variant": "C",
+    "image_bounds_xyxy": [
+      205,
+      93,
+      1630,
+      673
+    ],
+    "input_size_px": [
+      2850,
+      1160
+    ],
+    "render_scale_relative": 2,
+    "render_pipeline": "canonical-png-or-pdfium-rerender-v1"
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796761404,
+    "created_at": 1796761388,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_06b33bddaff91a68016b18672be64c87d2b3334c0a292ced39",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DP MCCB\",\n      \"full_name\": \"Double-pole molded-case circuit breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Far left outgoing feeder from the main top busbar; first vertical drop with breaker symbol and text '100A DP MCCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol on the feeder labeled '100A DP MCCB'.\",\n      \"box\": [\n        60,\n        320,\n        130,\n        520\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DP MCCB\",\n      \"full_name\": \"Double-pole molded-case circuit breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Left side, second vertical drop from the busbar (branch with shunt/ammeter and battery connection); breaker labeled '100A DP MCCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol on the feeder labeled '100A DP MCCB'.\",\n      \"box\": [\n        210,\n        320,\n        290,\n        520\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DP MCCB\",\n      \"full_name\": \"Double-pole molded-case circuit breaker\",\n      \"rating_a\": 100,\n      \"tag\": null,\n      \"location\": \"Left-middle, third vertical drop from the busbar; breaker labeled '100A DP MCCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Breaker symbol on the feeder labeled '100A DP MCCB'.\",\n      \"box\": [\n        380,\n        320,\n        455,\n        520\n      ]\n    },\n    {\n      \"class_name\": \"Fuse group\",\n      \"abbreviation\": null,\n      \"full_name\": \"Fuse (single element shown) in auxiliary metering/relay branch\",\n      \"rating_a\": null,\n      \"tag\": null,\n      \"location\": \"Upper left-middle auxiliary branch near the voltmeter/relay blocks (around the 'SWITCH' and '27+59' labels); small inline fuse symbol above the 'SWITCH'.\",\n      \"fuse_elements\": 1,\n      \"evidence\": \"Single small rectangular fuse symbol drawn in series on the auxiliary vertical branch; no readable amp rating text next to it.\",\n      \"box\": [\n        405,\n        165,\n        430,\n        260\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Right of center; first of the repeated outgoing feeders from the busbar labeled '32A DPDC MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Feeder breaker symbol with adjacent text '32A DPDC MCB'.\",\n      \"box\": [\n        520,\n        285,\n        585,\n        430\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Right of center; second repeated outgoing feeder labeled '32A DPDC MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Feeder breaker symbol with adjacent text '32A DPDC MCB'.\",\n      \"box\": [\n        610,\n        285,\n        675,\n        430\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Right of center; third repeated outgoing feeder labeled '32A DPDC MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Feeder breaker symbol with adjacent text '32A DPDC MCB'.\",\n      \"box\": [\n        705,\n        285,\n        770,\n        430\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Right side; fourth repeated outgoing feeder labeled '32A DPDC MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Feeder breaker symbol with adjacent text '32A DPDC MCB'.\",\n      \"box\": [\n        790,\n        285,\n        855,\n        430\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Right side; fifth repeated outgoing feeder labeled '32A DPDC MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Feeder breaker symbol with adjacent text '32A DPDC MCB'.\",\n      \"box\": [\n        875,\n        285,\n        940,\n        430\n      ]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"DPDC MCB\",\n      \"full_name\": \"Double-pole DC miniature circuit breaker\",\n      \"rating_a\": 32,\n      \"tag\": null,\n      \"location\": \"Far right; sixth repeated outgoing feeder labeled '32A DPDC MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Feeder breaker symbol with adjacent text '32A DPDC MCB'.\",\n      \"box\": [\n        950,\n        285,\n        998,\n        430\n      ]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_06b33bddaff91a68016b18672d3cf087d2a564be3da96b2b62",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2425,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1337,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3762
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        290.5,
+        278.6,
+        390.25,
+        394.6
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "DP MCCB",
+      "full_name": "Double-pole molded-case circuit breaker",
+      "tag": null,
+      "location": "Far left outgoing feeder from the main top busbar; first vertical drop with breaker symbol and text '100A DP MCCB'.",
+      "evidence": "Breaker symbol on the feeder labeled '100A DP MCCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        504.25,
+        278.6,
+        618.25,
+        394.6
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "DP MCCB",
+      "full_name": "Double-pole molded-case circuit breaker",
+      "tag": null,
+      "location": "Left side, second vertical drop from the busbar (branch with shunt/ammeter and battery connection); breaker labeled '100A DP MCCB'.",
+      "evidence": "Breaker symbol on the feeder labeled '100A DP MCCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        746.5,
+        278.6,
+        853.375,
+        394.6
+      ],
+      "rating_a": 100,
+      "fuse_elements": null,
+      "abbreviation": "DP MCCB",
+      "full_name": "Double-pole molded-case circuit breaker",
+      "tag": null,
+      "location": "Left-middle, third vertical drop from the busbar; breaker labeled '100A DP MCCB'.",
+      "evidence": "Breaker symbol on the feeder labeled '100A DP MCCB'."
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        782.125,
+        188.7,
+        817.75,
+        243.8
+      ],
+      "rating_a": null,
+      "fuse_elements": 1,
+      "abbreviation": null,
+      "full_name": "Fuse (single element shown) in auxiliary metering/relay branch",
+      "tag": null,
+      "location": "Upper left-middle auxiliary branch near the voltmeter/relay blocks (around the 'SWITCH' and '27+59' labels); small inline fuse symbol above the 'SWITCH'.",
+      "evidence": "Single small rectangular fuse symbol drawn in series on the auxiliary vertical branch; no readable amp rating text next to it."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        946.0,
+        258.3,
+        1038.625,
+        342.4
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Right of center; first of the repeated outgoing feeders from the busbar labeled '32A DPDC MCB'.",
+      "evidence": "Feeder breaker symbol with adjacent text '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1074.25,
+        258.3,
+        1166.875,
+        342.4
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Right of center; second repeated outgoing feeder labeled '32A DPDC MCB'.",
+      "evidence": "Feeder breaker symbol with adjacent text '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1209.625,
+        258.3,
+        1302.25,
+        342.4
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Right of center; third repeated outgoing feeder labeled '32A DPDC MCB'.",
+      "evidence": "Feeder breaker symbol with adjacent text '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1330.75,
+        258.3,
+        1423.375,
+        342.4
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Right side; fourth repeated outgoing feeder labeled '32A DPDC MCB'.",
+      "evidence": "Feeder breaker symbol with adjacent text '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1451.875,
+        258.3,
+        1544.5,
+        342.4
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Right side; fifth repeated outgoing feeder labeled '32A DPDC MCB'.",
+      "evidence": "Feeder breaker symbol with adjacent text '32A DPDC MCB'."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1558.75,
+        258.3,
+        1627.15,
+        342.4
+      ],
+      "rating_a": 32,
+      "fuse_elements": null,
+      "abbreviation": "DPDC MCB",
+      "full_name": "Double-pole DC miniature circuit breaker",
+      "tag": null,
+      "location": "Far right; sixth repeated outgoing feeder labeled '32A DPDC MCB'.",
+      "evidence": "Feeder breaker symbol with adjacent text '32A DPDC MCB'."
+    }
+  ],
+  "grouped_rows": [
+    {
+      "Device": "Breaker",
+      "Abbreviation": "DP MCCB",
+      "Full name": "Double-pole molded-case circuit breaker",
+      "Rating": "100 A",
+      "Count": 3,
+      "Where to look": "Far left outgoing feeder from the main top busbar; first vertical drop with breaker symbol and text '100A DP MCCB'. \u00b7 Box 1 [290, 279, 390, 395] \u00b7 Left side, second vertical drop from the busbar (branch with shunt/ammeter and battery connection); breaker labeled '100A DP MCCB'. \u00b7 Box 2 [504, 279, 618, 395] \u00b7 Left-middle, third vertical drop from the busbar; breaker labeled '100A DP MCCB'. \u00b7 Box 3 [746, 279, 853, 395]"
+    },
+    {
+      "Device": "Fuse group",
+      "Abbreviation": "Not extracted",
+      "Full name": "Fuse (single element shown) in auxiliary metering/relay branch",
+      "Rating": "Not extracted",
+      "Count": 1,
+      "Where to look": "Upper left-middle auxiliary branch near the voltmeter/relay blocks (around the 'SWITCH' and '27+59' labels); small inline fuse symbol above the 'SWITCH'. \u00b7 Box 4 [782, 189, 818, 244]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "DPDC MCB",
+      "Full name": "Double-pole DC miniature circuit breaker",
+      "Rating": "32 A",
+      "Count": 6,
+      "Where to look": "Right of center; first of the repeated outgoing feeders from the busbar labeled '32A DPDC MCB'. \u00b7 Box 5 [946, 258, 1039, 342] \u00b7 Right of center; second repeated outgoing feeder labeled '32A DPDC MCB'. \u00b7 Box 6 [1074, 258, 1167, 342] \u00b7 Right of center; third repeated outgoing feeder labeled '32A DPDC MCB'. \u00b7 Box 7 [1210, 258, 1302, 342] \u00b7 Right side; fourth repeated outgoing feeder labeled '32A DPDC MCB'. \u00b7 Box 8 [1331, 258, 1423, 342] \u00b7 Right side; fifth repeated outgoing feeder labeled '32A DPDC MCB'. \u00b7 Box 9 [1452, 258, 1544, 342] \u00b7 Far right; sixth repeated outgoing feeder labeled '32A DPDC MCB'. \u00b7 Box 10 [1559, 258, 1627, 342]"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2425,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1337,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3762
+  },
+  "api_latency_seconds": 17.362,
+  "input_sha256": "9366a526d01ed88119678f6a72095be06cb1a93af5e8a7adab14ac12e56dc752",
+  "tiles": [
+    [
+      205,
+      93,
+      1630,
+      673
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 18.385,
+  "adapter_sha256": null
+}

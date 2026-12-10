@@ -1,0 +1,1464 @@
+{
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "render_sha256": "0f1ea0c3350c1953a266b32b87ba68f8d5fc6abb2ebeeef0b8b0dfa24780e5c7",
+  "page": 31,
+  "yolo_model": "YOLO11 · experiment 2 · sha256:bd2b69cc1a40087d43dfa4df2a62f36ce5f7dc8cbc87b5fe0224babe6a6d83fd",
+  "yolo_settings": {
+    "tile": 512,
+    "stride": 384,
+    "confidence": 0.5,
+    "page_nms": 0.3,
+    "tile_nms": 0.4,
+    "imgsz": 512,
+    "batch": 8,
+    "threads": 8,
+    "device": "cpu",
+    "runner_sha256": "07b880222921125149d7319eb4ea6b2dd9276070aad4190fe5da16c0e2f9eab8",
+    "frozen_settings_sha256": "889b4ecfcb1e7769614b0987ba12aeca8457f9b77bf870060628d09efc5b4548"
+  },
+  "ocr_packages": [
+    "colorama-0.4.6.dist-info",
+    "flatbuffers-25.12.19.dist-info",
+    "numpy-2.5.5.dist-info",
+    "onnxruntime-1.32.0.dist-info",
+    "opencv_python-5.1.0.95.dist-info",
+    "packaging-26.4.dist-info",
+    "pillow-13.0.0.dist-info",
+    "protobuf-7.36.2.dist-info",
+    "pyclipper-1.4.0.dist-info",
+    "pyyaml-6.0.4.dist-info",
+    "rapidocr_onnxruntime-1.4.4.dist-info",
+    "shapely-2.2.0.dist-info",
+    "six-1.17.0.dist-info",
+    "tqdm-4.70.1.dist-info"
+  ],
+  "association_sha256": "cddd2a2ba797f241eab2bfa424b2047c73479c5068abd74f88d172270b6f81d2",
+  "ocr_version": "1.4.4",
+  "raw_candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        422.3838882446289,
+        348.7056884765625,
+        460.689208984375,
+        402.7132568359375
+      ],
+      "score": 0.995429515838623,
+      "id": "B1"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        310.58624267578125,
+        350.31219482421875,
+        348.35760498046875,
+        402.644287109375
+      ],
+      "score": 0.9944629073143005,
+      "id": "B2"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1102.9920654296875,
+        291.162353515625,
+        1135.767822265625,
+        337.179443359375
+      ],
+      "score": 0.994138240814209,
+      "id": "B3"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        557.8422241210938,
+        350.6201171875,
+        593.4657897949219,
+        401.6395263671875
+      ],
+      "score": 0.9934053421020508,
+      "id": "B4"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1205.8211364746094,
+        290.410400390625,
+        1238.5836181640625,
+        336.81427001953125
+      ],
+      "score": 0.9932340979576111,
+      "id": "B5"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1000.5335693359375,
+        291.7812805175781,
+        1033.4683837890625,
+        337.4803161621094
+      ],
+      "score": 0.9931922554969788,
+      "id": "B6"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1511.7137451171875,
+        290.9665832519531,
+        1546.25830078125,
+        336.8971862792969
+      ],
+      "score": 0.9925663471221924,
+      "id": "B7"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1309.6976013183594,
+        289.713134765625,
+        1341.3585510253906,
+        337.0853271484375
+      ],
+      "score": 0.9852348566055298,
+      "id": "B8"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1411.1722717285156,
+        289.4247741699219,
+        1444.0738220214844,
+        337.4032287597656
+      ],
+      "score": 0.982779860496521,
+      "id": "B9"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        898.3725891113281,
+        291.2124938964844,
+        932.3123474121094,
+        337.4515075683594
+      ],
+      "score": 0.9827059507369995,
+      "id": "B10"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        711.8128356933594,
+        137.22645568847656,
+        753.8640441894531,
+        170.67164611816406
+      ],
+      "score": 0.6890475749969482,
+      "id": "B11"
+    }
+  ],
+  "ocr_lines": [
+    {
+      "box": [
+        711.0,
+        104.0,
+        755.5,
+        115.5
+      ],
+      "text": "100ADP",
+      "confidence": 0.997229665517807
+    },
+    {
+      "box": [
+        704.5,
+        118.0,
+        772.25,
+        129.0
+      ],
+      "text": "LOADBREAK",
+      "confidence": 0.9936644302474128
+    },
+    {
+      "box": [
+        714.25,
+        131.5,
+        757.0,
+        143.5
+      ],
+      "text": "SWITCH",
+      "confidence": 0.9328754345575968
+    },
+    {
+      "box": [
+        862.75,
+        295.0,
+        888.0,
+        308.75
+      ],
+      "text": "32A",
+      "confidence": 0.9969918529192606
+    },
+    {
+      "box": [
+        1168,
+        295,
+        1199,
+        307
+      ],
+      "text": "32A",
+      "confidence": 0.9951698382695516,
+      "recognition_crop": [
+        1168,
+        295,
+        1199,
+        307
+      ],
+      "original_text": "32"
+    },
+    {
+      "box": [
+        1270,
+        295,
+        1302,
+        307
+      ],
+      "text": "32A",
+      "confidence": 0.9949840903282166,
+      "recognition_crop": [
+        1270,
+        295,
+        1302,
+        307
+      ],
+      "original_text": "32"
+    },
+    {
+      "box": [
+        1373,
+        295,
+        1405,
+        307
+      ],
+      "text": "32A",
+      "confidence": 0.9948912858963013,
+      "recognition_crop": [
+        1373,
+        295,
+        1405,
+        307
+      ],
+      "original_text": "32"
+    },
+    {
+      "box": [
+        1476,
+        295,
+        1507,
+        307
+      ],
+      "text": "32A",
+      "confidence": 0.9944734374682108,
+      "recognition_crop": [
+        1476,
+        295,
+        1507,
+        307
+      ],
+      "original_text": "32"
+    },
+    {
+      "box": [
+        963,
+        296,
+        995,
+        308
+      ],
+      "text": "32A",
+      "confidence": 0.9960692326227824,
+      "recognition_crop": [
+        963,
+        296,
+        995,
+        308
+      ],
+      "original_text": "32"
+    },
+    {
+      "box": [
+        1065,
+        296,
+        1097,
+        308
+      ],
+      "text": "32A",
+      "confidence": 0.9954827030499777,
+      "recognition_crop": [
+        1065,
+        296,
+        1097,
+        308
+      ],
+      "original_text": "32"
+    },
+    {
+      "box": [
+        1474.0,
+        307.75,
+        1506.5,
+        319.25
+      ],
+      "text": "DPDC",
+      "confidence": 0.9986045509576797
+    },
+    {
+      "box": [
+        1371.75,
+        308.25,
+        1404.0,
+        319.5
+      ],
+      "text": "DPDC",
+      "confidence": 0.998749777674675
+    },
+    {
+      "box": [
+        1269.25,
+        308.5,
+        1301.5,
+        319.25
+      ],
+      "text": "DPDC",
+      "confidence": 0.9963309913873672
+    },
+    {
+      "box": [
+        1167.0,
+        308.75,
+        1199.0,
+        319.75
+      ],
+      "text": "DPDC",
+      "confidence": 0.9966024458408356
+    },
+    {
+      "box": [
+        1064.5,
+        309.0,
+        1096.75,
+        320.0
+      ],
+      "text": "DPDC",
+      "confidence": 0.9935447126626968
+    },
+    {
+      "box": [
+        858.75,
+        309.25,
+        891.0,
+        320.25
+      ],
+      "text": "DPDC",
+      "confidence": 0.994948536157608
+    },
+    {
+      "box": [
+        962.0,
+        309.25,
+        994.0,
+        320.25
+      ],
+      "text": "DPDC",
+      "confidence": 0.9960434883832932
+    },
+    {
+      "box": [
+        1475.75,
+        318.75,
+        1503.25,
+        331.75
+      ],
+      "text": "MCB",
+      "confidence": 0.9939329624176025
+    },
+    {
+      "box": [
+        1373.75,
+        319.5,
+        1400.5,
+        331.75
+      ],
+      "text": "MCB",
+      "confidence": 0.9904836416244507
+    },
+    {
+      "box": [
+        1066.0,
+        320.0,
+        1093.0,
+        332.25
+      ],
+      "text": "MCB",
+      "confidence": 0.9933378299077352
+    },
+    {
+      "box": [
+        1271.0,
+        320.0,
+        1298.0,
+        332.0
+      ],
+      "text": "MCB",
+      "confidence": 0.9926256934801737
+    },
+    {
+      "box": [
+        1168.5,
+        320.25,
+        1195.75,
+        332.25
+      ],
+      "text": "MCB",
+      "confidence": 0.9950244029362997
+    },
+    {
+      "box": [
+        963.5,
+        320.5,
+        990.75,
+        332.5
+      ],
+      "text": "MCB",
+      "confidence": 0.9942682385444641
+    },
+    {
+      "box": [
+        861.25,
+        320.75,
+        888.0,
+        332.5
+      ],
+      "text": "MCB",
+      "confidence": 0.9917610883712769
+    },
+    {
+      "box": [
+        917.5,
+        322.5,
+        928.25,
+        337.25
+      ],
+      "text": "P",
+      "confidence": 0.7874525189399719
+    },
+    {
+      "box": [
+        600.5,
+        340.75,
+        641.5,
+        352.75
+      ],
+      "text": "300-0-",
+      "confidence": 0.9686487019062042
+    },
+    {
+      "box": [
+        510.5,
+        358.25,
+        541.5,
+        370.75
+      ],
+      "text": "100A",
+      "confidence": 0.9978243559598923
+    },
+    {
+      "box": [
+        263.75,
+        359.0,
+        294.25,
+        370.5
+      ],
+      "text": "100A",
+      "confidence": 0.9975906759500504
+    },
+    {
+      "box": [
+        373,
+        359,
+        412,
+        371
+      ],
+      "text": "100A",
+      "confidence": 0.9978403002023697,
+      "recognition_crop": [
+        373,
+        359,
+        412,
+        371
+      ],
+      "original_text": "100"
+    },
+    {
+      "box": [
+        270.5,
+        371.25,
+        288.0,
+        383.5
+      ],
+      "text": "DP",
+      "confidence": 0.9990669190883636
+    },
+    {
+      "box": [
+        382.25,
+        371.25,
+        400.5,
+        383.5
+      ],
+      "text": "DP",
+      "confidence": 0.9988581836223602
+    },
+    {
+      "box": [
+        517.5,
+        371.25,
+        535.0,
+        383.25
+      ],
+      "text": "DP",
+      "confidence": 0.9955075979232788
+    },
+    {
+      "box": [
+        370,
+        383,
+        412,
+        395
+      ],
+      "text": "MCCB",
+      "confidence": 0.957663431763649,
+      "recognition_crop": [
+        370,
+        383,
+        412,
+        395
+      ],
+      "original_text": "MCC"
+    },
+    {
+      "box": [
+        506.75,
+        383.25,
+        541.25,
+        396.5
+      ],
+      "text": "MCCB",
+      "confidence": 0.995173990726471
+    },
+    {
+      "box": [
+        260.0,
+        384.0,
+        294.25,
+        395.5
+      ],
+      "text": "MCCB",
+      "confidence": 0.994774654507637
+    }
+  ],
+  "label_blocks": [
+    {
+      "id": "L1",
+      "box": [
+        704.5,
+        104.0,
+        772.25,
+        143.5
+      ],
+      "lines": [
+        {
+          "box": [
+            711.0,
+            104.0,
+            755.5,
+            115.5
+          ],
+          "text": "100ADP",
+          "confidence": 0.997229665517807
+        },
+        {
+          "box": [
+            704.5,
+            118.0,
+            772.25,
+            129.0
+          ],
+          "text": "LOADBREAK",
+          "confidence": 0.9936644302474128
+        },
+        {
+          "box": [
+            714.25,
+            131.5,
+            757.0,
+            143.5
+          ],
+          "text": "SWITCH",
+          "confidence": 0.9328754345575968
+        }
+      ],
+      "text": "100ADP LOADBREAK SWITCH"
+    },
+    {
+      "id": "L2",
+      "box": [
+        858.75,
+        295.0,
+        891.0,
+        332.5
+      ],
+      "lines": [
+        {
+          "box": [
+            862.75,
+            295.0,
+            888.0,
+            308.75
+          ],
+          "text": "32A",
+          "confidence": 0.9969918529192606
+        },
+        {
+          "box": [
+            858.75,
+            309.25,
+            891.0,
+            320.25
+          ],
+          "text": "DPDC",
+          "confidence": 0.994948536157608
+        },
+        {
+          "box": [
+            861.25,
+            320.75,
+            888.0,
+            332.5
+          ],
+          "text": "MCB",
+          "confidence": 0.9917610883712769
+        }
+      ],
+      "text": "32A DPDC MCB"
+    },
+    {
+      "id": "L3",
+      "box": [
+        1167.0,
+        295,
+        1199,
+        332.25
+      ],
+      "lines": [
+        {
+          "box": [
+            1168,
+            295,
+            1199,
+            307
+          ],
+          "text": "32A",
+          "confidence": 0.9951698382695516,
+          "recognition_crop": [
+            1168,
+            295,
+            1199,
+            307
+          ],
+          "original_text": "32"
+        },
+        {
+          "box": [
+            1167.0,
+            308.75,
+            1199.0,
+            319.75
+          ],
+          "text": "DPDC",
+          "confidence": 0.9966024458408356
+        },
+        {
+          "box": [
+            1168.5,
+            320.25,
+            1195.75,
+            332.25
+          ],
+          "text": "MCB",
+          "confidence": 0.9950244029362997
+        }
+      ],
+      "text": "32A DPDC MCB"
+    },
+    {
+      "id": "L4",
+      "box": [
+        1269.25,
+        295,
+        1302,
+        332.0
+      ],
+      "lines": [
+        {
+          "box": [
+            1270,
+            295,
+            1302,
+            307
+          ],
+          "text": "32A",
+          "confidence": 0.9949840903282166,
+          "recognition_crop": [
+            1270,
+            295,
+            1302,
+            307
+          ],
+          "original_text": "32"
+        },
+        {
+          "box": [
+            1269.25,
+            308.5,
+            1301.5,
+            319.25
+          ],
+          "text": "DPDC",
+          "confidence": 0.9963309913873672
+        },
+        {
+          "box": [
+            1271.0,
+            320.0,
+            1298.0,
+            332.0
+          ],
+          "text": "MCB",
+          "confidence": 0.9926256934801737
+        }
+      ],
+      "text": "32A DPDC MCB"
+    },
+    {
+      "id": "L5",
+      "box": [
+        1371.75,
+        295,
+        1405,
+        331.75
+      ],
+      "lines": [
+        {
+          "box": [
+            1373,
+            295,
+            1405,
+            307
+          ],
+          "text": "32A",
+          "confidence": 0.9948912858963013,
+          "recognition_crop": [
+            1373,
+            295,
+            1405,
+            307
+          ],
+          "original_text": "32"
+        },
+        {
+          "box": [
+            1371.75,
+            308.25,
+            1404.0,
+            319.5
+          ],
+          "text": "DPDC",
+          "confidence": 0.998749777674675
+        },
+        {
+          "box": [
+            1373.75,
+            319.5,
+            1400.5,
+            331.75
+          ],
+          "text": "MCB",
+          "confidence": 0.9904836416244507
+        }
+      ],
+      "text": "32A DPDC MCB"
+    },
+    {
+      "id": "L6",
+      "box": [
+        1474.0,
+        295,
+        1507,
+        331.75
+      ],
+      "lines": [
+        {
+          "box": [
+            1476,
+            295,
+            1507,
+            307
+          ],
+          "text": "32A",
+          "confidence": 0.9944734374682108,
+          "recognition_crop": [
+            1476,
+            295,
+            1507,
+            307
+          ],
+          "original_text": "32"
+        },
+        {
+          "box": [
+            1474.0,
+            307.75,
+            1506.5,
+            319.25
+          ],
+          "text": "DPDC",
+          "confidence": 0.9986045509576797
+        },
+        {
+          "box": [
+            1475.75,
+            318.75,
+            1503.25,
+            331.75
+          ],
+          "text": "MCB",
+          "confidence": 0.9939329624176025
+        }
+      ],
+      "text": "32A DPDC MCB"
+    },
+    {
+      "id": "L7",
+      "box": [
+        962.0,
+        296,
+        995,
+        332.5
+      ],
+      "lines": [
+        {
+          "box": [
+            963,
+            296,
+            995,
+            308
+          ],
+          "text": "32A",
+          "confidence": 0.9960692326227824,
+          "recognition_crop": [
+            963,
+            296,
+            995,
+            308
+          ],
+          "original_text": "32"
+        },
+        {
+          "box": [
+            962.0,
+            309.25,
+            994.0,
+            320.25
+          ],
+          "text": "DPDC",
+          "confidence": 0.9960434883832932
+        },
+        {
+          "box": [
+            963.5,
+            320.5,
+            990.75,
+            332.5
+          ],
+          "text": "MCB",
+          "confidence": 0.9942682385444641
+        }
+      ],
+      "text": "32A DPDC MCB"
+    },
+    {
+      "id": "L8",
+      "box": [
+        1064.5,
+        296,
+        1097,
+        332.25
+      ],
+      "lines": [
+        {
+          "box": [
+            1065,
+            296,
+            1097,
+            308
+          ],
+          "text": "32A",
+          "confidence": 0.9954827030499777,
+          "recognition_crop": [
+            1065,
+            296,
+            1097,
+            308
+          ],
+          "original_text": "32"
+        },
+        {
+          "box": [
+            1064.5,
+            309.0,
+            1096.75,
+            320.0
+          ],
+          "text": "DPDC",
+          "confidence": 0.9935447126626968
+        },
+        {
+          "box": [
+            1066.0,
+            320.0,
+            1093.0,
+            332.25
+          ],
+          "text": "MCB",
+          "confidence": 0.9933378299077352
+        }
+      ],
+      "text": "32A DPDC MCB"
+    },
+    {
+      "id": "L9",
+      "box": [
+        917.5,
+        322.5,
+        928.25,
+        337.25
+      ],
+      "lines": [
+        {
+          "box": [
+            917.5,
+            322.5,
+            928.25,
+            337.25
+          ],
+          "text": "P",
+          "confidence": 0.7874525189399719
+        }
+      ],
+      "text": "P"
+    },
+    {
+      "id": "L10",
+      "box": [
+        600.5,
+        340.75,
+        641.5,
+        352.75
+      ],
+      "lines": [
+        {
+          "box": [
+            600.5,
+            340.75,
+            641.5,
+            352.75
+          ],
+          "text": "300-0-",
+          "confidence": 0.9686487019062042
+        }
+      ],
+      "text": "300-0-"
+    },
+    {
+      "id": "L11",
+      "box": [
+        506.75,
+        358.25,
+        541.5,
+        396.5
+      ],
+      "lines": [
+        {
+          "box": [
+            510.5,
+            358.25,
+            541.5,
+            370.75
+          ],
+          "text": "100A",
+          "confidence": 0.9978243559598923
+        },
+        {
+          "box": [
+            517.5,
+            371.25,
+            535.0,
+            383.25
+          ],
+          "text": "DP",
+          "confidence": 0.9955075979232788
+        },
+        {
+          "box": [
+            506.75,
+            383.25,
+            541.25,
+            396.5
+          ],
+          "text": "MCCB",
+          "confidence": 0.995173990726471
+        }
+      ],
+      "text": "100A DP MCCB"
+    },
+    {
+      "id": "L12",
+      "box": [
+        260.0,
+        359.0,
+        294.25,
+        395.5
+      ],
+      "lines": [
+        {
+          "box": [
+            263.75,
+            359.0,
+            294.25,
+            370.5
+          ],
+          "text": "100A",
+          "confidence": 0.9975906759500504
+        },
+        {
+          "box": [
+            270.5,
+            371.25,
+            288.0,
+            383.5
+          ],
+          "text": "DP",
+          "confidence": 0.9990669190883636
+        },
+        {
+          "box": [
+            260.0,
+            384.0,
+            294.25,
+            395.5
+          ],
+          "text": "MCCB",
+          "confidence": 0.994774654507637
+        }
+      ],
+      "text": "100A DP MCCB"
+    },
+    {
+      "id": "L13",
+      "box": [
+        370,
+        359,
+        412,
+        395
+      ],
+      "lines": [
+        {
+          "box": [
+            373,
+            359,
+            412,
+            371
+          ],
+          "text": "100A",
+          "confidence": 0.9978403002023697,
+          "recognition_crop": [
+            373,
+            359,
+            412,
+            371
+          ],
+          "original_text": "100"
+        },
+        {
+          "box": [
+            382.25,
+            371.25,
+            400.5,
+            383.5
+          ],
+          "text": "DP",
+          "confidence": 0.9988581836223602
+        },
+        {
+          "box": [
+            370,
+            383,
+            412,
+            395
+          ],
+          "text": "MCCB",
+          "confidence": 0.957663431763649,
+          "recognition_crop": [
+            370,
+            383,
+            412,
+            395
+          ],
+          "original_text": "MCC"
+        }
+      ],
+      "text": "100A DP MCCB"
+    }
+  ],
+  "crop_bounds": {
+    "B1": [
+      340,
+      312,
+      509,
+      439
+    ],
+    "B2": [
+      228,
+      314,
+      397,
+      439
+    ],
+    "B3": [
+      1020,
+      255,
+      1184,
+      374
+    ],
+    "B4": [
+      475,
+      314,
+      642,
+      438
+    ],
+    "B5": [
+      1123,
+      254,
+      1287,
+      373
+    ],
+    "B6": [
+      918,
+      255,
+      1082,
+      374
+    ],
+    "B7": [
+      1429,
+      254,
+      1595,
+      373
+    ],
+    "B8": [
+      1227,
+      253,
+      1390,
+      374
+    ],
+    "B9": [
+      1329,
+      253,
+      1493,
+      374
+    ],
+    "B10": [
+      816,
+      255,
+      981,
+      374
+    ],
+    "B11": [
+      629,
+      101,
+      802,
+      207
+    ]
+  },
+  "devices": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        422.3838882446289,
+        348.7056884765625,
+        460.689208984375,
+        402.7132568359375
+      ],
+      "score": 0.995429515838623,
+      "id": "B1",
+      "members": [
+        "B1"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [
+        "L13"
+      ],
+      "explanation": "Competing symbol or label matches. Confirm the association on the drawing.",
+      "raw_label": "100A DP MCCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        310.58624267578125,
+        350.31219482421875,
+        348.35760498046875,
+        402.644287109375
+      ],
+      "score": 0.9944629073143005,
+      "id": "B2",
+      "members": [
+        "B2"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCCB",
+      "current_a": 100.0,
+      "poles": "2",
+      "label_ids": [
+        "L12"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "100A DP MCCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1102.9920654296875,
+        291.162353515625,
+        1135.767822265625,
+        337.179443359375
+      ],
+      "score": 0.994138240814209,
+      "id": "B3",
+      "members": [
+        "B3"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 32.0,
+      "poles": "2",
+      "label_ids": [
+        "L8"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "32A DPDC MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        557.8422241210938,
+        350.6201171875,
+        593.4657897949219,
+        401.6395263671875
+      ],
+      "score": 0.9934053421020508,
+      "id": "B4",
+      "members": [
+        "B4"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCCB",
+      "current_a": 100.0,
+      "poles": "2",
+      "label_ids": [
+        "L11"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "100A DP MCCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1205.8211364746094,
+        290.410400390625,
+        1238.5836181640625,
+        336.81427001953125
+      ],
+      "score": 0.9932340979576111,
+      "id": "B5",
+      "members": [
+        "B5"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 32.0,
+      "poles": "2",
+      "label_ids": [
+        "L3"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "32A DPDC MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1000.5335693359375,
+        291.7812805175781,
+        1033.4683837890625,
+        337.4803161621094
+      ],
+      "score": 0.9931922554969788,
+      "id": "B6",
+      "members": [
+        "B6"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 32.0,
+      "poles": "2",
+      "label_ids": [
+        "L7"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "32A DPDC MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1511.7137451171875,
+        290.9665832519531,
+        1546.25830078125,
+        336.8971862792969
+      ],
+      "score": 0.9925663471221924,
+      "id": "B7",
+      "members": [
+        "B7"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 32.0,
+      "poles": "2",
+      "label_ids": [
+        "L6"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "32A DPDC MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1309.6976013183594,
+        289.713134765625,
+        1341.3585510253906,
+        337.0853271484375
+      ],
+      "score": 0.9852348566055298,
+      "id": "B8",
+      "members": [
+        "B8"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 32.0,
+      "poles": "2",
+      "label_ids": [
+        "L4"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "32A DPDC MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1411.1722717285156,
+        289.4247741699219,
+        1444.0738220214844,
+        337.4032287597656
+      ],
+      "score": 0.982779860496521,
+      "id": "B9",
+      "members": [
+        "B9"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 32.0,
+      "poles": "2",
+      "label_ids": [
+        "L5"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "32A DPDC MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        898.3725891113281,
+        291.2124938964844,
+        932.3123474121094,
+        337.4515075683594
+      ],
+      "score": 0.9827059507369995,
+      "id": "B10",
+      "members": [
+        "B10"
+      ],
+      "status": "OCR-supported",
+      "subtype": "MCB",
+      "current_a": 32.0,
+      "poles": "2",
+      "label_ids": [
+        "L2"
+      ],
+      "explanation": "Label to the left of the symbol within the same feeder region, at the same height.",
+      "raw_label": "32A DPDC MCB"
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        711.8128356933594,
+        137.22645568847656,
+        753.8640441894531,
+        170.67164611816406
+      ],
+      "score": 0.6890475749969482,
+      "id": "B11",
+      "members": [
+        "B11"
+      ],
+      "status": "Needs review",
+      "subtype": null,
+      "current_a": null,
+      "poles": null,
+      "label_ids": [
+        "L1"
+      ],
+      "explanation": "Nearby text names a switch or isolator. Check the symbol class on the drawing.",
+      "raw_label": "100ADP LOADBREAK SWITCH"
+    }
+  ],
+  "overlay_file": "yolo-ocr-9546c585b1bf07bfe1e04fd0.png",
+  "runtime_measurement": {
+    "total_seconds": 18.319,
+    "yolo_seconds": 9.764,
+    "ocr_seconds": 8.555,
+    "kind": "local_replay",
+    "runs": 1,
+    "includes": "YOLO process and model startup, OCR startup, text recognition, matching, and overlay generation"
+  }
+}

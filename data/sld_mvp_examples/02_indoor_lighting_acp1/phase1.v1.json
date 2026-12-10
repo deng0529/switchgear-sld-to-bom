@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-ACP1",
+  "document_number": "ASPL/LIPL/22076I",
+  "source_sheets": [
+    54,
+    55
+  ],
+  "requirements": [
+    {
+      "device": "Circuit breaker",
+      "circuit_label": "Incomer 1F",
+      "source": "BOM sheet 6 (source PDF p. 56), item 1",
+      "positions": [
+        {
+          "sheet": 54,
+          "circuit": "Incomer 1F MCB"
+        }
+      ],
+      "values": {
+        "subtype": "MCB",
+        "current_a": 63,
+        "pole_label": "3P",
+        "breaking_capacity_ka": 10
+      },
+      "quantity": 1,
+      "counting_unit": "breaker",
+      "caveat": null,
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Circuit breaker",
+      "circuit_label": "Incomer 1F residual-current protection",
+      "source": "BOM sheet 6 (source PDF p. 56), item 2",
+      "positions": [
+        {
+          "sheet": 54,
+          "circuit": "Incomer 1F RCCB"
+        }
+      ],
+      "values": {
+        "subtype": "RCCB",
+        "current_a": 63,
+        "pole_label": "4P",
+        "residual_current_ma": 30
+      },
+      "quantity": 1,
+      "counting_unit": "breaker",
+      "caveat": null,
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Circuit breaker",
+      "circuit_label": "Outgoing 1F branches, by position",
+      "source": "BOM sheet 6 (source PDF p. 56), item 5",
+      "positions": [
+        {
+          "sheet": 54,
+          "circuit": "Outgoing 1F branch #1"
+        },
+        {
+          "sheet": 54,
+          "circuit": "Outgoing 1F branch #2"
+        },
+        {
+          "sheet": 54,
+          "circuit": "Outgoing 1F branch #3"
+        },
+        {
+          "sheet": 54,
+          "circuit": "Outgoing 1F branch #4"
+        },
+        {
+          "sheet": 54,
+          "circuit": "Outgoing 1F branch #5"
+        },
+        {
+          "sheet": 54,
+          "circuit": "Outgoing 1F branch #6"
+        },
+        {
+          "sheet": 54,
+          "circuit": "Outgoing 1F branch #7"
+        },
+        {
+          "sheet": 54,
+          "circuit": "Outgoing 1F branch #8"
+        },
+        {
+          "sheet": 55,
+          "circuit": "Outgoing 1F branch #1"
+        },
+        {
+          "sheet": 55,
+          "circuit": "Outgoing 1F branch #2"
+        },
+        {
+          "sheet": 55,
+          "circuit": "Outgoing 1F branch #3"
+        },
+        {
+          "sheet": 55,
+          "circuit": "Outgoing 1F branch #4"
+        },
+        {
+          "sheet": 55,
+          "circuit": "Outgoing 1F branch #5"
+        },
+        {
+          "sheet": 55,
+          "circuit": "Outgoing 1F branch #6"
+        },
+        {
+          "sheet": 55,
+          "circuit": "Outgoing 1F branch #7"
+        },
+        {
+          "sheet": 55,
+          "circuit": "Outgoing 1F branch #8"
+        },
+        {
+          "sheet": 55,
+          "circuit": "Outgoing 1F branch #9"
+        },
+        {
+          "sheet": 55,
+          "circuit": "Outgoing 1F branch #10"
+        }
+      ],
+      "values": {
+        "subtype": "MCB",
+        "current_a": 16,
+        "pole_label": "1P",
+        "breaking_capacity_ka": 10
+      },
+      "quantity": 18,
+      "counting_unit": "breaker",
+      "caveat": null,
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Fuse",
+      "circuit_label": "R, Y and B phase-indication circuits",
+      "source": "BOM sheet 6 (source PDF p. 56), item 4",
+      "positions": [
+        {
+          "sheet": 54,
+          "circuit": "Phase indication R"
+        },
+        {
+          "sheet": 54,
+          "circuit": "Phase indication Y"
+        },
+        {
+          "sheet": 54,
+          "circuit": "Phase indication B"
+        }
+      ],
+      "values": {
+        "fuse_type": "HRC"
+      },
+      "quantity": 3,
+      "counting_unit": "fuse-with-base assembly",
+      "caveat": "The adjacent phase-indicator BOM item 3 supports the circuit context. No source-backed requirement available for fuse-link or base current.",
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Fuse",
+      "circuit_label": "R phase-indication circuit",
+      "source": "Demo assumption for the 415 V AC board; SLD source PDF p. 54 identifies the circuit only",
+      "positions": [
+        {
+          "sheet": 54,
+          "circuit": "Phase indication R"
+        }
+      ],
+      "values": {
+        "link_current_a": 2
+      },
+      "quantity": null,
+      "counting_unit": null,
+      "caveat": null,
+      "basis": "Demo assumption"
+    }
+  ],
+  "board_rule": "Identify repeated 1F branches by sheet and position. Treat the incoming RCCB and MCB as separate devices. A fuse symbol alone cannot establish a fuse-with-base assembly count."
+}

@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-ACP1",
+  "provenance": "Manual SLD-only baseline from the scanned drawing sheets. Circuit locations describe visible branches. Missing labels remain blank.",
+  "source_sheets": [
+    54,
+    55
+  ],
+  "complete_device_sheets": [
+    54,
+    55
+  ],
+  "devices": [
+    {
+      "sheet": 54,
+      "circuit": "Incomer 1F MCB",
+      "kind": "MCB",
+      "current_a": 63,
+      "pole_label": "3P"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Incomer 1F RCCB",
+      "kind": "RCCB",
+      "current_a": 63,
+      "pole_label": "4P"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Outgoing 1F branch #1",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Outgoing 1F branch #2",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Outgoing 1F branch #3",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Outgoing 1F branch #4",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Outgoing 1F branch #5",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Outgoing 1F branch #6",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Outgoing 1F branch #7",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Outgoing 1F branch #8",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 55,
+      "circuit": "Outgoing 1F branch #1",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 55,
+      "circuit": "Outgoing 1F branch #2",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 55,
+      "circuit": "Outgoing 1F branch #3",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 55,
+      "circuit": "Outgoing 1F branch #4",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 55,
+      "circuit": "Outgoing 1F branch #5",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 55,
+      "circuit": "Outgoing 1F branch #6",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 55,
+      "circuit": "Outgoing 1F branch #7",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 55,
+      "circuit": "Outgoing 1F branch #8",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 55,
+      "circuit": "Outgoing 1F branch #9",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 55,
+      "circuit": "Outgoing 1F branch #10",
+      "kind": "MCB",
+      "current_a": 16,
+      "pole_label": "1P"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Phase indication R",
+      "kind": "Fuse",
+      "counting_unit": "fuse symbol"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Phase indication Y",
+      "kind": "Fuse",
+      "counting_unit": "fuse symbol"
+    },
+    {
+      "sheet": 54,
+      "circuit": "Phase indication B",
+      "kind": "Fuse",
+      "counting_unit": "fuse symbol"
+    }
+  ]
+}

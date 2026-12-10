@@ -1,0 +1,33 @@
+01 | 415 V Main Switchboard | ASPL/LIPL/22076A
+Source: BSPTCL approvedgtpanddrawingsLTpanels-2.pdf.
+sld.pdf pages 1-2 = source pages 4-5.
+technical_specification.pdf pages 1-2 = source pages 2 and 6.
+These are proposed MVP extraction and review rules scoped to this drawing set.
+
+MSB-01. Link the symbol to its branch and feeder-table column. Record the drawing
+page and branch with the feeder ID because 1F1-1F3 repeat across the two pages.
+Keep the feeder ID, bus rating, device current, device class and pole notation
+separate. A spare branch with a drawn breaker is a real drawn device.
+
+MSB-02. Keep ACB, MCCB, fuse, CT, PT and relay distinct. Do not turn relay
+function 51+51N, CT ratio 600/1 A, CT burden 15 VA or PT burden 50 VA into a
+breaker current. Treat grouped phase symbols and grouped tags on one ACB
+branch as one breaker when the symbol and schedule show one assembly.
+
+MSB-03. Match 250 A and 63 A four-pole outgoing MCCBs to BOM section C,
+items 1 and 3. Both entries specify 20 kA. The combined sheets show four
+250 A and three 63 A MCCBs. Match the three 630 A incomer/coupler ACBs to
+section A item 1 (50 kA, electrically operated drawout). Preserve the drawing
+notation TP+N and BOM notation 3P separately. Resolve neutral configuration
+before automatic pricing. Do not assume that TP+N means a switched fourth pole.
+
+MSB-04. Review metering CT ratio (drawing 600/5 A versus BOM 600/1 A)
+and PT accuracy class (drawing CL-1 versus BOM CL-0.5). Record both sources
+and leave affected lines unpriced pending resolution. Where a diagram fuse
+rating and BOM fuse-base entry differ, verify fuse link versus holder and
+their circuit roles before selecting a fixture SKU.
+
+MSB-05. Scope the general notes to this panel. Record 415 V AC, three-phase,
+four-wire, 50 Hz as system data. A shared catalogue price is eligible only
+after device identity, complete applicable ratings, and scope are confirmed.
+An ambiguous or unmatched line stays unpriced.

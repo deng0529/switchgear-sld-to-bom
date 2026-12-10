@@ -1,0 +1,41 @@
+[
+  {
+    "id": "BSPTCL-MSB",
+    "title": "415 V Main Switchboard",
+    "folder": "01_main_switchboard",
+    "description": "AC switchboard with two incomers, a bus coupler and outgoing feeders.",
+    "source_pages": [
+      4,
+      5
+    ],
+    "document_number": "ASPL/LIPL/22076A",
+    "notes_source_page": 2,
+    "bom_source_page": 6
+  },
+  {
+    "id": "BSPTCL-ACP1",
+    "title": "Indoor Lighting Panel ACP-1",
+    "folder": "02_indoor_lighting_acp1",
+    "description": "415 V lighting panel with incoming protection and 18 outgoing lighting circuits.",
+    "source_pages": [
+      54,
+      55
+    ],
+    "document_number": "ASPL/LIPL/22076I",
+    "notes_source_page": 52,
+    "bom_source_page": 56
+  },
+  {
+    "id": "BSPTCL-DC",
+    "title": "250 V DC Distribution Board",
+    "folder": "03_dc_distribution_board",
+    "description": "DC distribution for batteries, protection circuits and auxiliary supplies.",
+    "source_pages": [
+      31,
+      32
+    ],
+    "document_number": "ASPL/LIPL/22076E",
+    "notes_source_page": 29,
+    "bom_source_page": 33
+  }
+]

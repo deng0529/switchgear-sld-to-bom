@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-ACP1",
+  "document_number": "ASPL/LIPL/22076I",
+  "source_sha256": "113db958a054c27a17f7b2ff0a04c7d703897cc64df82a0e07224b098ba286bb",
+  "page": 54,
+  "render_sha256": "75208dd1d8d8f183ddbd42598b91695b35d3613a7d9ea9123904daf5a5099f37",
+  "coordinates": {
+    "origin": "top-left",
+    "unit": "pixel",
+    "size": [
+      1800,
+      1273
+    ],
+    "rotation": 90
+  },
+  "method": "gpt",
+  "model": "gpt-5.2-2025-12-11",
+  "settings": {
+    "provider": "OpenAI Responses",
+    "detail": "high",
+    "input": "PDF circuit crop (2\u00d7)",
+    "store": false,
+    "max_output_tokens": 7000,
+    "prompt": "Identify the circuit breakers and functional fuse groups actually drawn\nin the supplied single-line diagram. Inspect the circuit systematically:\ntrace each busbar branch from left to right, including incoming, outgoing,\nbattery, metering, relay, indication and voltage-transformer branches\nwhere present. Make a second pass for small fuse symbols on auxiliary\nbranches and for repeated feeders that may have been skipped.\n\nReturn one record per physical breaker shown or functional fuse group.\nCount mechanically linked poles as one breaker. Exclude load-break\nswitches, disconnectors, line-end marks and schedule-only entries.\nDistinguish a drawn spare breaker from a spare position with no breaker.\nTreat a single standalone fuse as a group of one where the symbol clearly\nshows one element. Record the element count only when explicit labels\nor separately visible elements establish it.\n\nFor every record, identify the symbol location and give the visible\nevidence for its class, tag and rating. Read each rating from its own\nlinked text. Use null for unreadable or ambiguous fields. Do not infer\nidentical ratings just because feeder symbols repeat. Return the existing\ndetections JSON schema, with an optional evidence field if supported.\nReturn a bounding box only where you can locate the device reliably.\n\nReturn only a JSON object with a detections array. Each record has\nclass_name (Breaker or Fuse group), abbreviation, full_name, rating_a\n(numeric amperes), tag, location (plain English), fuse_elements (positive\ninteger or null), and optional evidence (plain English). If present, box\nis [left,top,right,bottom] on a 0\u20131000 grid relative to the supplied image,\nwith origin at its top-left.",
+    "variant": "C",
+    "image_bounds_xyxy": [
+      177,
+      91,
+      1679,
+      706
+    ],
+    "input_size_px": [
+      3004,
+      1230
+    ],
+    "render_scale_relative": 2,
+    "render_pipeline": "canonical-png-or-pdfium-rerender-v1"
+  },
+  "supported": [
+    "Breaker",
+    "Fuse group",
+    "Visible labels"
+  ],
+  "actual_model": "gpt-5.2-2025-12-11",
+  "raw": {
+    "access_programs": null,
+    "background": false,
+    "billing": {
+      "payer": "developer"
+    },
+    "completed_at": 1796761457,
+    "created_at": 1796761439,
+    "error": null,
+    "frequency_penalty": 0.0,
+    "id": "resp_0104872f0c8e14db016b18675fab9087d29985ea71ca528438",
+    "image": {
+      "context_compression": "disabled"
+    },
+    "incomplete_details": null,
+    "input_transformations": [],
+    "instructions": null,
+    "max_output_tokens": 7000,
+    "max_tool_calls": null,
+    "model": "gpt-5.2-2025-12-11",
+    "moderation": null,
+    "object": "response",
+    "output": [
+      {
+        "content": [
+          {
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\n  \"detections\": [\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"RCCB\",\n      \"full_name\": \"Residual Current Circuit Breaker\",\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Left side, just below the busbar; 4-pole breaker symbol with linked poles (dashed mechanical link) labeled '63A FP RCCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Text '63A FP RCCB' adjacent to a 4-pole breaker/RCCB symbol.\",\n      \"box\": [40, 380, 155, 515]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 63,\n      \"tag\": null,\n      \"location\": \"Left side, below the RCCB; 3-pole mechanically linked breaker labeled '63A TP MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Text '63A TP MCB' adjacent to a 3-pole breaker symbol with dashed mechanical linkage.\",\n      \"box\": [40, 610, 125, 785]\n    },\n    {\n      \"class_name\": \"Fuse group\",\n      \"abbreviation\": \"F\",\n      \"full_name\": \"Fuse group\",\n      \"rating_a\": null,\n      \"tag\": null,\n      \"location\": \"Upper-left quadrant, above the RCCB and to the right of the left vertical incomer; small auxiliary branch showing three separate fuse elements feeding small switch/contacts.\",\n      \"fuse_elements\": 3,\n      \"evidence\": \"Three distinct small rectangular fuse symbols drawn in parallel (one per phase) on an auxiliary branch; no readable ampere rating text tied to these fuses.\",\n      \"box\": [170, 285, 295, 365]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"First outgoing single-phase feeder to the right of the left incomer section; breaker symbol labeled '16A SP MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Text '16A SP MCB' next to a single-pole breaker symbol on the first right-hand vertical feeder.\",\n      \"box\": [325, 340, 400, 495]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Second outgoing single-phase feeder (moving left-to-right); breaker labeled '16A SP MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder.\",\n      \"box\": [475, 340, 550, 495]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Third outgoing single-phase feeder; breaker labeled '16A SP MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder.\",\n      \"box\": [625, 340, 700, 495]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Fourth outgoing single-phase feeder; breaker labeled '16A SP MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder.\",\n      \"box\": [770, 340, 845, 495]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Fifth outgoing single-phase feeder; breaker labeled '16A SP MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder.\",\n      \"box\": [925, 340, 995, 495]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Sixth outgoing single-phase feeder; breaker labeled '16A SP MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder.\",\n      \"box\": [1075, 340, 1150, 495]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Seventh outgoing single-phase feeder; breaker labeled '16A SP MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder.\",\n      \"box\": [1230, 340, 1305, 495]\n    },\n    {\n      \"class_name\": \"Breaker\",\n      \"abbreviation\": \"MCB\",\n      \"full_name\": \"Miniature Circuit Breaker\",\n      \"rating_a\": 16,\n      \"tag\": null,\n      \"location\": \"Eighth outgoing single-phase feeder at the far right; breaker labeled '16A SP MCB'.\",\n      \"fuse_elements\": null,\n      \"evidence\": \"Text '16A SP MCB' adjacent to the breaker symbol on the rightmost visible vertical feeder.\",\n      \"box\": [1385, 340, 1460, 495]\n    }\n  ]\n}",
+            "type": "output_text"
+          }
+        ],
+        "id": "msg_0104872f0c8e14db016b186760898087d293d418cd188f31d0",
+        "role": "assistant",
+        "status": "completed",
+        "type": "message"
+      }
+    ],
+    "parallel_tool_calls": true,
+    "presence_penalty": 0.0,
+    "previous_response_id": null,
+    "prompt_cache_key": null,
+    "prompt_cache_retention": "24h",
+    "reasoning": {
+      "context": "current_turn",
+      "effort": "none",
+      "mode": "standard",
+      "summary": null
+    },
+    "safety_identifier": null,
+    "service_tier": "default",
+    "status": "completed",
+    "store": false,
+    "temperature": 1.0,
+    "text": {
+      "format": {
+        "type": "json_object"
+      },
+      "verbosity": "medium"
+    },
+    "tool_choice": "auto",
+    "tool_usage": {
+      "image_gen": {
+        "input_tokens": 0,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 0
+        },
+        "total_tokens": 0
+      },
+      "web_search": {
+        "num_requests": 0
+      }
+    },
+    "tools": [],
+    "top_logprobs": 0,
+    "top_p": 0.98,
+    "truncation": "disabled",
+    "usage": {
+      "input_tokens": 2425,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 1397,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3822
+    },
+    "user": null,
+    "metadata": {}
+  },
+  "candidates": [
+    {
+      "class_name": "Breaker",
+      "box": [
+        237.07999999999998,
+        324.7,
+        409.81,
+        407.725
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "RCCB",
+      "full_name": "Residual Current Circuit Breaker",
+      "tag": null,
+      "location": "Left side, just below the busbar; 4-pole breaker symbol with linked poles (dashed mechanical link) labeled '63A FP RCCB'.",
+      "evidence": "Text '63A FP RCCB' adjacent to a 4-pole breaker/RCCB symbol."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        237.07999999999998,
+        466.15,
+        364.75,
+        573.775
+      ],
+      "rating_a": 63,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Left side, below the RCCB; 3-pole mechanically linked breaker labeled '63A TP MCB'.",
+      "evidence": "Text '63A TP MCB' adjacent to a 3-pole breaker symbol with dashed mechanical linkage."
+    },
+    {
+      "class_name": "Fuse group",
+      "box": [
+        432.34000000000003,
+        266.275,
+        620.0899999999999,
+        315.475
+      ],
+      "rating_a": null,
+      "fuse_elements": 3,
+      "abbreviation": "F",
+      "full_name": "Fuse group",
+      "tag": null,
+      "location": "Upper-left quadrant, above the RCCB and to the right of the left vertical incomer; small auxiliary branch showing three separate fuse elements feeding small switch/contacts.",
+      "evidence": "Three distinct small rectangular fuse symbols drawn in parallel (one per phase) on an auxiliary branch; no readable ampere rating text tied to these fuses."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        665.15,
+        300.1,
+        777.8,
+        395.425
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "First outgoing single-phase feeder to the right of the left incomer section; breaker symbol labeled '16A SP MCB'.",
+      "evidence": "Text '16A SP MCB' next to a single-pole breaker symbol on the first right-hand vertical feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        890.45,
+        300.1,
+        1003.1,
+        395.425
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Second outgoing single-phase feeder (moving left-to-right); breaker labeled '16A SP MCB'.",
+      "evidence": "Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1115.75,
+        300.1,
+        1228.4,
+        395.425
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Third outgoing single-phase feeder; breaker labeled '16A SP MCB'.",
+      "evidence": "Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1333.54,
+        300.1,
+        1446.19,
+        395.425
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Fourth outgoing single-phase feeder; breaker labeled '16A SP MCB'.",
+      "evidence": "Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": [
+        1566.35,
+        300.1,
+        1671.49,
+        395.425
+      ],
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Fifth outgoing single-phase feeder; breaker labeled '16A SP MCB'.",
+      "evidence": "Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": null,
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Sixth outgoing single-phase feeder; breaker labeled '16A SP MCB'.",
+      "evidence": "Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": null,
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Seventh outgoing single-phase feeder; breaker labeled '16A SP MCB'.",
+      "evidence": "Text '16A SP MCB' adjacent to the breaker symbol on the next vertical feeder."
+    },
+    {
+      "class_name": "Breaker",
+      "box": null,
+      "rating_a": 16,
+      "fuse_elements": null,
+      "abbreviation": "MCB",
+      "full_name": "Miniature Circuit Breaker",
+      "tag": null,
+      "location": "Eighth outgoing single-phase feeder at the far right; breaker labeled '16A SP MCB'.",
+      "evidence": "Text '16A SP MCB' adjacent to the breaker symbol on the rightmost visible vertical feeder."
+    }
+  ],
+  "grouped_rows": [
+    {
+      "Device": "Breaker",
+      "Abbreviation": "RCCB",
+      "Full name": "Residual Current Circuit Breaker",
+      "Rating": "63 A",
+      "Count": 1,
+      "Where to look": "Left side, just below the busbar; 4-pole breaker symbol with linked poles (dashed mechanical link) labeled '63A FP RCCB'. \u00b7 Box 1 [237, 325, 410, 408]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCB",
+      "Full name": "Miniature Circuit Breaker",
+      "Rating": "63 A",
+      "Count": 1,
+      "Where to look": "Left side, below the RCCB; 3-pole mechanically linked breaker labeled '63A TP MCB'. \u00b7 Box 2 [237, 466, 365, 574]"
+    },
+    {
+      "Device": "Fuse group",
+      "Abbreviation": "F",
+      "Full name": "Fuse group",
+      "Rating": "Not extracted",
+      "Count": 1,
+      "Where to look": "Upper-left quadrant, above the RCCB and to the right of the left vertical incomer; small auxiliary branch showing three separate fuse elements feeding small switch/contacts. \u00b7 Box 3 [432, 266, 620, 315]"
+    },
+    {
+      "Device": "Breaker",
+      "Abbreviation": "MCB",
+      "Full name": "Miniature Circuit Breaker",
+      "Rating": "16 A",
+      "Count": 8,
+      "Where to look": "First outgoing single-phase feeder to the right of the left incomer section; breaker symbol labeled '16A SP MCB'. \u00b7 Box 4 [665, 300, 778, 395] \u00b7 Second outgoing single-phase feeder (moving left-to-right); breaker labeled '16A SP MCB'. \u00b7 Box 5 [890, 300, 1003, 395] \u00b7 Third outgoing single-phase feeder; breaker labeled '16A SP MCB'. \u00b7 Box 6 [1116, 300, 1228, 395] \u00b7 Fourth outgoing single-phase feeder; breaker labeled '16A SP MCB'. \u00b7 Box 7 [1334, 300, 1446, 395] \u00b7 Fifth outgoing single-phase feeder; breaker labeled '16A SP MCB'. \u00b7 Box 8 [1566, 300, 1671, 395] \u00b7 Sixth outgoing single-phase feeder; breaker labeled '16A SP MCB'. \u00b7 Seventh outgoing single-phase feeder; breaker labeled '16A SP MCB'. \u00b7 Eighth outgoing single-phase feeder at the far right; breaker labeled '16A SP MCB'."
+    }
+  ],
+  "usage": {
+    "input_tokens": 2425,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 1397,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3822
+  },
+  "api_latency_seconds": 18.479,
+  "input_sha256": "5a4b17dedc15e5f2069834dca607c616ce12249d63044254f2a5d8481ec548a9",
+  "tiles": [
+    [
+      177,
+      91,
+      1679,
+      706
+    ]
+  ],
+  "status": "Completed",
+  "seconds": 19.418,
+  "adapter_sha256": null
+}

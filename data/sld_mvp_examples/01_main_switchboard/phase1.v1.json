@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-MSB",
+  "document_number": "ASPL/LIPL/22076A",
+  "source_sheets": [
+    4,
+    5
+  ],
+  "requirements": [
+    {
+      "device": "Circuit breaker",
+      "circuit_label": "Incomer 1, incomer 2 and bus coupler",
+      "source": "BOM sheet 6, A1",
+      "positions": [
+        {
+          "sheet": 4,
+          "circuit": "2F1/2F2/2F3"
+        },
+        {
+          "sheet": 4,
+          "circuit": "3F1/3F2/3F3"
+        },
+        {
+          "sheet": 5,
+          "circuit": "2F1/2F2/2F3"
+        }
+      ],
+      "values": {
+        "subtype": "ACB",
+        "current_a": 630,
+        "pole_label": "3P",
+        "breaking_capacity_ka": 50
+      },
+      "quantity": 3,
+      "counting_unit": "breaker",
+      "caveat": "Confirm the neutral arrangement for SLD notation TP+N.",
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Circuit breaker",
+      "circuit_label": "Outgoing feeders 1F1 / 1F2 on both sheets",
+      "source": "BOM sheet 6, C1",
+      "positions": [
+        {
+          "sheet": 4,
+          "circuit": "1F1"
+        },
+        {
+          "sheet": 4,
+          "circuit": "1F2"
+        },
+        {
+          "sheet": 5,
+          "circuit": "1F1"
+        },
+        {
+          "sheet": 5,
+          "circuit": "1F2"
+        }
+      ],
+      "values": {
+        "subtype": "MCCB",
+        "current_a": 250,
+        "pole_label": "4P",
+        "breaking_capacity_ka": 20
+      },
+      "quantity": 4,
+      "counting_unit": "breaker",
+      "caveat": null,
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Circuit breaker",
+      "circuit_label": "Outgoing feeders 1F3 on both sheets and 1F4 on sheet 4",
+      "source": "BOM sheet 6, C3",
+      "positions": [
+        {
+          "sheet": 4,
+          "circuit": "1F3"
+        },
+        {
+          "sheet": 4,
+          "circuit": "1F4"
+        },
+        {
+          "sheet": 5,
+          "circuit": "1F3"
+        }
+      ],
+      "values": {
+        "subtype": "MCCB",
+        "current_a": 63,
+        "pole_label": "4P",
+        "breaking_capacity_ka": 20
+      },
+      "quantity": 3,
+      "counting_unit": "breaker",
+      "caveat": null,
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Fuse",
+      "circuit_label": "Control fuse base / HRC",
+      "source": "BOM sheet 6, B9",
+      "positions": [],
+      "values": {
+        "fuse_type": "HRC"
+      },
+      "quantity": 20,
+      "counting_unit": "BOM entry (NOS.)",
+      "caveat": "Source prints 20/2A on the fuse-base line. Confirm which value applies to the base and which to the link, and whether the PT fuse groups map to this line. No source-backed requirement available for the matched link rating.",
+      "basis": "Source-backed"
+    },
+    {
+      "device": "Fuse",
+      "circuit_label": "PT fuse group 1F-3F on sheet 5",
+      "source": "Demo assumption for the 415 V AC board; SLD sheet 5 identifies the circuit only",
+      "positions": [
+        {
+          "sheet": 5,
+          "circuit": "PT circuit 1F-3F"
+        }
+      ],
+      "values": {
+        "link_current_a": 4
+      },
+      "quantity": null,
+      "counting_unit": null,
+      "caveat": null,
+      "basis": "Demo assumption"
+    }
+  ],
+  "board_rule": "Use sheet plus feeder for repeated IDs. Preserve the PT fuse-group labels. Resolve the BOM B9 base/link notation before comparing currents or counts."
+}

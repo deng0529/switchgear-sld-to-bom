@@ -1,0 +1,24 @@
+02 | Indoor Lighting Panel ACP-1 | ASPL/LIPL/22076I
+Source: BSPTCL approvedgtpanddrawingsLTpanels-2.pdf.
+sld.pdf pages 1-2 = source pages 54-55.
+technical_specification.pdf pages 1-2 = source pages 52 and 56.
+These are proposed MVP extraction and review rules scoped to this drawing set.
+
+ACP-01. Use source page plus branch position as the device instance key.
+The feeder table repeats 1F. Preserve it as printed and keep each branch
+separate. Treat linked poles of a multipole symbol as one physical device.
+
+ACP-02. Count the incoming 63 A TP MCB and 63 A FP RCCB separately. The
+RCCB's 30 mA residual operating current and 63 A rated current are different
+fields. The BOM gives 10 kA breaking capacity for the 63 A and 16 A MCBs.
+Do not copy that rating to the RCCB. Match these to BOM items 1, 2 and 5.
+
+ACP-03. Reconcile eight 16 A single-pole MCBs on source page 54 and ten on
+source page 55 to the BOM quantity of 18. Use BOM items 3 and 4 for the
+phase indication set and protection fuse holders. An outgoing arrow or
+metering conductor is not an additional breaker or stock line.
+
+ACP-04. Keep the panel supply (415 V AC, three-phase, four-wire, 50 Hz)
+separate from ratings of individual devices. Match the verified variant and
+unit of measure to the catalogue before pricing. Review items with incomplete
+specifications, uncertain quantities or ambiguous matches before pricing.

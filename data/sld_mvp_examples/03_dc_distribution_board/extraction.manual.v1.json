@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "drawing_id": "BSPTCL-DC",
+  "provenance": "Manual SLD-only baseline from the scanned drawing sheets. Circuit locations describe visible branches. Missing labels remain blank.",
+  "source_sheets": [
+    31,
+    32
+  ],
+  "complete_device_sheets": [
+    31,
+    32
+  ],
+  "devices": [
+    {
+      "sheet": 31,
+      "circuit": "Incoming and battery branch #1",
+      "kind": "MCCB",
+      "current_a": 100,
+      "pole_label": "2P"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Incoming and battery branch #2",
+      "kind": "MCCB",
+      "current_a": 100,
+      "pole_label": "2P"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Incoming and battery branch #3",
+      "kind": "MCCB",
+      "current_a": 100,
+      "pole_label": "2P"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Incoming and battery branch #1",
+      "kind": "MCCB",
+      "current_a": 100,
+      "pole_label": "2P"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Incoming and battery branch #2",
+      "kind": "MCCB",
+      "current_a": 100,
+      "pole_label": "2P"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Incoming and battery branch #3",
+      "kind": "MCCB",
+      "current_a": 100,
+      "pole_label": "2P"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Outgoing branch #1",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Outgoing branch #2",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Outgoing branch #3",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Outgoing branch #4",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Outgoing branch #5",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Outgoing branch #6",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Outgoing branch #7",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Outgoing branch #1",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Outgoing branch #2",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Outgoing branch #3",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Outgoing branch #4",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Outgoing branch #5",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Outgoing branch #6",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Outgoing branch #7",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Outgoing branch #8",
+      "kind": "MCB",
+      "current_a": 32,
+      "pole_label": "2P",
+      "supply": "DC"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Voltage monitoring branch",
+      "kind": "Unconfirmed fuse symbol"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Voltage monitoring branch",
+      "kind": "Unconfirmed fuse symbol"
+    },
+    {
+      "sheet": 31,
+      "circuit": "Load-break switch",
+      "kind": "Disconnector"
+    },
+    {
+      "sheet": 32,
+      "circuit": "Load-break switch",
+      "kind": "Disconnector"
+    }
+  ]
+}
