@@ -1,0 +1,8 @@
+.venv/
+.uv-cache/
+__pycache__/
+.streamlit/secrets.toml
+.reviews.sqlite3*
+.env
+.env.*
+!.env.example
