@@ -508,14 +508,14 @@ def render_pdf_page(content, page, page_count, rotation=0):
 
 
 def select_example(key):
-    st.session_state["selected_example"] = st.session_state[key]
+    st.session_state["selected_example"] = st.session_state[key] or None
     st.session_state.pop("drawing_preview", None)
 
 
 def example_selector(packs, key):
     return st.selectbox(
-        "Engineering example", tuple(packs), index=None, placeholder="Select an engineering example",
-        format_func=lambda item: packs[item].drawing.title, key=key,
+        "Engineering example", ("", *packs), label_visibility="collapsed",
+        format_func=lambda item: packs[item].drawing.title if item else "Please select the engineering example", key=key,
         on_change=select_example, args=(key,),
     )
 
@@ -734,6 +734,17 @@ destination = st.session_state.pop("breaker-next-tab", None)
 if destination:
     st.session_state["workspace_tab"] = destination
 
+active_tab = st.session_state.get("workspace_tab", "1. Project Overview")
+if active_tab != st.session_state.get("previous-workspace-tab"):
+    selector_key = {
+        "2. Data Exploration": "drawing",
+        "3. Technical Approach": "compare_drawing",
+        "4. Review Evidence": "review_drawing",
+    }.get(active_tab)
+    if selector_key:
+        st.session_state[selector_key] = ""
+    st.session_state["previous-workspace-tab"] = active_tab
+
 overview_tab, drawings_tab, compare_tab, review_tab, bom_tab, delivery_tab, pilot_tab = st.tabs(
     ["1. Project Overview", "2. Data Exploration", "3. Technical Approach", "4. Review Evidence",
      "5. Draft BOM and Quotation", "6. Delivery & Adoption", "7. Pilot Measures"],
@@ -757,39 +768,41 @@ with compare_tab:
     technical_strategy()
     if compare_tab.open:
         selection = st.selectbox(
-            "SLD example", (*packs, "all"), index=None, placeholder="Select an SLD example",
-            format_func=lambda item: "All three examples" if item == "all" else packs[item].drawing.title,
-            key="compare_drawing",
+            "SLD example", ("", *packs, "all"),
+            format_func=lambda item: "Select an SLD example" if not item else (
+                "All three examples" if item == "all" else packs[item].drawing.title),
+            key="compare_drawing", label_visibility="collapsed",
         )
         if selection == "all":
             show_all_comparisons(packs)
         else:
-            if selection is not None and st.session_state.get("selected_example") != selection:
+            if selection and st.session_state.get("selected_example") != selection:
                 st.session_state["selected_example"] = selection
                 st.session_state.pop("drawing_preview", None)
             show_comparison(packs.get(selection))
-            if selection is None:
+            if not selection:
                 initial_technical_exploration()
 
 with review_tab:
     page_heading("Review Evidence")
     if review_tab.open:
-        if "review_drawing" not in st.session_state:
-            st.session_state["review_drawing"] = st.session_state.get("selected_example")
         selection = st.selectbox(
-            "SLD example", (*packs, "all"), index=None, placeholder="Select an example",
-            format_func=lambda item: "All three examples" if item == "all" else packs[item].drawing.title,
-            key="review_drawing",
+            "Engineering example", ("", *packs, "all"),
+            format_func=lambda item: "Select an engineering example" if not item else (
+                "All three examples" if item == "all" else packs[item].drawing.title),
+            key="review_drawing", label_visibility="collapsed",
         )
         if selection == "all":
             show_all_review_checks(packs)
-        elif selection is not None:
+        elif selection:
             if st.session_state.get("selected_example") != selection:
                 st.session_state["selected_example"] = selection
                 st.session_state.pop("drawing_preview", None)
             show_specification_checks(packs[selection])
         else:
-            st.caption("Select a drawing to review its specification and rule checks.")
+            st.subheader("How we review the evidence")
+            st.write("We compare extracted breaker details with the technical specification and engineering rules. "
+                     "The estimator checks the drawing, flags discrepancies and confirms the breakers for the draft BOM.")
 
 with bom_tab:
     page_heading("Draft BOM and Quotation")
