@@ -8,7 +8,7 @@ import json
 import re
 
 import streamlit as st
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageDraw
 
 from extraction_comparison import (
     CLASSES, DEMO, METHODS, Sheet, detection_location, device_summary, options,
@@ -353,30 +353,6 @@ def complete_score(metrics, expected):
     return f"{complete}/{expected} ({percent}%)"
 
 
-def show_head_to_head(results):
-    st.subheader("GPT Vision vs Fine-tuned YOLO + OCR")
-    expected, comparisons = head_to_head_scores(results)
-    rows = [
-        {"Measure": "Breakers shown / candidates", "Manually verified reference": str(expected),
-         **{name: str(detected) for name, _, detected in comparisons}},
-        {"Measure": "Breakers with readable reference labels / candidates with extracted labels",
-         "Manually verified reference": str(readable_reference_labels(results)),
-         "GPT Vision": str(tally(results["gpt"], "Visible labels")),
-         "Fine-tuned YOLO + OCR": str(ocr_label_count(results["yolo_ocr"]))},
-    ]
-    for title, key in (("Correctly located", "located"), ("Missed or unlocated", "missed"),
-                       ("Extra or unmatched", "extra"), ("Complete records", "complete")):
-        row = {"Measure": title, "Manually verified reference": str(expected if key in ("located", "complete") else 0)}
-        for name, metrics, detected in comparisons:
-            row[name] = ("Not run" if detected == "Not run" else "Not scored") if metrics is None else (
-                complete_score(metrics, expected) if key == "complete" else str(metrics[key]))
-        rows.append(row)
-    rows.insert(0, rows.pop())  # Lead with the complete-record score.
-    st.table(rows, hide_index=True, alt="Reference counts and summary scores for GPT Vision and YOLO plus OCR.")
-    st.caption("A complete record matches the breaker location, type and rated current. Evidence & Validation shows "
-               "the individual checks and exceptions.")
-
-
 def show_all_comparisons(packs):
     st.subheader("Comparison across all three examples")
     totals, chart_points = {}, {}
@@ -493,18 +469,6 @@ def show_comparison(pack):
     except (OSError, ValueError, RuntimeError) as error:
         st.error(f"Anonymized drawing unavailable. {error}")
         return
-    st.caption("Saved results from Turso. Loading this view does not run inference.")
-    scores, evidence = st.columns([1.55, 1])
-    with scores:
-        show_head_to_head(results)
-    with evidence:
-        st.markdown("**YOLO + OCR drawing evidence**")
-        with Image.open(BytesIO(sheet.visible_png)) as source:
-            drawing = source.convert("RGB")
-        bounds = ImageChops.difference(drawing, Image.new("RGB", drawing.size, "white")).getbbox()
-        st.image(paint_overlay(drawing, results["yolo_ocr"]).crop(bounds or (0, 0, *drawing.size)),
-                 alt="Anonymised first SLD sheet with saved YOLO breaker boxes and associated OCR labels.")
-        st.caption("Blue shows breaker candidates. Orange shows OCR labels.")
     with st.expander("Candidate counts and saved runtimes"):
         summary(results)
     for method in METHOD_ORDER:
