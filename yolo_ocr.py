@@ -210,7 +210,7 @@ def associate(image, devices, labels):
 def paint_overlay(image, result, selection=None):
     image = image.copy()
     draw = ImageDraw.Draw(image)
-    font = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 18)
+    font = ImageFont.load_default(size=18)
     selected = next((row for row in result["devices"] if row["id"] == selection), None)
     linked = {label for row in result["devices"] for label in row["label_ids"]}
     for rows, color, field in ((result["raw_candidates"], BLUE, "members"),
