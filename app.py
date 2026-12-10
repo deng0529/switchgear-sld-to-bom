@@ -513,11 +513,8 @@ def select_example(key):
 
 
 def example_selector(packs, key):
-    selected = st.session_state.get("selected_example")
-    if st.session_state.get(key) != selected:
-        st.session_state[key] = selected
-    st.selectbox(
-        "Select an engineering example", tuple(packs), index=None, placeholder="Please select an example...",
+    return st.selectbox(
+        "Engineering example", tuple(packs), index=None, placeholder="Select an engineering example",
         format_func=lambda item: packs[item].drawing.title, key=key,
         on_change=select_example, args=(key,),
     )
@@ -746,17 +743,15 @@ with overview_tab:
     overview()
 
 packs = load_evidence_packs()
-pack = packs.get(st.session_state.get("selected_example"))
-drawing = pack.drawing if pack else None
 
 with drawings_tab:
     data_exploration_strategy()
-    example_selector(packs, "drawing")
-    if pack and drawings_tab.open:
-        records = database_evidence(pack, "specification")
-        show_evidence_pack(pack, records.get("specification"))
-    elif pack is None:
+    drawing_pack = packs.get(example_selector(packs, "drawing"))
+    if drawing_pack is None:
         data_engineering_intro()
+    elif drawings_tab.open:
+        records = database_evidence(drawing_pack, "specification")
+        show_evidence_pack(drawing_pack, records.get("specification"))
 
 with compare_tab:
     technical_strategy()
