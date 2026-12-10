@@ -435,7 +435,6 @@ def show_comparison(pack):
     clicked = st.button("Run all four methods", key="run-extraction-comparison", type="primary",
                         disabled=public is None)
     if public is None:
-        st.caption("Select an example to load its four saved results.")
         return
     st.caption("This comparison covers circuit breakers on the first SLD page of each example. "
                "Counts and labels are shown with their drawing evidence.")

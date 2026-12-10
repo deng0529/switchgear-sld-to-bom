@@ -28,20 +28,6 @@ BOM_COLUMNS = (
 )
 
 STRATEGY_DETAILS = {
-    "Review Evidence": (
-        "Trustworthy AI", ("Trustworthiness", "Accuracy", "Stakeholder Engagement", "Technical Approach"),
-        "- Compare extracted breaker type and current with linked specification values and Python rule checks. "
-        "Show source boxes and label evidence where available.\n"
-        "- Hold missing or competing evidence for review. The estimator selects the extraction source, flags issues and "
-        "confirms passing breakers for the draft BOM.",
-        "- Calibrate confidence on engineer-validated labels. Test **Evidential Reasoning (ER)** for weighing conflicting "
-        "sources and **Belief Rule Base (BRB)** for explainable expert rules.\n"
-        "- Keep mandatory electrical and compatibility constraints binding. Engineers resolve safety-critical conflicts "
-        "and record the decision and source revisions.",
-        "**Proposed decision flow** · SLD + specification + rules → Validate evidence and constraints → "
-        "ER/BRB decision support → Engineering approval → Audit record",
-        "Trustworthy AI combines evidence, engineering knowledge and human judgement.",
-    ),
     "Draft BOM and Quotation": (
         "Engineering Intelligence & Business Value", ("Business Rationale", "Technical Approach", "Trustworthiness", "Adoption"),
         "- Convert confirmed detections into structured breaker records. Python matches type, current, pole evidence "
@@ -106,6 +92,43 @@ def initial_technical_exploration():
     )
 
 
+def evidence_validation_strategy():
+    st.header("Evidence & Validation")
+    with st.expander("Future Project Strategy", expanded=False):
+        st.markdown("### Trustworthy AI & Explainable Decision-making")
+        st.markdown(
+            ":blue-badge[Technical Approach] :orange-badge[Accuracy] :green-badge[Trustworthiness] "
+            ":violet-badge[Stakeholder Engagement] :violet-badge[Adoption]"
+        )
+        st.markdown(
+            "### Future Development\n\n"
+            "1. **Confidence Calibration & Uncertainty** · Calibrate confidence against engineer-validated "
+            "ground truth and set thresholds for review.\n"
+            "2. **Engineering Knowledge & Rule Base** · Work with electrical engineers and estimators "
+            "to version engineering constraints and acceptance criteria.\n"
+            "3. **Evidence Fusion & Explainable Reasoning** · Investigate **Evidential Reasoning (ER)** "
+            "and **Belief Rule Base (BRB)** to combine evidence, encode expert knowledge and explain "
+            "uncertainty. Mandatory safety rules remain binding.\n"
+            "4. **Cross-document Validation & AI Assurance** · Detect contradictions, missing attributes "
+            "and unsupported claims. Test accuracy, robustness and failure modes.\n"
+            "5. **Human Oversight, AI Safety & Cybersecurity** · Design risk-based review, secure approvals, "
+            "role-based access and auditable decision records."
+        )
+
+
+def initial_evidence_validation():
+    st.subheader("Initial Evidence Validation")
+    st.write("Evidence-based verification and human review before BOM generation.")
+    st.markdown(
+        "1. **Evidence Traceability** · Inspect the drawing symbol and linked label where available.\n"
+        "2. **Cross-document Validation** · Compare extracted breaker type and current with the technical specification.\n"
+        "3. **Domain Rule Validation** · Use Python checks to assess location, label evidence and rated current.\n"
+        "4. **Discrepancy & Uncertainty Flagging** · Highlight conflicts, missing evidence and unmatched candidates.\n"
+        "5. **Human-in-the-loop Review** · The estimator selects an extraction source, records notes and flags issues.\n"
+        "6. **Controlled BOM Generation** · Only confirmed breakers proceed to the draft BOM."
+    )
+
+
 def show_strategy_details(title):
     topic, tags, current, future, framework, takeaway = STRATEGY_DETAILS[title]
     colours = {
@@ -119,28 +142,16 @@ def show_strategy_details(title):
         right.markdown(f"**Future Development**\n\n{future}")
         st.markdown(framework)
         st.info(takeaway)
-        if title == "Review Evidence":
-            with st.expander("Trustworthiness framework"):
-                st.markdown(
-                    "| Dimension | Method |\n|---|---|\n"
-                    "| Accuracy | Independent tests and confidence calibration |\n"
-                    "| Explainability | Source locators and interpretable rules |\n"
-                    "| Uncertainty | ER/BRB, reliability and conflict detection |\n"
-                    "| Safety | Mandatory constraints and engineering sign-off |\n"
-                    "| Cybersecurity | Approved processing and least privilege |\n"
-                    "| Auditability | Decision history, source revisions and model versions |"
-                )
-        else:
-            with st.expander("Catalogue matching, optimisation and adoption"):
-                st.markdown(
-                    "- **Exact → Attributes → Selection** · Resolve SKU first, filter by engineering requirements, "
-                    "then compare eligible alternatives. Research semantic matching for inconsistent descriptions and "
-                    "validate every proposed match.\n"
-                    "- **Complex configurations** · Apply constraint programming, mixed-integer linear programming "
-                    "or multi-objective optimisation after enforcing safety and compatibility constraints.\n"
-                    "- **Trust and adoption** · Approved catalogues, versioned pricing and traceable calculations. "
-                    "Co-design editable BOMs and approval with estimators in existing business systems."
-                )
+        with st.expander("Catalogue matching, optimisation and adoption"):
+            st.markdown(
+                "- **Exact → Attributes → Selection** · Resolve SKU first, filter by engineering requirements, "
+                "then compare eligible alternatives. Research semantic matching for inconsistent descriptions and "
+                "validate every proposed match.\n"
+                "- **Complex configurations** · Apply constraint programming, mixed-integer linear programming "
+                "or multi-objective optimisation after enforcing safety and compatibility constraints.\n"
+                "- **Trust and adoption** · Approved catalogues, versioned pricing and traceable calculations. "
+                "Co-design editable BOMs and approval with estimators in existing business systems."
+            )
 
 
 def page_heading(title):
@@ -739,14 +750,14 @@ if active_tab != st.session_state.get("previous-workspace-tab"):
     selector_key = {
         "2. Data Exploration": "drawing",
         "3. Technical Approach": "compare_drawing",
-        "4. Review Evidence": "review_drawing",
+        "4. Evidence & Validation": "review_drawing",
     }.get(active_tab)
     if selector_key:
         st.session_state[selector_key] = ""
     st.session_state["previous-workspace-tab"] = active_tab
 
 overview_tab, drawings_tab, compare_tab, review_tab, bom_tab, delivery_tab, pilot_tab = st.tabs(
-    ["1. Project Overview", "2. Data Exploration", "3. Technical Approach", "4. Review Evidence",
+    ["1. Project Overview", "2. Data Exploration", "3. Technical Approach", "4. Evidence & Validation",
      "5. Draft BOM and Quotation", "6. Delivery & Adoption", "7. Pilot Measures"],
     key="workspace_tab", on_change="rerun",
 )
@@ -784,7 +795,7 @@ with compare_tab:
                 initial_technical_exploration()
 
 with review_tab:
-    page_heading("Review Evidence")
+    evidence_validation_strategy()
     if review_tab.open:
         selection = st.selectbox(
             "Engineering example", ("", *packs, "all"),
@@ -800,9 +811,7 @@ with review_tab:
                 st.session_state.pop("drawing_preview", None)
             show_specification_checks(packs[selection])
         else:
-            st.subheader("How we review the evidence")
-            st.write("We compare extracted breaker details with the technical specification and engineering rules. "
-                     "The estimator checks the drawing, flags discrepancies and confirms the breakers for the draft BOM.")
+            initial_evidence_validation()
 
 with bom_tab:
     page_heading("Draft BOM and Quotation")
