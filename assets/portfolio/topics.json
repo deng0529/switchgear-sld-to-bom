@@ -1,172 +1,90 @@
 [
   {
-    "title": "Industrial AI & Document Intelligence",
-    "project": "Automated liability decision support",
-    "organisation": "Kennedys IQ",
-    "status": "Previous industrial work · companion visual from a separate public prototype",
+    "project": "Battery Voltage & Health Modelling",
+    "context": "Battery R&D AI Platform · independent research prototype",
+    "animation": "battery-modelling.gif",
+    "alt": "Battery R&D platform showing model inputs and time-series predictions.",
+    "source": "https://deng0529.github.io/battery_rul.mp4",
+    "technologies": [
+      "Predictive modelling",
+      "Neural networks",
+      "Physics-guided machine learning",
+      "Battery time series"
+    ],
+    "relevance": "Applies machine learning to engineering measurements. The same model comparison and validation skills support learning from R&B’s technical datasets."
+  },
+  {
+    "project": "BatteryFlex · Energy Flexibility Optimisation",
+    "context": "Distributed battery dispatch · independent engineering prototype",
+    "animation": "battery-flexibility.gif",
+    "alt": "BatteryFlex walkthrough showing dispatch architecture and historical experiment results.",
+    "source": "https://deng0529.github.io/BatteryFlex_LinkedIn_Demo.mp4",
+    "technologies": [
+      "Python",
+      "SciPy MILP",
+      "Model Predictive Control",
+      "Rule-based control",
+      "Time-series data"
+    ],
+    "relevance": "Compares optimisation and rule-based methods under operating constraints. This informs future equipment configuration within electrical limits."
+  },
+  {
+    "project": "Fermentation Analytics · Ethanol Monitoring",
+    "context": "Spectral calibration and process forecasting · independent research prototype",
+    "animation": "fermentation-analytics.gif",
+    "alt": "Fermentation Analytics walkthrough showing near-infrared spectra and data exploration.",
+    "source": "https://deng0529.github.io/Fermentation_Analytics_Walkthrough_70s.mp4",
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "Spectral preprocessing",
+      "PLS and RBF SVR",
+      "Ridge forecasting"
+    ],
+    "relevance": "Shows how to prepare complex sensor data, validate models on held-out samples and integrate predictions into a monitoring workflow."
+  },
+  {
+    "project": "Evidence-Grounded Company Risk Intelligence",
+    "context": "Independent prototype · public company filings",
+    "animation": "company-risk.gif",
+    "alt": "Company Risk walkthrough showing the published assessment dashboard and its evidence trail.",
+    "source": "https://deng0529.github.io/ai_risk_intelligence.mp4",
+    "technologies": [
+      "Companies House and OpenAI APIs",
+      "LLM extraction",
+      "Evidential Reasoning",
+      "Cloudflare R2",
+      "Turso",
+      "Streamlit deployment"
+    ],
+    "relevance": "Connects document ingestion, structured evidence, explainable results and deployment. The approach supports traceable extraction and system integration at R&B."
+  },
+  {
+    "project": "Smart Claim · Liability Decision Support",
+    "context": "Kennedys IQ · published decision-tree excerpt",
+    "animation": "kennedys-smart-claim.gif",
+    "alt": "Public Smart Claim decision-tree demonstration, focused on the model visualisation.",
+    "source": "https://deng0529.github.io/smart_claim0.gif",
     "technologies": [
       "Information extraction",
       "Decision trees",
       "Evidential Reasoning",
       "Dash"
     ],
-    "images": [
-      {
-        "path": "industrial-document-extraction.webp",
-        "caption": "Synthetic broker submission from the independent property underwriting demonstrator.",
-        "source": "https://deng0529.github.io/Underwriting_MVP_Walkthrough.mp4"
-      }
-    ],
-    "sources": [
-      {
-        "label": "Public project portfolio",
-        "url": "https://deng0529.github.io/#experience"
-      },
-      {
-        "label": "Independent underwriting demo",
-        "url": "https://explainable-property-underwriting-mvp-v2.streamlit.app/"
-      }
-    ],
-    "relevance": "Experience with document-derived evidence and interpretable decisions informs technical document extraction and estimator review."
+    "relevance": "Shows how document-derived evidence can feed an interpretable decision that a reviewer can check. Relevant to reviewing OCR and extraction outputs before BOM approval."
   },
   {
-    "title": "Computer Vision & Multimodal AI",
-    "project": "SLD-to-BOM Research Prototype",
-    "organisation": "Independent interview exploration",
-    "status": "Exploratory prototype · saved results on three example sheets",
+    "project": "ESG & Reputation Risk Monitoring",
+    "context": "Kennedys IQ · published chart excerpt",
+    "animation": "kennedys-esg-risk.gif",
+    "alt": "Published reputation risk walkthrough showing the overall and category-level risk charts.",
+    "source": "https://deng0529.github.io/esg_risk0.gif",
     "technologies": [
-      "GPT Vision",
-      "Fine-tuned YOLO",
-      "RapidOCR",
-      "Grounding DINO",
-      "Symbol-to-label association"
+      "GPT-assisted extraction",
+      "Structured risk indicators",
+      "Evidential Reasoning",
+      "Belief Rule Base"
     ],
-    "images": [
-      {
-        "path": "sld-ocr-evidence.webp",
-        "caption": "Anonymised DC board with the prototype’s saved YOLO breaker boxes and linked OCR labels."
-      },
-      {
-        "path": "sld-anonymised.webp",
-        "caption": "Anonymised circuit area of the same first SLD sheet."
-      }
-    ],
-    "sources": [],
-    "relevance": "Tests electrical symbol localisation and visual-text extraction against verified first-sheet references. GPT Vision completed 26/26 reference records and YOLO + OCR completed 24/26 on these examples."
-  },
-  {
-    "title": "Explainable AI & Decision Intelligence",
-    "project": "Explainable Property Underwriting",
-    "organisation": "TECT",
-    "status": "Independent research prototype · synthetic demonstration case",
-    "technologies": [
-      "Evidential Reasoning (ER)",
-      "Belief Rule Base (BRB)",
-      "LLM-assisted extraction",
-      "Human review"
-    ],
-    "images": [
-      {
-        "path": "er-brb-hierarchy.webp",
-        "caption": "Published synthetic underwriting example showing the ER and BRB assessment hierarchy.",
-        "source": "https://deng0529.github.io/Underwriting_MVP_Walkthrough.mp4"
-      }
-    ],
-    "sources": [
-      {
-        "label": "Explainable Property Underwriting demo",
-        "url": "https://explainable-property-underwriting-mvp-v2.streamlit.app/"
-      },
-      {
-        "label": "Evidence-Grounded AI Risk Intelligence portfolio",
-        "url": "https://deng0529.github.io/#recent"
-      }
-    ],
-    "relevance": "Shows how explicit evidence and uncertainty can support traceable engineering review. ER and BRB are research options for the KTP."
-  },
-  {
-    "title": "Engineering Modelling & Optimisation",
-    "project": "Energy Consumption Reduction in Smart Buildings",
-    "organisation": "Academic engineering research",
-    "status": "Prior research project · public modelling walkthrough",
-    "technologies": [
-      "Data-driven predictive modelling",
-      "Model Predictive Control",
-      "Heating and thermal comfort"
-    ],
-    "images": [
-      {
-        "path": "building-energy-mpc.webp",
-        "caption": "Published heating project walkthrough showing model inputs and data inspection.",
-        "source": "https://deng0529.github.io/buildingheating0.gif"
-      }
-    ],
-    "sources": [
-      {
-        "label": "Building energy and battery flexibility projects",
-        "url": "https://deng0529.github.io/#experience"
-      }
-    ],
-    "relevance": "Applies predictive control to an engineering system with operating constraints. That experience informs feasible equipment configuration and optimisation."
-  },
-  {
-    "title": "End-to-end AI System Development",
-    "project": "CSV to Cloud Dashboard",
-    "organisation": "Independent software demonstration",
-    "status": "Public integration example · complementary to the AI prototypes",
-    "technologies": [
-      "Google Cloud Storage",
-      "BigQuery",
-      "Streamlit",
-      "Docker"
-    ],
-    "images": [
-      {
-        "path": "cloud-pipeline.webp",
-        "caption": "Published cloud pipeline demonstration showing the interactive temperature view.",
-        "source": "https://deng0529.github.io/streamcloud0.gif"
-      }
-    ],
-    "sources": [
-      {
-        "label": "Cloud dashboard and other integrations",
-        "url": "https://deng0529.github.io/#experience"
-      },
-      {
-        "label": "Evidence-Grounded AI Risk Intelligence",
-        "url": "https://deng0529.github.io/#recent"
-      }
-    ],
-    "relevance": "Demonstrates the data pipeline, interactive UI and deployment work needed to turn research into maintainable software."
-  },
-  {
-    "title": "Research & Knowledge Transfer",
-    "project": "End-to-End Dashboard Deployment with Marimo",
-    "organisation": "Independent technical demonstration",
-    "status": "Published interactive walkthrough",
-    "technologies": [
-      "Marimo",
-      "GitHub Pages",
-      "Interactive dashboards",
-      "Technical demonstrations"
-    ],
-    "images": [
-      {
-        "path": "marimo-knowledge-sharing.webp",
-        "caption": "Public walkthrough of deploying and sharing an interactive dashboard.",
-        "source": "https://deng0529.github.io/marimo_githubpage0.gif"
-      }
-    ],
-    "sources": [
-      {
-        "label": "Project walkthrough and research portfolio",
-        "url": "https://deng0529.github.io/#experience"
-      },
-      {
-        "label": "GitHub Pages repository",
-        "url": "https://github.com/deng0529/deng0529.github.io"
-      }
-    ],
-    "relevance": "Shows a practical way to communicate a method through a working example. The same approach can support walkthroughs and handover with estimators and technical staff."
+    "relevance": "Combines multiple evidence sources and makes individual factors visible for review. Relevant to explainability and uncertainty in engineering validation."
   }
 ]
