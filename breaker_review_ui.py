@@ -1,7 +1,6 @@
 """Estimator review against the selected sheet's specification."""
 from datetime import datetime, timezone
 from collections import Counter
-from csv import DictReader
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 from io import BytesIO
@@ -10,11 +9,11 @@ from uuid import uuid4
 from PIL import Image, ImageDraw
 import streamlit as st
 
-from breaker_evidence import (BREAKER_RULES, amperes, candidates_from_run, current_label, match_records,
+from breaker_evidence import (amperes, candidates_from_run, current_label, match_records,
                               subtype, targets_from_records)
-from comparison_ui import comparison_sheet, render_grouped_bars
+from comparison_ui import published_pdf, render_grouped_bars, render_published_sheet
 from estimating import to_csv
-from sld_examples import EXAMPLES, anonymized_drawings
+from sld_examples import BREAKER_PRICE_GROUPS, anonymized_drawings
 from sld_turso import DatabaseError, encode, publish, read_records
 
 METHODS = {"gpt": ("GPT Vision", "gpt_breaker_v1"), "ocr": ("Fine-tuned YOLO + OCR", "yolo_ocr")}
@@ -228,18 +227,21 @@ def show_specification_checks(pack):
     public = anonymized_drawings()[pack.drawing.id]
     page = pack.source_pages[0]
     st.caption(f"Anonymized SLD · Sheet 1 · Source PDF page {page}")
-    with st.expander("How the Python checks work"):
-        st.write("Python checks symbol location, links the feeder to a specification row, and compares type and "
-                 "numeric current. Ambiguous locations or labels require review.")
-        st.table(BREAKER_RULES, hide_index=True, alt="Breaker assembly, feeder, rating and exception rules.")
     try:
-        records = read_records(public.id, (*REVIEW_KEYS, REVIEW_SCOPE))
+        records = read_records(public.id, (*REVIEW_KEYS, REVIEW_SCOPE, "breaker_rules"))
         runs = {method: view_consistent_run(pack, public, records, method) for method in METHODS}
-        stat = public.original.stat()
-        sheet = comparison_sheet(pack, (stat.st_size, stat.st_mtime_ns), public)
+        data = published_pdf(public)
+        sheet = render_published_sheet(pack, data, records["manual_reference"])
     except (DatabaseError, KeyError, OSError, ValueError) as error:
         st.error(str(error))
         return
+    with st.expander("How the Python checks work"):
+        st.write("Python checks symbol location, links the feeder to a specification row, and compares type and "
+                 "numeric current. Ambiguous locations or labels require review.")
+        if "breaker_rules" in records:
+            st.table(records["breaker_rules"], hide_index=True, alt="Breaker assembly, feeder, rating and exception rules.")
+        else:
+            st.info("No validation rules published in Turso for this example.")
     expected_count, cases, evaluated, requirements = review_cases(pack, records, runs)
     if not any(case["target"] is not None for case in cases.values()):
         st.info("The stored reference lacks per-breaker locations for this sheet.")
@@ -305,7 +307,6 @@ def show_specification_checks(pack):
                         st.text(candidate["label"] or "No linked label text was extracted.")
                     else:
                         st.caption("No matched candidate.")
-            data = public.validate_bytes(public.original.read_bytes())
             st.download_button("Open drawing PDF", data, public.filename, "application/pdf", on_click="ignore")
 
     with st.expander("Detailed specification and rule checks", key=f"details-checks-{public.id}", on_change="rerun") as detail:
@@ -385,7 +386,7 @@ def show_specification_checks(pack):
 def show_confirmed_bom(pack):
     public = anonymized_drawings()[pack.drawing.id]
     try:
-        records = read_records(public.id, (*REVIEW_KEYS, REVIEW_SCOPE))
+        records = read_records(public.id, (*REVIEW_KEYS, REVIEW_SCOPE, "breaker_price_list"))
         scope = records.get(REVIEW_SCOPE, {})
         reference = records.get("manual_reference") or {}
         page = pack.source_pages[0]
@@ -418,11 +419,12 @@ def show_confirmed_bom(pack):
     if not equipment:
         st.info("No breakers have been confirmed for this sheet.")
         return
-    fixture_group = {4: "MSB", 54: "ACP", 31: "DC"}[page]
-    with (EXAMPLES / "SYNTHETIC_TEST_PRICES.csv").open(encoding="utf-8-sig", newline="") as source:
-        prices = [p for p in DictReader(source) if p["example_id"] == fixture_group
-                  and p["match_status"] in ("eligible", "allowance")
-                  and p["price_origin"] == "SYNTHETIC_TEST_ONLY"]
+    fixture_group = BREAKER_PRICE_GROUPS[page]
+    if "breaker_price_list" not in records:
+        st.warning("No price list published in Turso for this example. The draft will show unpriced lines.")
+    prices = [p for p in records.get("breaker_price_list", [])
+              if p["example_id"] == fixture_group and p["match_status"] in ("eligible", "allowance")
+              and p["price_origin"] == "SYNTHETIC_TEST_ONLY"]
     rows = []
     subtotal = Decimal("0")
     priced = allowances = 0

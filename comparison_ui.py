@@ -16,6 +16,7 @@ from extraction_comparison import (
 )
 
 from sld_examples import EXAMPLES, anonymized_drawings
+from sld_r2 import read_published_pdf
 from sld_turso import DatabaseError, read_records
 from yolo_ocr import paint_overlay
 from breaker_evidence import candidates_from_run, match_records, score, targets_from_records
@@ -220,9 +221,22 @@ def comparison_sheet(pack, original_revision, public_drawing=None):
     if public_drawing is None:
         return render_sheet(pack)
 
+    content = public_drawing.validate_bytes(public_drawing.original.read_bytes())
+    return render_published_sheet(pack, content, manual_reference(pack))
+
+
+@st.cache_data(max_entries=4, ttl=300, show_spinner=False)
+def published_pdf(drawing):
+    return read_published_pdf(drawing)
+
+
+@st.cache_data(max_entries=4, show_spinner=False)
+def render_published_sheet(pack, content, reference):
     import pypdfium2
 
-    content = public_drawing.validate_bytes(public_drawing.original.read_bytes())
+    if (not reference or (reference.get("drawing_id"), reference.get("source_sha256"), reference.get("source_page"))
+            != (pack.drawing.id, pack.drawing.sha256, pack.source_pages[0])):
+        raise ValueError("The verified reference does not match this drawing.")
     with closing(pypdfium2.PdfDocument(content)) as pdf:
         if len(pdf) != 1:
             raise ValueError("Expected a one-page anonymized drawing.")
@@ -230,9 +244,6 @@ def comparison_sheet(pack, original_revision, public_drawing=None):
             image = bitmap.to_pil().convert("RGB")
     if image.size != (1800, 1273):
         raise ValueError("Anonymized drawing dimensions differ from the archived coordinate system.")
-    reference = manual_reference(pack)
-    if reference is None:
-        raise ValueError("Anonymized drawing has no archived coordinate reference.")
     output = BytesIO()
     image.save(output, format="PNG")
     image_bytes = output.getvalue()
@@ -464,13 +475,7 @@ def show_comparison(pack):
     if results is None:
         return
     try:
-        stat = public.original.stat()
-        sheet = comparison_sheet(pack, (stat.st_size, stat.st_mtime_ns), public)
-        reference = results["manual_reference"]
-        if not reference or (reference.get("drawing_id"), reference.get("source_sha256"),
-                             reference.get("source_page")) != (pack.drawing.id, sheet.source_hash, sheet.page):
-            st.error("The verified reference does not match this drawing.")
-            return
+        sheet = render_published_sheet(pack, published_pdf(public), results["manual_reference"])
         for method in METHOD_ORDER:
             run = results[method]
             if run.get("status") == "Not run":

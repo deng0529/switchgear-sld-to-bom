@@ -127,6 +127,19 @@ def access_error(error):
     return "R2 request failed."
 
 
+def read_published_pdf(drawing):
+    """Read the verified, explicitly published PDF without a local fallback."""
+    from botocore.exceptions import BotoCoreError, ClientError
+
+    settings, _ = settings_from(configuration())
+    if settings is None or not drawing.r2_key:
+        raise ValueError("The example's R2 storage is not configured.")
+    try:
+        return read_pdf(client_for(settings), settings.bucket, drawing.r2_key, drawing)
+    except (BotoCoreError, ClientError, OSError, ValueError) as error:
+        raise ValueError(access_error(error)) from None
+
+
 def load_original(drawing):
     """Load a verified PDF, creating an absent key with a conditional write."""
     from botocore.exceptions import BotoCoreError, ClientError

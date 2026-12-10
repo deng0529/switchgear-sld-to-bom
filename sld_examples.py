@@ -9,6 +9,7 @@ from sld_documents import ROOT, PdfDrawing, load_public_drawings
 
 EXAMPLES = ROOT / "data" / "sld_mvp_examples"
 ANONYMIZED = EXAMPLES / "anonymized_drawings.json"
+BREAKER_PRICE_GROUPS = {4: "MSB", 54: "ACP", 31: "DC"}
 
 
 def anonymized_drawings():

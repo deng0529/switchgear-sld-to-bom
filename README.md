@@ -8,11 +8,11 @@ python -m venv .venv
 .venv/Scripts/python -m streamlit run app.py --server.address=127.0.0.1
 ```
 
-The app can render the included anonymized example PDFs offline.
+Run the app locally with private Cloudflare R2 and Turso access. The included anonymized PDFs and structured files are publishing inputs and backups.
 
 ## Drawings
 
-`data/sld_mvp_examples/anonymized_drawings.json` maps the three examples to identity-neutral, single-sheet PDFs. The Drawings tab previews and downloads those verified bytes from private R2, with a verified local fallback. Each PDF was rebuilt from the first sheet's circuit area alone. The page keeps the original coordinate canvas so that archived detection boxes still align. Company and project margins, title blocks, stamps, and schedules are outside the retained area.
+`data/sld_mvp_examples/anonymized_drawings.json` maps the three examples to identity-neutral, single-sheet PDFs. Data Exploration, Technical Approach and Evidence & Validation read and verify those PDFs from private R2. Each PDF was rebuilt from the first sheet's circuit area alone. The page keeps the original coordinate canvas so that archived detection boxes still align. Company and project margins, title blocks, stamps, and schedules are outside the retained area.
 
 Upload and verify only the three anonymized PDFs with `.venv/Scripts/python.exe ingest_sld_r2.py --upload --anonymized`. The original shared source pack is excluded from R2 ingest.
 
@@ -35,6 +35,8 @@ Open **Compare Methods**, select an anonymized example and click **Run all four 
 Use `.venv/Scripts/python.exe refresh_breakers.py gpt` or `.venv/Scripts/python.exe refresh_breakers.py dino` to regenerate the breaker-only records, then publish with the sync command. The GPT command sends the validated anonymized first sheets to the configured API. Earlier multi-device runs are retained separately. The head-to-head table uses the recorded first-sheet breaker observations for readable-label totals. Complete-record scores use the saved device-level references and visually checked symbol locators.
 
 The app reads the database credentials from `switchgear_TURSO_DATABASE_URL` and `switchgear_TURSO_AUTH_TOKEN`. Use `.venv/Scripts/python.exe sync_sld_turso.py` to publish and verify structured records after generating revised extraction results. The sync is idempotent and versions the stored payloads by checksum. The comparison button only reads published results.
+
+The app also reads the displayed breaker rules and illustrative price list from Turso. To publish only those records, run `.venv/Scripts/python.exe sync_sld_turso.py --presentation-data-only`. This leaves saved extraction results and estimator confirmations untouched.
 
 The comparison summary matches location before checking type and current. Select **All three examples** for combined scores. **Review Evidence** aligns both methods by breaker in separate specification and rule tables. Open **Find drawing evidence** to inspect the symbol and label or open the anonymized PDF. Confirm passing records together and flag exceptions with an estimator note. Turso records the confirmed breaker scope, follow-up flags and estimator note against the current saved runs. The draft BOM reads confirmed records only, displays illustrative price-list matches, and offers a CSV export and handoff to Delivery & Adoption.
 

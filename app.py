@@ -6,12 +6,10 @@ import streamlit as st
 
 from portfolio_ui import show_portfolio
 
-from comparison_ui import show_all_comparisons, show_comparison
-from breaker_evidence import BREAKER_RULES
+from comparison_ui import published_pdf, show_all_comparisons, show_comparison
 from breaker_review_ui import BOM_TAB, ROADMAP_TAB, show_all_review_checks, show_confirmed_bom, show_specification_checks
 from estimating import CLASSES, METHODS, TRANSFORMER, comparison, diagram, iou, to_csv
 from sld_examples import anonymized_drawings, load_evidence_packs
-from sld_r2 import load_original
 from sld_turso import DatabaseError, read_records
 from reviews import (
     CONFIRMED, EXCLUDED, Draft, Review, add_from_drawing, bom, catalogue_rows,
@@ -477,19 +475,20 @@ def example_selector(packs, key):
 def show_pdf(pack):
     drawing = anonymized_drawings()[pack.drawing.id]
     cached = st.session_state.get("drawing_preview")
-    if cached is None or cached[0] != drawing:
-        result = load_original(drawing)
+    if cached is None or cached[0] != drawing or cached[1] != "Loaded from R2":
         preview = None
-        download = result.content
-        status = result.status
+        download = None
+        status = "Loaded from R2"
         try:
-            if result.content is not None:
-                preview = render_pdf_page(
-                    result.content, drawing.preferred_page, drawing.page_count, drawing.preview_rotation,
-                )
-        except (ValueError, RuntimeError):
-            pass
-        cached = st.session_state["drawing_preview"] = (drawing, status, preview, download)
+            download = published_pdf(drawing)
+            preview = render_pdf_page(download, drawing.preferred_page, drawing.page_count, drawing.preview_rotation)
+        except ValueError as error:
+            status = str(error)
+        except RuntimeError:
+            status = "The R2 PDF could not be rendered."
+        cached = (drawing, status, preview, download)
+        if preview is not None:
+            st.session_state["drawing_preview"] = cached
     _, status, preview, download = cached
     st.caption(f"Anonymized sheet 1 of 1 · {status}")
     if preview is None:
@@ -514,7 +513,7 @@ def breaker_requirements(reference, page):
     ]
 
 
-def show_evidence_pack(pack, reference):
+def show_evidence_pack(pack, reference, rules):
     st.subheader(pack.drawing.title)
     st.caption(pack.description)
     drawing_col, specification_col, rules_col = st.columns([1, 1.35, 1], border=True, gap="medium")
@@ -531,7 +530,10 @@ def show_evidence_pack(pack, reference):
                      alt="Circuit breaker requirements with feeder, type, current, poles and source.")
     with rules_col:
         st.markdown("#### Validation Rules")
-        st.table(BREAKER_RULES, hide_index=True, alt="Breaker counting, label, rating and review rules.")
+        if rules is None:
+            st.info("No validation rules published in Turso for this example.")
+        else:
+            st.table(rules, hide_index=True, alt="Breaker counting, label, rating and review rules.")
 
 
 def database_evidence(pack, *keys):
@@ -686,8 +688,8 @@ with drawings_tab:
     if drawing_pack is None:
         data_engineering_intro()
     elif drawings_tab.open:
-        records = database_evidence(drawing_pack, "specification")
-        show_evidence_pack(drawing_pack, records.get("specification"))
+        records = database_evidence(drawing_pack, "specification", "breaker_rules")
+        show_evidence_pack(drawing_pack, records.get("specification"), records.get("breaker_rules"))
 
 with compare_tab:
     technical_strategy()

@@ -1,11 +1,14 @@
 """Publish the saved results and structured evidence for the three examples."""
+from argparse import ArgumentParser
+from csv import DictReader
 import json
 import re
 
+from breaker_evidence import BREAKER_RULES
 from comparison_ui import comparison_sheet, load_yolo_ocr, manual_reference
 from extraction_comparison import CIRCUIT_BOUNDS, available_results, configuration, options
 from refresh_dino import RESULT_NAME
-from sld_examples import anonymized_drawings, load_evidence_packs
+from sld_examples import BREAKER_PRICE_GROUPS, EXAMPLES, anonymized_drawings, load_evidence_packs
 from sld_reference import load_extractions, load_reference, validation_rows
 from sld_turso import DatabaseError, publish, read_records
 
@@ -45,11 +48,28 @@ def breaker_only_records(pack, public):
     return records
 
 
-def main():
-    config = options()
+def pricing_and_rules(pack, price_rows):
+    group = BREAKER_PRICE_GROUPS[pack.source_pages[0]]
+    rows = [row for row in price_rows if row["example_id"] == group]
+    if not rows or any(row["price_origin"] != "SYNTHETIC_TEST_ONLY" for row in rows):
+        raise DatabaseError(f"Expected an illustrative price list for {pack.drawing.title}.")
+    return {"breaker_rules": BREAKER_RULES, "breaker_price_list": rows}
+
+
+def main(presentation_data_only=False):
+    with (EXAMPLES / "SYNTHETIC_TEST_PRICES.csv").open(encoding="utf-8-sig", newline="") as source:
+        price_rows = list(DictReader(source))
     public_drawings = anonymized_drawings()
     for id_, pack in load_evidence_packs().items():
         public = public_drawings[id_]
+        presentation_records = pricing_and_rules(pack, price_rows)
+        if presentation_data_only:
+            publish(public.id, presentation_records)
+            if read_records(public.id, tuple(presentation_records)) != presentation_records:
+                raise DatabaseError(f"Verification failed for {public.id} pricing and rules.")
+            print(f"Published and verified illustrative pricing and breaker rules for {public.id}.", flush=True)
+            continue
+        config = options()
         stat = public.original.stat()
         sheet = comparison_sheet(pack, (stat.st_size, stat.st_mtime_ns), public)
         spec = load_reference(pack)
@@ -60,6 +80,7 @@ def main():
         if any(run["status"] != "Completed" for run in runs.values()) or "error" in ocr:
             raise DatabaseError(f"Saved extraction results are missing for {public.id}.")
         records = {
+            **presentation_records,
             "specification": spec,
             "rules": validation_rows(spec),
             "manual_reference": manual_reference(pack, sheet),
@@ -87,7 +108,10 @@ def main():
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--presentation-data-only", action="store_true",
+                        help="Publish only the illustrative price list and displayed breaker rules.")
     try:
-        main()
+        main(parser.parse_args().presentation_data_only)
     except DatabaseError as error:
         raise SystemExit(str(error)) from None
