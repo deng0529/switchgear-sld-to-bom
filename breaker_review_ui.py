@@ -163,7 +163,7 @@ def review_cases(pack, records, runs):
 
 def show_all_review_checks(packs):
     st.subheader("Specification and rule checks across all three examples")
-    rows, totals, points = [], {}, {}
+    totals, points = {}, {}
     categories = []
     chart_series = [f"{label} · {check}" for label, _ in METHODS.values() for check in ("Specification", "Rules")]
     try:
@@ -181,27 +181,16 @@ def show_all_review_checks(packs):
                 rules = sum(all(row["Result"] == "Pass" for row in checks) for _, checks in applicable)
                 extra = sum(case["target"] is None and method in case for case in cases.values())
                 scored = runs[method] is not None and bool(targets)
-                status = "Not run" if runs[method] is None else "Not scored"
-                rows.append({"Example": public.title, "Method": label, "Verified breakers": expected,
-                             "Meet specification": f"{specs}/{expected}" if scored else status,
-                             "Pass all rules": f"{rules}/{expected}" if scored else status,
-                             "Need specification review": str(expected - specs) if scored else "—",
-                             "Need rule review": str(expected - rules) if scored else "—",
-                             "Extra candidates": str(extra) if scored else "—"})
                 if scored:
                     totals.setdefault(label, Counter()).update(
-                        {"sheets": 1, "verified": expected, "spec": specs, "rules": rules, "extra": extra})
+                        {"sheets": 1, "verified": expected, "matched": len(applicable),
+                         "spec": specs, "rules": rules, "extra": extra})
                     points[(public.title, f"{label} · Specification")] = specs
                     points[(public.title, f"{label} · Rules")] = rules
         categories.append("All three · total")
         for label, total in totals.items():
             if total["sheets"] != len(packs):
                 continue
-            expected = total["verified"]
-            rows.append({"Example": categories[-1], "Method": label, "Verified breakers": expected,
-                         "Meet specification": f"{total['spec']}/{expected}", "Pass all rules": f"{total['rules']}/{expected}",
-                         "Need specification review": str(expected - total["spec"]),
-                         "Need rule review": str(expected - total["rules"]), "Extra candidates": str(total["extra"])})
             points[(categories[-1], f"{label} · Specification")] = total["spec"]
             points[(categories[-1], f"{label} · Rules")] = total["rules"]
     except (DatabaseError, KeyError) as error:
@@ -209,9 +198,26 @@ def show_all_review_checks(packs):
         return
     render_grouped_bars(categories, chart_series, points,
                         alt="Counts of verified breakers meeting the specification and passing all rules for each method.")
-    st.table(rows, hide_index=True, alt="Specification and rule pass counts by example and overall, with review counts.")
-    st.caption("The denominator is the verified breaker count on each first sheet. Extra candidates are listed separately. "
-               "These are automatic check outcomes. Estimator confirmation is recorded on each example.")
+    st.markdown("**What the checks showed**")
+    findings = []
+    for label, _ in METHODS.values():
+        total = totals.get(label)
+        if not total or total["sheets"] != len(packs):
+            findings.append(f"- **{label}** · An overall result requires scored checks for all three sheets.")
+            continue
+        verified = total["verified"]
+        result = (f"{total['spec']}/{verified} verified breakers met the checked specification requirements "
+                  f"and {total['rules']}/{verified} passed every automatic rule.")
+        if unmatched := verified - total["matched"]:
+            result += f" {unmatched} verified breakers had no matched extraction."
+        if total["matched"] > min(total["spec"], total["rules"]):
+            result += f" A candidate was matched to {total['matched']} of {verified} breaker locations, but some records did not pass all checks."
+        if total["extra"]:
+            result += f" {total['extra']} extra candidates remained unmatched."
+        findings.append(f"- **{label}** · {result}")
+    findings.append("- **Estimator sign-off** · These checks cover the three first sheets. Estimator confirmation "
+                    "is still required before a breaker enters the draft BOM.")
+    st.markdown("\n".join(findings))
 
 
 def show_specification_checks(pack):
