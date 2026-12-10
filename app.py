@@ -27,9 +27,14 @@ BOM_COLUMNS = (
     "Duty / rating", "Qty", "Unit cost (GBP)", "Line cost (GBP)", "Review status", "Pricing status",
 )
 
+def future_strategy(key):
+    visit = st.session_state.get(f"{key}-visit", 0)
+    return st.expander("Future Project Strategy", key=f"{key}-{visit}", on_change="rerun")
+
+
 def technical_strategy():
     st.header("Technical Approach")
-    with st.expander("Future Project Strategy", expanded=False):
+    with future_strategy("technical-strategy"):
         st.markdown("### Research-driven Technical Innovation")
         st.markdown(
             ":blue-badge[Technical Approach] :violet-badge[Stakeholder Engagement] "
@@ -68,7 +73,7 @@ def initial_technical_exploration():
 
 def evidence_validation_strategy():
     st.header("Evidence & Validation")
-    with st.expander("Future Project Strategy", expanded=False):
+    with future_strategy("evidence-strategy"):
         st.markdown("### Trustworthy AI & Explainable Decision-making")
         st.markdown(
             ":blue-badge[Technical Approach] :orange-badge[Accuracy] :green-badge[Trustworthiness] "
@@ -94,7 +99,7 @@ def initial_evidence_validation():
 
 def bom_engineering_strategy():
     st.header("BOM & Quotation Engineering")
-    with st.expander("Future Project Strategy", expanded=False):
+    with future_strategy("bom-strategy"):
         st.markdown("### Engineering Intelligence & Business Value")
         st.markdown(
             ":orange-badge[Business Rationale] :blue-badge[Technical Approach] :orange-badge[Accuracy] "
@@ -389,7 +394,7 @@ def draft_bom(drawing, method, items, draft):
 
 def overview():
     st.header("Project Overview")
-    with st.expander("Future Project Strategy", expanded=False):
+    with future_strategy("overview-strategy"):
         st.markdown(
             "**Strategic Focus** · :orange-badge[Business Rationale] :blue-badge[Technical Approach] "
             ":green-badge[Trustworthiness] :violet-badge[Adoption]"
@@ -418,7 +423,7 @@ def overview():
 
 def data_exploration_strategy():
     st.header("Data Exploration")
-    with st.expander("Future Project Strategy", expanded=False):
+    with future_strategy("data-strategy"):
         st.markdown(
             "**Strategic Focus** · :blue-badge[Technical Approach] :violet-badge[Stakeholder Engagement] "
             ":green-badge[Trustworthiness] :orange-badge[Accuracy]"
@@ -665,6 +670,18 @@ if destination:
 
 active_tab = st.session_state.get("workspace_tab", "1. Project Overview")
 if active_tab != st.session_state.get("previous-workspace-tab"):
+    strategy_key = {
+        "1. Project Overview": "overview-strategy",
+        "2. Data Exploration": "data-strategy",
+        "3. Technical Approach": "technical-strategy",
+        "4. Evidence & Validation": "evidence-strategy",
+        BOM_TAB: "bom-strategy",
+    }.get(active_tab)
+    if strategy_key:
+        visit_key = f"{strategy_key}-visit"
+        st.session_state[visit_key] = st.session_state.get(visit_key, 0) + 1
+    if active_tab == "8. Relevant Experience":
+        st.session_state["portfolio-topic"] = 0
     selector_key = {
         "2. Data Exploration": "drawing",
         "3. Technical Approach": "compare_drawing",
