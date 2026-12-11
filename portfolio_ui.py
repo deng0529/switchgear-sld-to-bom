@@ -31,11 +31,10 @@ def show_portfolio():
             with st.container(key="portfolio-animation"):
                 st.html(
                     "<style>.st-key-portfolio-animation img {"
-                    "width: auto !important; max-width: 100%; max-height: min(23vh, 240px);"
-                    "object-fit: contain; object-position: left center;"
+                    "width: 80% !important; height: auto;"
                     "}</style>"
                 )
-                st.image(path.read_bytes(), width="content", alt=topic["alt"])
+                st.image(path.read_bytes(), width="stretch", alt=topic["alt"])
         else:
             st.info("Project animation unavailable.")
     with details:
