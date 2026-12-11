@@ -3,15 +3,13 @@ from datetime import datetime, timezone
 from collections import Counter
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
-from io import BytesIO
 from uuid import uuid4
 
-from PIL import Image, ImageDraw
 import streamlit as st
 
 from breaker_evidence import (amperes, candidates_from_run, current_label, match_records,
                               subtype, targets_from_records)
-from comparison_ui import published_pdf, render_grouped_bars, render_published_sheet
+from comparison_ui import render_grouped_bars
 from estimating import to_csv
 from sld_examples import BREAKER_PRICE_GROUPS, anonymized_drawings
 from sld_turso import DatabaseError, encode, publish, read_records
@@ -115,25 +113,6 @@ def scope_version(records):
     return sha256(encode(data).encode()).hexdigest()
 
 
-def evidence_image(sheet, candidate, target):
-    with Image.open(BytesIO(sheet.visible_png)) as source:
-        image = source.convert("RGB")
-    symbol = target["box"] if target else candidate.get("box")
-    if not symbol:
-        return image
-    labels = candidate["label_boxes"]
-    draw = ImageDraw.Draw(image)
-    draw.rectangle(symbol, outline="#005eae", width=4)
-    for box in labels:
-        draw.rectangle(box, outline="#b84600", width=4)
-    boxes = [symbol, *labels]
-    left = max(0, int(min(b[0] for b in boxes)) - 97)
-    top = max(0, int(min(b[1] for b in boxes)) - 33)
-    right = min(image.width, int(max(b[2] for b in boxes)) + 58)
-    bottom = min(image.height, int(max(b[3] for b in boxes)) + 44)
-    return image.crop((left, top, right, bottom))
-
-
 REVIEW_KEYS = ("gpt_breaker_v1", "yolo_ocr", "specification", "manual_reference", "review_observations")
 
 
@@ -228,20 +207,16 @@ def show_specification_checks(pack):
     page = pack.source_pages[0]
     st.caption(f"Anonymized SLD · Sheet 1 · Source PDF page {page}")
     try:
-        records = read_records(public.id, (*REVIEW_KEYS, REVIEW_SCOPE, "breaker_rules"))
+        records = read_records(public.id, (*REVIEW_KEYS, REVIEW_SCOPE))
         runs = {method: view_consistent_run(pack, public, records, method) for method in METHODS}
-        data = published_pdf(public)
-        sheet = render_published_sheet(pack, data, records["manual_reference"])
+        reference = records["manual_reference"]
+        if (reference.get("drawing_id"), reference.get("source_sha256"), reference.get("source_page")) != (
+            pack.drawing.id, pack.drawing.sha256, page
+        ):
+            raise ValueError("The verified reference does not match this drawing.")
     except (DatabaseError, KeyError, OSError, ValueError) as error:
         st.error(str(error))
         return
-    with st.expander("How the Python checks work"):
-        st.write("Python checks symbol location, links the feeder to a specification row, and compares type and "
-                 "numeric current. Ambiguous locations or labels require review.")
-        if "breaker_rules" in records:
-            st.table(records["breaker_rules"], hide_index=True, alt="Breaker assembly, feeder, rating and exception rules.")
-        else:
-            st.info("No validation rules published in Turso for this example.")
     expected_count, cases, evaluated, requirements = review_cases(pack, records, runs)
     if not any(case["target"] is not None for case in cases.values()):
         st.info("The stored reference lacks per-breaker locations for this sheet.")
@@ -285,36 +260,33 @@ def show_specification_checks(pack):
                              else "No matched candidate" if runs[method] else "Not run")
             rule_rows.append(row)
 
-    outcomes = []
+    summary = []
     for method, label in zip(METHODS, names):
-        passed = sum(results.get((key, method), (None, False))[1] for key, case in cases.items() if case["target"] is not None)
-        outcome = f"{passed}/{expected_count}" if runs[method] is not None else "Not run"
-        outcomes.append(f"**{label}** {outcome}")
-    st.markdown("Pass both specification and rule checks · " + " · ".join(outcomes))
+        row = {"Method": label}
+        if runs[method] is None:
+            row.update({"Specification": "Not run", "Rules": "Not run", "Outcome": "Not run"})
+        else:
+            checked = [evaluated[(key, method)] for key, case in cases.items()
+                       if case["target"] is not None and (key, method) in evaluated]
+            spec_passed = sum(all(field["Result"] == "Matches requirement" for field in fields)
+                              for _, fields, _ in checked)
+            rules_passed = sum(all(rule["Result"] == "Pass" for rule in rules) for _, _, rules in checked)
+            passed_both = sum(results.get((key, method), (None, False))[1]
+                              for key, case in cases.items() if case["target"] is not None)
+            needs_review = expected_count - passed_both
+            row.update({
+                "Specification": f"{spec_passed}/{expected_count} passed",
+                "Rules": f"{rules_passed}/{expected_count} passed",
+                "Outcome": f"{needs_review} need review" if needs_review > 1 else
+                           "1 needs review" if needs_review else "All passed",
+            })
+        summary.append(row)
+    st.table(summary, hide_index=True, alt="Specification and rule pass counts for the selected example.")
 
-    with st.expander("Find drawing evidence", key=f"case-evidence-{public.id}", on_change="rerun") as detail:
-        if detail.open:
-            selected = st.selectbox("Breaker or extra candidate", tuple(cases),
-                                    format_func=lambda key: f"{key} · {cases[key]['location']}",
-                                    key=f"evidence-case-{public.id}")
-            case = cases[selected]
-            for col, method in zip(st.columns(2), METHODS):
-                with col:
-                    st.markdown(f"**{METHODS[method][0]}**")
-                    if candidate := case.get(method):
-                        st.image(evidence_image(sheet, candidate, case["target"]), width=235,
-                                 alt=f"{selected} symbol and label evidence from {METHODS[method][0]}.")
-                        st.text(candidate["label"] or "No linked label text was extracted.")
-                    else:
-                        st.caption("No matched candidate.")
-            st.download_button("Open drawing PDF", data, public.filename, "application/pdf", on_click="ignore")
-
-    with st.expander("Detailed specification and rule checks", key=f"details-checks-{public.id}", on_change="rerun") as detail:
-        if detail.open:
-            st.markdown("#### Technical specification checks")
-            st.dataframe(spec_rows, hide_index=True, alt="Required values and field checks for both methods by breaker.")
-            st.markdown("#### Validation rule checks")
-            st.dataframe(rule_rows, hide_index=True, alt="Both methods’ rule outcomes and evidence by breaker.")
+    st.markdown("#### Technical Specification Checks")
+    st.dataframe(spec_rows, hide_index=True, alt="Required values and field checks for both methods by breaker.")
+    st.markdown("#### Validation Rule Checks")
+    st.dataframe(rule_rows, hide_index=True, alt="Both methods’ rule outcomes and evidence by breaker.")
 
     st.markdown("#### Estimator decision")
     version = scope_version(records)

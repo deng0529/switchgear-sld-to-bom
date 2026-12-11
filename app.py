@@ -680,8 +680,6 @@ if active_tab != st.session_state.get("previous-workspace-tab"):
     if strategy_key:
         visit_key = f"{strategy_key}-visit"
         st.session_state[visit_key] = st.session_state.get(visit_key, 0) + 1
-    if active_tab == "8. Relevant Experience":
-        st.session_state["portfolio-topic"] = 0
     selector_key = {
         "2. Data Exploration": "drawing",
         "3. Technical Approach": "compare_drawing",
