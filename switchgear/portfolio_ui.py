@@ -1,5 +1,6 @@
 """Offline project portfolio for the interview walkthrough."""
 
+from html import escape
 from json import loads
 from pathlib import Path
 
@@ -14,8 +15,11 @@ def show_portfolio():
     with st.container(key="ktp-projects"):
         st.html(
             "<style>.st-key-ktp-projects img {"
-            "width: 100%; height: clamp(150px, 27vh, 250px); object-fit: contain;"
-            "}</style>"
+            "display: block; width: 100%; height: auto; aspect-ratio: 16 / 10;"
+            "object-fit: contain; background: var(--st-secondary-background-color, #eff5f8);"
+            "}"
+            ".st-key-ktp-projects .ktp-project-title {text-align: center; font-weight: 700;}"
+            "</style>"
         )
         for start in range(0, len(topics), 3):
             row = topics[start:start + 3]
@@ -26,6 +30,6 @@ def show_portfolio():
                         st.image(path.read_bytes(), width="stretch", alt=topic["alt"])
                     else:
                         st.info("Project animation unavailable.")
-                    st.markdown(f"**{topic['project']}**")
+                    st.html(f'<div class="ktp-project-title">{escape(topic["project"])}</div>')
     st.subheader("Skills relevant to the KTP project")
     st.markdown("\n".join(f"- {topic['project']} · **{topic['skills']}**" for topic in topics))
