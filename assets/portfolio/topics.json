@@ -5,12 +5,7 @@
     "animation": "battery-voltage-health-clip.gif",
     "alt": "Battery R&D platform showing model inputs and time-series predictions.",
     "source": "data/previous_projects/Battery_Voltage_Health.mp4",
-    "skills": "Machine Learning · Deep Learning · Engineering Time-Series Data Preparation",
-    "role_fit": [
-      "Applied machine learning and deep learning to battery voltage and health modelling.",
-      "Prepared engineering time series for model development and evaluation.",
-      "Compared predictions with measured behaviour to assess model fit."
-    ]
+    "skills": "Deep Learning · Engineering Time-Series Preparation · Model Validation"
   },
   {
     "project": "BatteryFlex · Energy Flexibility Optimisation",
@@ -18,12 +13,7 @@
     "animation": "batteryflex-dispatch-clip.gif",
     "alt": "BatteryFlex walkthrough showing dispatch architecture and historical experiment results.",
     "source": "data/previous_projects/BatteryFlex.mp4",
-    "skills": "Python · MILP · MPC · Constrained Dispatch Optimisation",
-    "role_fit": [
-      "Used Python to model dispatch decisions for a distributed energy system.",
-      "Applied MILP and MPC to compare feasible schedules under operating constraints.",
-      "Compared dispatch strategies to understand cost and flexibility trade-offs."
-    ]
+    "skills": "Python · MILP and MPC · Constrained Dispatch Optimisation"
   },
   {
     "project": "Fermentation Analytics · Ethanol Monitoring",
@@ -31,12 +21,7 @@
     "animation": "fermentation-ethanol-clip.gif",
     "alt": "Fermentation Analytics walkthrough showing near-infrared spectra and data exploration.",
     "source": "data/previous_projects/Fermentation_Analytics.mp4",
-    "skills": "Data Preparation · Machine Learning · Model Evaluation",
-    "role_fit": [
-      "Prepared and structured near-infrared spectra for model training and validation.",
-      "Used scikit-learn to estimate concentrations from spectral data.",
-      "Evaluated calibration on held-out samples and demonstrated forecasting in a replay."
-    ]
+    "skills": "Spectral Data Preparation · scikit-learn · Held-out Model Evaluation"
   },
   {
     "project": "Evidence-Grounded Company Risk Intelligence",
@@ -44,25 +29,15 @@
     "animation": "company-risk-evidence-clip.gif",
     "alt": "Company Risk walkthrough showing the published assessment dashboard and its evidence trail.",
     "source": "data/previous_projects/Evidence-Grounded_Company_Risk.mp4",
-    "skills": "Document Extraction · LLMs · Data Engineering · AI Application Development",
-    "role_fit": [
-      "Used LLMs to extract structured evidence from public company filings.",
-      "Connected a document API, cloud storage and a database to a review dashboard.",
-      "Linked assessments to source evidence and made missing evidence explicit."
-    ]
+    "skills": "LLM Document Extraction · API and Cloud Data Integration · Evidence Traceability"
   },
   {
     "project": "Smart Claim · Liability Decision Support",
-    "context": "Kennedys IQ · published decision-tree excerpt",
-    "animation": "smart-claim-decision-tree-clip.gif",
-    "alt": "Public Smart Claim decision-tree demonstration, focused on the model visualisation.",
+    "context": "Kennedys IQ · published application walkthrough",
+    "animation": "smart-claim-full-interface.gif",
+    "alt": "Full Smart Claim interface showing the selection controls, results and decision tree.",
     "source": "data/previous_projects/smartclaim.gif",
-    "skills": "Information Extraction · OCR · Explainable AI · Decision Modelling",
-    "role_fit": [
-      "Structured document-derived information for claims decision support.",
-      "Used decision trees and Evidential Reasoning to make the decision path interpretable.",
-      "Made the logic visible for reviewer checks in an insurance workflow."
-    ]
+    "skills": "OCR and Information Extraction · Explainable AI · Decision Modelling for Human Review"
   },
   {
     "project": "Building Energy Optimisation",
@@ -70,11 +45,6 @@
     "animation": "building-energy-optimisation-clip.gif",
     "alt": "Building energy modelling walkthrough showing heating data, model identification and validation.",
     "source": "data/previous_projects/Building_energy_optimization.mp4",
-    "skills": "System Identification · Model Predictive Control · Optimisation · Building Energy Systems",
-    "role_fit": [
-      "Prepared temperature and heating data for system identification.",
-      "Validated predictive models against measured building behaviour.",
-      "Used model predictive control to investigate energy optimisation within comfort constraints."
-    ]
+    "skills": "System Identification · Energy Systems Modelling · Model Validation and Constrained Optimisation"
   }
 ]

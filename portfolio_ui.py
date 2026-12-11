@@ -23,14 +23,20 @@ def show_portfolio():
     following.button("Next project", on_click=move_topic, args=(1,), disabled=index + 1 == len(topics))
 
     media, details = st.columns([1.45, 1])
-    with media:
+    with media, st.container(gap="xxsmall"):
         st.subheader(topic["project"])
         st.caption(topic["context"])
         path = ASSETS / topic["animation"]
         if path.is_file():
-            st.image(path.read_bytes(), width="stretch", alt=topic["alt"])
+            with st.container(key="portfolio-animation"):
+                st.html(
+                    "<style>.st-key-portfolio-animation img {"
+                    "width: auto !important; max-width: 100%; max-height: min(23vh, 240px);"
+                    "object-fit: contain; object-position: left center;"
+                    "}</style>"
+                )
+                st.image(path.read_bytes(), width="content", alt=topic["alt"])
         else:
             st.info("Project animation unavailable.")
     with details:
         st.markdown(f"**Relevant Skills for R&B**  \n{topic['skills']}")
-        st.markdown("**KTP role fit**\n\n" + "\n".join(f"- {point}" for point in topic["role_fit"]))
