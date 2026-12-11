@@ -10,16 +10,16 @@ import re
 import streamlit as st
 from PIL import Image, ImageDraw
 
-from extraction_comparison import (
+from switchgear.extraction_comparison import (
     CLASSES, DEMO, METHODS, Sheet, detection_location, device_summary, options,
     render_sheet, run_record,
 )
 
-from sld_examples import EXAMPLES, anonymized_drawings
-from sld_r2 import read_published_pdf
-from sld_turso import DatabaseError, read_records
+from switchgear.sld_examples import EXAMPLES, anonymized_drawings
+from switchgear.sld_r2 import read_published_pdf
+from switchgear.sld_turso import DatabaseError, read_records
 from yolo_ocr import paint_overlay
-from breaker_evidence import candidates_from_run, match_records, score, targets_from_records
+from switchgear.breaker_evidence import candidates_from_run, match_records, score, targets_from_records
 
 COLORS = {"Breaker": "#005eae"}
 # Reviewed linked pole regions from the second-experiment replay on ACP-1 (B1 and B2).

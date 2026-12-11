@@ -4,7 +4,7 @@ import json
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from sld_documents import ROOT, PdfDrawing, load_public_drawings
+from switchgear.sld_documents import ROOT, PdfDrawing, load_public_drawings
 
 
 EXAMPLES = ROOT / "data" / "sld_mvp_examples"

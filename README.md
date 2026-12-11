@@ -10,11 +10,15 @@ python -m venv .venv
 
 Run the app locally with private Cloudflare R2 and Turso access. The included anonymized PDFs and structured files are publishing inputs and backups.
 
+## Project layout
+
+See the [architecture and project structure](docs/ARCHITECTURE.md) and [diagram](docs/architecture.svg). Run the maintenance modules from the repository root.
+
 ## Drawings
 
 `data/sld_mvp_examples/anonymized_drawings.json` maps the three examples to identity-neutral, single-sheet PDFs. Data Exploration, Technical Approach and Evidence & Validation read and verify those PDFs from private R2. Each PDF was rebuilt from the first sheet's circuit area alone. The page keeps the original coordinate canvas so that archived detection boxes still align. Company and project margins, title blocks, stamps, and schedules are outside the retained area.
 
-Upload and verify only the three anonymized PDFs with `.venv/Scripts/python.exe ingest_sld_r2.py --upload --anonymized`. The original shared source pack is excluded from R2 ingest.
+Upload and verify only the three anonymized PDFs with `.venv/Scripts/python.exe -m scripts.ingest_sld_r2 --upload --anonymized`. The original shared source pack is excluded from R2 ingest.
 
 Each package has a `phase1.v1.json` with circuit breaker and fuse requirements, source locators, circuit mappings and separately labelled demo assumptions. The complete 415 V Main Switchboard transcription is preserved in `01_main_switchboard/reference.v1.json`.
 
@@ -23,26 +27,26 @@ Give an extraction method only the package's `sld.pdf`. After extraction, save i
 To restore missing originals or refresh previews, install Poppler so `pdfinfo` and `pdftoppm` are on PATH, then run:
 
 ```powershell
-.venv/Scripts/python sld_documents.py
+.venv/Scripts/python -m switchgear.sld_documents
 ```
 
 This downloads only missing originals using the manifest's URLs, validates the PDF page counts and renders each page. The app itself does not need Poppler.
 
 ## Stage 1 extraction comparison
 
-Open **Compare Methods**, select an anonymized example and click **Run all four methods** to load the saved breaker candidates and labels from Turso. GPT Vision and Tuned Grounding DINO use the versioned breaker-only records. Fine-tuned YOLO and Fine-tuned YOLO + OCR reuse their breaker-capable runs. Evidence uses anonymized drawing pixels in the saved 1,800 × 1,273 coordinate system. Expand **Drawing evidence** in the OCR panel to render the associated labels.
+Open **Technical Approach**, select an anonymized example and click **Run all four methods** to load the saved breaker candidates and labels from Turso. GPT Vision and Tuned Grounding DINO use the versioned breaker-only records. Fine-tuned YOLO and Fine-tuned YOLO + OCR reuse their breaker-capable runs. Evidence uses anonymized drawing pixels in the saved 1,800 × 1,273 coordinate system. Expand **Drawing evidence** within the OCR details to render the associated labels.
 
-Use `.venv/Scripts/python.exe refresh_breakers.py gpt` or `.venv/Scripts/python.exe refresh_breakers.py dino` to regenerate the breaker-only records, then publish with the sync command. The GPT command sends the validated anonymized first sheets to the configured API. Earlier multi-device runs are retained separately. The head-to-head table uses the recorded first-sheet breaker observations for readable-label totals. Complete-record scores use the saved device-level references and visually checked symbol locators.
+Use `.venv/Scripts/python.exe -m scripts.refresh_breakers gpt` or `.venv/Scripts/python.exe -m scripts.refresh_breakers dino` to regenerate the breaker-only records, then publish with the sync command. The GPT command sends the validated anonymized first sheets to the configured API. Earlier multi-device runs are retained separately. The head-to-head table uses the recorded first-sheet breaker observations for readable-label totals. Complete-record scores use the saved device-level references and visually checked symbol locators.
 
-The app reads the database credentials from `switchgear_TURSO_DATABASE_URL` and `switchgear_TURSO_AUTH_TOKEN`. Use `.venv/Scripts/python.exe sync_sld_turso.py` to publish and verify structured records after generating revised extraction results. The sync is idempotent and versions the stored payloads by checksum. The comparison button only reads published results.
+The app reads the database credentials from `switchgear_TURSO_DATABASE_URL` and `switchgear_TURSO_AUTH_TOKEN`. Use `.venv/Scripts/python.exe -m scripts.sync_sld_turso` to publish and verify structured records after generating revised extraction results. The sync is idempotent and versions the stored payloads by checksum. The comparison button only reads published results.
 
-The app also reads the displayed breaker rules and illustrative price list from Turso. To publish only those records, run `.venv/Scripts/python.exe sync_sld_turso.py --presentation-data-only`. This leaves saved extraction results and estimator confirmations untouched.
+The app also reads the displayed breaker rules and illustrative price list from Turso. To publish only those records, run `.venv/Scripts/python.exe -m scripts.sync_sld_turso --presentation-data-only`. This leaves saved extraction results and estimator confirmations untouched.
 
 The comparison summary matches location before checking type and current. Select **All three examples** for combined scores. **Review Evidence** aligns both methods by breaker in separate specification and rule tables. Open **Find drawing evidence** to inspect the symbol and label or open the anonymized PDF. Confirm passing records together and flag exceptions with an estimator note. Turso records the confirmed breaker scope, follow-up flags and estimator note against the current saved runs. The draft BOM reads confirmed records only, displays illustrative price-list matches, and offers a CSV export and handoff to Delivery & Adoption.
 
 GPT Vision runtime is the saved Responses API request time for the displayed result. YOLO + OCR runtime is a single measured local replay of the frozen detector, OCR, matching and overlay generation on each archived first sheet. The replay timing was added after checking that it reproduced the saved detections and linked label records.
 
-Run `.venv/Scripts/python.exe refresh_dino.py` to refresh Grounding DINO on the electrical regions of the anonymized PDF sheets. The script keeps the tuned detector settings, records crop dimensions and local elapsed time, and translates boxes back to the displayed sheet. `sync_sld_turso.py` publishes these cropped DINO records in preference to the older full-page records.
+Run `.venv/Scripts/python.exe -m scripts.refresh_dino` to refresh Grounding DINO on the electrical regions of the anonymized PDF sheets. The script keeps the tuned detector settings, records crop dimensions and local elapsed time, and translates boxes back to the displayed sheet. `scripts.sync_sld_turso` publishes these cropped DINO records in preference to the older full-page records.
 
 Complete predictions are stored under each evidence pack's `comparison/` subdirectory. They retain the original detections and the canonical page coordinates for manual scoring. The comparison display groups detections within two visually reviewed linked breaker assemblies on ACP-1. Other apparent partial or merged boxes remain candidates for manual review.
 
@@ -80,31 +84,28 @@ Each linked JSON includes the raw provider response, parsed device records, the 
 
 The canonical page is 1,800 × 1,273 px with a top-left origin. C used these `[left, top, right, bottom]` bounds and actual request image sizes: DC `[205, 93, 1630, 673]` at 2,850 × 1,160 px, MSB `[190, 90, 1620, 670]` at 2,860 × 1,160 px, and ACP-1 `[177, 91, 1679, 706]` at 3,004 × 1,230 px. Boxes are mapped into canonical page coordinates. The transformation preserves the model's box geometry, which can be offset from the actual symbol. Use the verbal branch descriptions to review those cases.
 
-## Pilot measures
+## Success Measures
 
-- Open **Pilot Measures** from **Project Overview**. Start, pause, resume and finish in **Review Evidence**. Changing drawing, page or method pauses the current timer. Enter a comparable manual baseline to see minutes and percentage saved. Model runtime is listed separately and remains unavailable until a recorded run supplies it.
-- Log critical missing devices or wrong ratings against the engineer-reviewed reference. Record whether each issue was present in the AI draft and whether it is unresolved, resolved or unchecked in the checked BOM. Saving the same issue updates it.
-- Register each tender once, including eligible tenders reviewed manually. An existing ID updates its row regardless of capitalization. Adoption is tool-reviewed eligible tenders divided by all eligible tenders in the selected date range.
-- Illustrative drawing sessions and register entries marked illustrative are excluded from pilot totals. Pilot records use Streamlit session state and reset when the session or server restarts.
+The **Success Measures** tab presents evaluation dimensions and an illustrative capacity-value calculator. The older pilot registers are retained as local helper modules under `switchgear/`.
 
 ## Private R2 originals
 
 The manifest pins each original's SHA-256. The importer validates all three local PDFs and shows the destination keys without contacting R2:
 
 ```powershell
-.venv/Scripts/python ingest_sld_r2.py --dry-run
+.venv/Scripts/python -m scripts.ingest_sld_r2 --dry-run --anonymized
 ```
 
-The project reads `R2_ENDPOINT_URL`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY` from the environment, `.env`, or `.streamlit/secrets.toml`. The project also recognizes its existing Switchgear credential aliases and can derive the endpoint from `R2_ACCOUNT_ID`. The default bucket is `switchgear-sld-mvp`. Keep secrets outside source control. For an explicit bulk ingest, run:
+The project reads `R2_ENDPOINT_URL`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY` from the environment, `.env`, or `.streamlit/secrets.toml`. The project also recognizes its existing Switchgear credential aliases and can derive the endpoint from `R2_ACCOUNT_ID`. The default bucket is `switchgear-sld-mvp`. Keep secrets outside source control. To publish the anonymized examples, run:
 
 ```powershell
-.venv/Scripts/python ingest_sld_r2.py --upload
+.venv/Scripts/python -m scripts.ingest_sld_r2 --upload --anonymized
 ```
 
-Objects use `sld/originals/<sha256>/<filename>`. The importer skips verified matches and records keys only after reading exact PDF bytes back from R2. On selection the app tries private R2 first, using the recorded key or the same hash-based key. An explicit missing-object response permits a conditional upload and read-back verification. Other R2 failures use the verified local PDF when available. The current selection's PDF and preview are reused on unrelated reruns. Selecting a drawing again checks R2 again.
+The importer uses the published keys from the anonymized drawing manifest and verifies each stored PDF against its SHA-256. The application reads the verified R2 PDF using that key.
 
 ## Implemented and planned
 
-Implemented features include the seven-tab workspace, saved demo result comparison, original proposals and session edit history, symbol and label highlighting, omission and scope review, exact catalogue matching, working BOM CSV and a gated downloadable plain-text quotation. Symbol benchmark scores are illustrative and do not measure label-linking accuracy.
+The eight-tab workspace compares saved extraction results, checks specifications and rules, records estimator decisions, and calculates illustrative draft quotations with a BOM CSV export. Benchmark scores describe the three sample sheets.
 
-Planned work includes reference annotation, manual scoring of the Stage 1 comparison, downstream text extraction and label matching, pricing integration, structured records in Turso, and an internal pilot. The Delivery & Adoption tab describes the planned access, upload handling, external AI approval, pricing permissions and audit controls.
+**Roadmap & Adoption** describes the proposed pilot, deployment and knowledge transfer. Interviews and demonstration results do not establish performance on unseen drawings.

@@ -4,13 +4,13 @@ from csv import DictReader
 import json
 import re
 
-from breaker_evidence import BREAKER_RULES
-from comparison_ui import comparison_sheet, load_yolo_ocr, manual_reference
-from extraction_comparison import CIRCUIT_BOUNDS, available_results, configuration, options
-from refresh_dino import RESULT_NAME
-from sld_examples import BREAKER_PRICE_GROUPS, EXAMPLES, anonymized_drawings, load_evidence_packs
-from sld_reference import load_extractions, load_reference, validation_rows
-from sld_turso import DatabaseError, publish, read_records
+from switchgear.breaker_evidence import BREAKER_RULES
+from switchgear.comparison_ui import comparison_sheet, load_yolo_ocr, manual_reference
+from switchgear.extraction_comparison import CIRCUIT_BOUNDS, available_results, configuration, options
+from scripts.refresh_dino import RESULT_NAME
+from switchgear.sld_examples import BREAKER_PRICE_GROUPS, EXAMPLES, anonymized_drawings, load_evidence_packs
+from switchgear.sld_reference import load_extractions, load_reference, validation_rows
+from switchgear.sld_turso import DatabaseError, publish, read_records
 
 
 def structured_run(run):

@@ -5,7 +5,7 @@ from time import monotonic
 
 import streamlit as st
 
-from pilot import Issue, ReviewTimer, Tender
+from switchgear.pilot import Issue, ReviewTimer, Tender
 
 
 SESSION_NOTICE = "Pilot entries are session-only and reset when the session or server restarts."

@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "sld"
 MANIFEST = DATA / "manifest.json"
 

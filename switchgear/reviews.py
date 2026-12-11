@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass, field, replace
 
-from estimating import CATALOGUE, PRICE_VERSION, TRANSFORMER, Detection, Prediction, iou
+from switchgear.estimating import CATALOGUE, PRICE_VERSION, TRANSFORMER, Detection, Prediction, iou
 
 
 CONFIRMED = "Confirmed"

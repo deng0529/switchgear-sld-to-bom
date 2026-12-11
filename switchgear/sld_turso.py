@@ -5,7 +5,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from extraction_comparison import options
+from switchgear.extraction_comparison import options
 
 
 class DatabaseError(RuntimeError):

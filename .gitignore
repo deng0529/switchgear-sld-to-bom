@@ -6,3 +6,13 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Local source material and generated previews
+data/previous_projects/
+data/sld/originals/*
+!data/sld/originals/example-0[1-3].pdf
+data/sld/previews/
+data/sld_mvp_examples/*/sld.pdf
+data/sld_mvp_examples/*/technical_specification.pdf
+data/sld_mvp_examples/*/comparison/*.png
+optimised-app-review/

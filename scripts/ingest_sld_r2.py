@@ -5,9 +5,9 @@ import json
 import tempfile
 from pathlib import Path
 
-from sld_documents import DATA, MANIFEST, load_public_drawings
-from sld_examples import anonymized_drawings
-from sld_r2 import EXPECTED_BUCKET, client_for, configuration, read_object, settings_from
+from switchgear.sld_documents import DATA, MANIFEST, load_public_drawings
+from switchgear.sld_examples import anonymized_drawings
+from switchgear.sld_r2 import EXPECTED_BUCKET, client_for, configuration, read_object, settings_from
 
 
 def plan(drawings):

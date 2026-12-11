@@ -4,14 +4,14 @@ from io import BytesIO
 
 import streamlit as st
 
-from portfolio_ui import show_portfolio
+from switchgear.portfolio_ui import show_portfolio
 
-from comparison_ui import published_pdf, show_all_comparisons, show_comparison
-from breaker_review_ui import BOM_TAB, ROADMAP_TAB, show_all_review_checks, show_confirmed_bom, show_specification_checks
-from estimating import CLASSES, METHODS, TRANSFORMER, comparison, diagram, iou, to_csv
-from sld_examples import anonymized_drawings, load_evidence_packs
-from sld_turso import DatabaseError, read_records
-from reviews import (
+from switchgear.comparison_ui import published_pdf, show_all_comparisons, show_comparison
+from switchgear.breaker_review_ui import BOM_TAB, ROADMAP_TAB, show_all_review_checks, show_confirmed_bom, show_specification_checks
+from switchgear.estimating import CLASSES, METHODS, TRANSFORMER, comparison, diagram, iou, to_csv
+from switchgear.sld_examples import anonymized_drawings, load_evidence_packs
+from switchgear.sld_turso import DatabaseError, read_records
+from switchgear.reviews import (
     CONFIRMED, EXCLUDED, Draft, Review, add_from_drawing, bom, catalogue_rows,
     from_label, initial_review, quotation_text, review_issues,
 )

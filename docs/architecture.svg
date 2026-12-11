@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730" role="img" aria-labelledby="title desc">
+  <title id="title">R&amp;B Switchgear application architecture</title>
+  <desc id="desc">The Streamlit app calls Switchgear modules, which read anonymised PDFs from private Cloudflare R2 and structured records from Turso. Operator scripts publish reviewed data separately. Presentation GIFs and source fixtures are organised in the repository.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#537078"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172a45; }
+      .title { font-size: 34px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #405969; }
+      .label { font-size: 13px; font-weight: 700; letter-spacing: 1.6px; fill: #176b72; }
+      .head { font-size: 22px; font-weight: 700; }
+      .body { font-size: 16px; fill: #364f60; }
+      .small { font-size: 14px; fill: #405969; }
+      .card { fill: #fff; stroke: #c7d9df; stroke-width: 1.5; }
+      .line { fill: none; stroke: #537078; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="730" rx="20" fill="#f0f6f8"/>
+  <rect x="0" y="0" width="1200" height="9" rx="4" fill="#176b72"/>
+  <text x="42" y="61" class="title">R&amp;B Switchgear application architecture</text>
+  <text x="42" y="91" class="sub">Streamlit workspace · saved engineering evidence · estimator-controlled quotation</text>
+
+  <text x="42" y="137" class="label">APPLICATION</text>
+  <rect x="42" y="153" width="285" height="124" rx="12" class="card"/>
+  <text x="63" y="190" class="head">app.py</text>
+  <text x="63" y="220" class="body">Eight tabs on Streamlit</text>
+  <text x="63" y="247" class="body">Example selection and navigation</text>
+
+  <rect x="404" y="153" width="400" height="124" rx="12" class="card"/>
+  <text x="426" y="190" class="head">switchgear/</text>
+  <text x="426" y="220" class="body">Comparison, validation and pricing</text>
+  <text x="426" y="247" class="body">Storage clients and PDF verification</text>
+  <path d="M327 215 H395" class="line"/>
+
+  <rect x="861" y="153" width="297" height="124" rx="12" class="card"/>
+  <text x="883" y="190" class="head">assets/portfolio/</text>
+  <text x="883" y="220" class="body">Presentation GIFs and skills</text>
+  <text x="883" y="247" class="body">Local to the app deployment</text>
+  <path d="M804 215 H852" class="line"/>
+
+  <text x="42" y="337" class="label">PUBLISHED DATA</text>
+  <rect x="42" y="355" width="521" height="125" rx="12" class="card"/>
+  <text x="63" y="392" class="head">Private Cloudflare R2</text>
+  <text x="63" y="422" class="body">Anonymised first-sheet PDFs</text>
+  <text x="63" y="449" class="body">Read and verify the drawing checksum</text>
+  <path d="M492 277 V305 H297 V346" class="line"/>
+
+  <rect x="629" y="355" width="529" height="125" rx="12" class="card"/>
+  <text x="650" y="392" class="head">Turso</text>
+  <text x="650" y="422" class="body">Saved runs, references, specifications, rules and prices</text>
+  <text x="650" y="449" class="body">Estimator decisions and BOM approval records</text>
+  <path d="M726 277 V305 H894 V346" class="line"/>
+
+  <text x="42" y="530" class="label">MAINTENANCE AND REFERENCE</text>
+  <rect x="42" y="547" width="350" height="115" rx="12" class="card"/>
+  <text x="63" y="583" class="head">data/</text>
+  <text x="63" y="613" class="body">Example fixtures and result archives</text>
+  <text x="63" y="640" class="small">Raw recordings and restricted originals stay local</text>
+  <rect x="425" y="547" width="350" height="115" rx="12" class="card"/>
+  <text x="446" y="583" class="head">scripts/ + workers</text>
+  <text x="446" y="613" class="body">Operator-run refresh and publishing</text>
+  <text x="446" y="640" class="small">Separate from app browsing</text>
+  <rect x="808" y="547" width="350" height="115" rx="12" class="card"/>
+  <text x="829" y="583" class="head">docs/</text>
+  <text x="829" y="613" class="body">Architecture and historical review</text>
+  <text x="829" y="640" class="small">Screenshots, transcript and review ZIP</text>
+
+  <text x="42" y="701" class="small">The live comparison reads saved runs. Engineering approval remains an explicit estimator action.</text>
+</svg>

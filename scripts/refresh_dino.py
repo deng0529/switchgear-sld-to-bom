@@ -11,9 +11,9 @@ from time import perf_counter
 
 from PIL import Image
 
-from comparison_ui import comparison_sheet
-from extraction_comparison import CIRCUIT_BOUNDS, options, run_local, run_record
-from sld_examples import anonymized_drawings, load_evidence_packs
+from switchgear.comparison_ui import comparison_sheet
+from switchgear.extraction_comparison import CIRCUIT_BOUNDS, options, run_local, run_record
+from switchgear.sld_examples import anonymized_drawings, load_evidence_packs
 
 RESULT_NAME = "dino-anonymized-circuit.json"
 

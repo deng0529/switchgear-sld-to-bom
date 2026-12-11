@@ -7,12 +7,12 @@ from uuid import uuid4
 
 import streamlit as st
 
-from breaker_evidence import (amperes, candidates_from_run, current_label, match_records,
+from switchgear.breaker_evidence import (amperes, candidates_from_run, current_label, match_records,
                               subtype, targets_from_records)
-from comparison_ui import render_grouped_bars
-from estimating import to_csv
-from sld_examples import BREAKER_PRICE_GROUPS, anonymized_drawings
-from sld_turso import DatabaseError, encode, publish, read_records
+from switchgear.comparison_ui import render_grouped_bars
+from switchgear.estimating import to_csv
+from switchgear.sld_examples import BREAKER_PRICE_GROUPS, anonymized_drawings
+from switchgear.sld_turso import DatabaseError, encode, publish, read_records
 
 METHODS = {"gpt": ("GPT Vision", "gpt_breaker_v1"), "ocr": ("Fine-tuned YOLO + OCR", "yolo_ocr")}
 

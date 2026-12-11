@@ -6,7 +6,7 @@ from pathlib import Path
 import streamlit as st
 
 
-ASSETS = Path(__file__).resolve().parent / "assets" / "portfolio"
+ASSETS = Path(__file__).resolve().parents[1] / "assets" / "portfolio"
 
 
 def show_portfolio():
