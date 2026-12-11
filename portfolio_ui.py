@@ -33,3 +33,4 @@ def show_portfolio():
             st.info("Project animation unavailable.")
     with details:
         st.markdown(f"**Relevant Skills for R&B**  \n{topic['skills']}")
+        st.markdown("**KTP role fit**\n\n" + "\n".join(f"- {point}" for point in topic["role_fit"]))
