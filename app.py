@@ -614,56 +614,50 @@ def delivery():
 
 
 def show_pilot_plan():
-    st.subheader("Project Success Measures")
-    st.table([
-        {"Dimension": name, "Key measures": measures}
-        for name, measures in (
-            ("Accuracy", "Precision, recall, F1, BOM errors"),
-            ("Efficiency", "Time saved, rework"),
-            ("Business Value", "Capacity value, savings, ROI"),
-            ("Trust & Safety", "Critical errors, auditability, security"),
-            ("Adoption", "Usage, acceptance"),
-            ("Knowledge Transfer", "Training, internal capability"),
+    measures, calculator = st.columns([2, 3], gap="medium")
+    with measures:
+        st.subheader("Project Success Measures")
+        st.markdown(
+            "**Accuracy** · Precision, recall, F1, BOM errors  \n"
+            "**Efficiency** · Time saved, rework  \n"
+            "**Business Value** · Capacity value, savings, ROI  \n"
+            "**Trust & Safety** · Critical errors, auditability, security  \n"
+            "**Adoption** · Usage, acceptance  \n"
+            "**Knowledge Transfer** · Training, internal capability"
         )
-    ], hide_index=True, alt="Six evaluation dimensions with their key measures.")
-    st.caption("Agree baselines and targets with supervisors. Mandatory engineering safety requirements remain acceptance gates.")
-    st.subheader("Business Value Calculator")
-    show_capacity_calculator()
+        st.markdown("We’ll agree baselines and targets with suppliers, and accept only solutions that meet mandatory engineering safety requirements.")
+
+    with calculator:
+        st.subheader("Business Value Calculator")
+        show_capacity_calculator()
 
 
 def show_capacity_calculator():
-    st.caption("Illustrative assumptions only — not actual R&B Switchgear business data.")
-    first, second, third = st.columns(3)
-    monthly = first.number_input("Quotes per month", min_value=0, value=100, step=1)
-    manual = second.number_input("Manual hours per quote", min_value=0.0, value=5.0, step=0.5)
-    assisted = third.number_input("AI-assisted hours including review", min_value=0.0, value=2.5, step=0.5)
-    first, second, third = st.columns(3)
-    rate = first.number_input("Engineering cost (£/hour)", min_value=0.0, value=40.0)
-    annual_cost = second.number_input("Annual AI operating cost (£)", min_value=0, value=20000, step=1000)
-    coverage = third.number_input("AI adoption rate (%)", min_value=0, max_value=100, value=100)
+    st.markdown(
+        "**Illustrative example**\n\n"
+        "- We handle 100 quotes a month in this example.\n"
+        "- Halving the time per quote frees 3,000 engineering hours a year.\n"
+        "- After £20,000 in annual AI costs, that capacity is worth £100,000 a year."
+    )
+    with st.container(gap="xxsmall"):
+        first, second, third = st.columns(3)
+        monthly = first.number_input("Quotes per month", min_value=0, value=100, step=1)
+        manual = second.number_input("Manual hours per quote", min_value=0.0, value=5.0, step=0.5)
+        assisted = third.number_input("AI hours per quote (with review)", min_value=0.0, value=2.5, step=0.5)
+        first, second, third = st.columns(3)
+        rate = first.number_input("Engineering cost (£/hour)", min_value=0.0, value=40.0)
+        annual_cost = second.number_input("Annual AI operating cost (£)", min_value=0, value=20000, step=1000)
+        coverage = third.number_input("AI adoption rate (%)", min_value=0, max_value=100, value=100)
 
     annual_quotes = monthly * 12 * coverage / 100
     hours = annual_quotes * (manual - assisted)
     value = hours * rate
     net = value - annual_cost
     reduction = f"{(manual - assisted) / manual:.0%}" if manual else "Unavailable"
-    first, second, third = st.columns(3)
-    first.metric("Annual assisted quotes", f"{annual_quotes:,.0f}")
-    second.metric("Time reduction per quote", reduction)
-    third.metric("Annual engineering hours released", f"{hours:,.0f}")
-    first, second = st.columns(2)
-    first.metric("Annual Engineering Capacity Value", f"£{value:,.0f}")
-    second.metric("Net Annual Capacity Value", f"£{net:,.0f}")
-    st.caption("Annual Capacity Value − AI Operating Cost = Net Annual Capacity Value")
-    st.markdown(f"**£{value:,.0f} − £{annual_cost:,.0f} = £{net:,.0f}**")
-    st.caption("Capacity value does not necessarily represent direct cash savings. Initial investment is excluded.")
-
-    first, second = st.columns(2)
-    initial = first.number_input("Initial investment (£, optional for payback)", min_value=0, value=None, step=1000)
-    if initial is not None and net > 0:
-        second.metric("Indicative capacity-value payback", f"{initial / net:.2f} years")
-    elif initial is not None:
-        second.caption("Payback requires positive annual capacity value after operating cost.")
+    st.markdown(
+        f"**£{net:,.0f} net annual capacity value** ( £{value:,.0f} − £{annual_cost:,.0f} )  \n"
+        f"{annual_quotes:,.0f} assisted quotes/year · {reduction} time reduction · {hours:,.0f} engineering hours/year"
+    )
 
 
 APP_TITLE = "Trustworthy AI for R&B Switchgear"
@@ -776,7 +770,6 @@ with delivery_tab:
     delivery()
 
 with pilot_tab:
-    st.header("Success Measures")
     show_pilot_plan()
 
 
