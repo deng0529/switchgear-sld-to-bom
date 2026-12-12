@@ -128,6 +128,14 @@ def overlay(sheet, rows, region=None):
 
 def show_method(sheet, method, run):
     name = METHODS[method]
+    if method == "yolo" and run and run["status"] == "Completed":
+        with st.expander("Fine-tuned YOLO drawing evidence", key="yolo-drawing-evidence",
+                         on_change="rerun") as evidence:
+            if evidence.open:
+                raw = [dict(row, id=f"B{i}") for i, row in enumerate(run["candidates"], 1)]
+                st.image(overlay(sheet, raw), width="stretch", alt="Source sheet with blue YOLO breaker boxes.")
+        show_method_settings(name, run, sheet.display_png is not None)
+        return
     st.subheader(name)
     if run is None:
         st.caption("Select a drawing and run the comparison." if sheet is None else "Ready to run.")
@@ -161,19 +169,6 @@ def show_method(sheet, method, run):
                for row in rows if row.get("box") for left, top, right, bottom in (row["box"],)):
             st.caption("Some candidate boxes cover large areas of the circuit. Check the drawing evidence before "
                        "treating them as individual devices.")
-    if method == "yolo":
-        raw = [dict(row, id=f"B{i}") for i, row in enumerate(run["candidates"], 1)]
-        st.table([{"Device": "Breaker", "Candidates": len(rows), "Original detector boxes": len(raw)}],
-                 hide_index=True, alt="YOLO breaker candidates and original detection count.")
-        with st.expander("Fine-tuned YOLO drawing evidence"):
-            st.image(overlay(sheet, raw), width="stretch", alt="Source sheet with blue YOLO breaker boxes.")
-            if raw:
-                st.dataframe([
-                    {"ID": row["id"], "Device": row["class_name"], "Score": row["score"], "Box": row["box"]}
-                    for row in raw
-                ], hide_index=True, alt="Raw YOLO detector IDs, scores and breaker boxes.")
-        show_method_settings(name, run, sheet.display_png is not None)
-        return
     if rows:
         grouped = device_summary(rows, method)
         st.dataframe(grouped, hide_index=True,
@@ -259,16 +254,6 @@ def ocr_breakdown(result):
     return supported, len(devices) - supported, types
 
 
-def ocr_device_rows(devices):
-    return [
-        {"ID": row["id"], "Device": row["subtype"] or "Breaker candidate",
-         "Current": f"{row['current_a']:g} A" if row["current_a"] is not None else "Not extracted",
-         "Poles": row["poles"] or "Not extracted", "Raw label": row.get("raw_label") or "Not extracted",
-         "Where to look": " · ".join([*row["label_ids"], row["explanation"]]), "Match status": row["status"]}
-        for row in devices
-    ]
-
-
 def load_yolo_ocr(pack, sheet, config):
     if sheet.display_png is not None:
         from yolo_ocr import __file__ as worker_file
@@ -287,27 +272,11 @@ def load_yolo_ocr(pack, sheet, config):
 
 
 def show_yolo_ocr(sheet, result):
-    devices = result["devices"]
-    supported, review, types = ocr_breakdown(result)
-    st.caption(f"Sheet 1 · RapidOCR {result['ocr_version']}")
-    if timing := result.get("runtime_measurement"):
-        st.caption(f"Measured local replay · {timing['yolo_seconds']:.2f} s YOLO + "
-                   f"{timing['ocr_seconds']:.2f} s OCR, matching and overlay generation")
-    st.caption(f"{len(devices)} breaker candidates · {supported} OCR-supported · {review} need review")
-    if types:
-        st.caption("OCR-supported types · " + " · ".join(f"{kind}: {count}" for kind, count in sorted(types.items())))
-    st.caption("YOLO locates the breaker, OCR reads nearby text, and feeder position or a leader line links the label.")
     with st.expander("Drawing evidence", key="yolo-ocr-drawing-evidence", on_change="rerun") as evidence:
         if evidence.open:
             with Image.open(BytesIO(sheet.visible_png)) as source:
                 image = paint_overlay(source.convert("RGB"), result, label_color="#ba2525")
             st.image(image, width="stretch", alt="Blue breaker boxes and red associated label boxes.")
-    if devices:
-        with st.expander("Extracted breaker and label table", key="yolo-ocr-label-table",
-                         on_change="rerun") as table:
-            if table.open:
-                st.dataframe(ocr_device_rows(devices), hide_index=True,
-                             alt="Breaker candidates with linked OCR labels and review status.")
     with st.expander("Model and run settings"):
         st.json({"checkpoint": result["yolo_model"], "detector settings": result["yolo_settings"],
                  "OCR engine": f"RapidOCR {result['ocr_version']}",
@@ -392,7 +361,7 @@ def render_grouped_bars(categories, series, points, *, percent=False, alt):
         axis["minInterval"] = 1
     st.echarts_chart({
         "tooltip": {"trigger": "axis"}, "legend": {"bottom": 0},
-        "grid": {"top": 16, "bottom": 68, "left": 44, "right": 20},
+        "grid": {"top": 16, "bottom": 60, "left": 44, "right": 20},
         "xAxis": {"type": "category", "data": categories, "axisLabel": {"interval": 0, "width": 130, "overflow": "break"}},
         "yAxis": axis,
         "series": [
@@ -400,7 +369,7 @@ def render_grouped_bars(categories, series, points, *, percent=False, alt):
              "label": {"show": True, "position": "top", "formatter": "{c}%" if percent else "{c}"}}
             for name in series
         ],
-    }, height=208, alt=alt)
+    }, height=246, alt=alt)
 
 
 def show_comparison(pack):

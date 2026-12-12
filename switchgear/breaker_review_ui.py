@@ -282,10 +282,14 @@ def show_specification_checks(pack):
         summary.append(row)
     st.table(summary, hide_index=True, alt="Specification and rule pass counts for the selected example.")
 
-    st.markdown("#### Technical Specification Checks")
-    st.dataframe(spec_rows, hide_index=True, alt="Required values and field checks for both methods by breaker.")
-    st.markdown("#### Validation Rule Checks")
-    st.dataframe(rule_rows, hide_index=True, alt="Both methods’ rule outcomes and evidence by breaker.")
+    with st.expander("Technical Specification Checks", key=f"spec-checks-{public.id}",
+                     on_change="rerun") as specification:
+        if specification.open:
+            st.dataframe(spec_rows, hide_index=True, alt="Required values and field checks for both methods by breaker.")
+    with st.expander("Validation Rule Checks", key=f"rule-checks-{public.id}",
+                     on_change="rerun") as validation:
+        if validation.open:
+            st.dataframe(rule_rows, hide_index=True, alt="Both methods’ rule outcomes and evidence by breaker.")
 
     st.markdown("#### Estimator decision")
     version = scope_version(records)
