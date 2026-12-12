@@ -295,8 +295,9 @@ def show_yolo_ocr(pack, sheet, result):
         st.caption(f"Measured local replay · {timing['yolo_seconds']:.2f} s YOLO + "
                    f"{timing['ocr_seconds']:.2f} s OCR, matching and overlay generation")
     if devices:
-        st.dataframe(ocr_device_rows(devices), hide_index=True,
-                     alt="Breaker candidates with linked OCR labels and review status.")
+        with st.expander("Extracted breaker and label details"):
+            st.dataframe(ocr_device_rows(devices), hide_index=True,
+                         alt="Breaker candidates with linked OCR labels and review status.")
     st.caption(f"{len(devices)} breaker candidates · {supported} OCR-supported · {review} need review")
     if types:
         st.caption("OCR-supported types · " + " · ".join(f"{kind}: {count}" for kind, count in sorted(types.items())))
@@ -304,8 +305,8 @@ def show_yolo_ocr(pack, sheet, result):
     with st.expander("Drawing evidence", key="yolo-ocr-drawing-evidence", on_change="rerun") as evidence:
         if evidence.open:
             with Image.open(BytesIO(sheet.visible_png)) as source:
-                image = paint_overlay(source.convert("RGB"), result)
-            st.image(image, width="stretch", alt="Blue breaker boxes and orange associated label boxes.")
+                image = paint_overlay(source.convert("RGB"), result, label_color="#ba2525")
+            st.image(image, width="stretch", alt="Blue breaker boxes and red associated label boxes.")
     with st.expander("Model and run settings"):
         st.json({"checkpoint": result["yolo_model"], "detector settings": result["yolo_settings"],
                  "OCR engine": f"RapidOCR {result['ocr_version']}",
@@ -345,16 +346,8 @@ def head_to_head_scores(records):
     return expected, comparisons
 
 
-def complete_score(metrics, expected):
-    if metrics is None or expected == 0:
-        return "Not scored"
-    complete = metrics["complete"]
-    percent = f"{100 * complete / expected:.1f}".removesuffix(".0")
-    return f"{complete}/{expected} ({percent}%)"
-
-
 def show_all_comparisons(packs):
-    st.subheader("Comparison across all three examples")
+    st.markdown("**Comparison across all three examples**")
     totals, chart_points = {}, {}
     try:
         for ident, pack in packs.items():
@@ -377,26 +370,17 @@ def show_all_comparisons(packs):
         st.error(str(error))
         return
     categories = [anonymized_drawings()[ident].title for ident in packs] + ["All three · total"]
-    render_grouped_bars(categories, ("GPT Vision", "Fine-tuned YOLO + OCR"), chart_points, percent=True,
-                        alt="Percentage of complete breaker records for GPT Vision and YOLO plus OCR by example and overall.")
-    st.markdown("**What the tests showed**")
+    chart, findings = st.columns([3, 1], gap="medium")
+    with chart:
+        render_grouped_bars(categories, ("GPT Vision", "Fine-tuned YOLO + OCR"), chart_points, percent=True,
+                            alt="Percentage of complete breaker records for GPT Vision and YOLO plus OCR by example and overall.")
     conclusions = []
-    for name, approach in (
-        ("GPT Vision", "It finds the breaker, reads its label and links the two in one pass."),
-        ("Fine-tuned YOLO + OCR", "YOLO finds breaker candidates, OCR reads nearby labels, "
-         "and a separate step matches the labels to the candidates."),
-    ):
-        metrics = totals.get(name)
-        if metrics and metrics["sheets"] == len(packs) and metrics["verified"]:
-            outcome = complete_score(metrics, metrics["verified"])
-            result = (f"{outcome} complete records, with {metrics['missed']} missed or unlocated "
-                      f"and {metrics['extra']} extra or unmatched.")
+    for name in ("GPT Vision", "Fine-tuned YOLO + OCR"):
+        if (score := chart_points.get(("All three · total", name))) is not None:
+            conclusions.append(f"- **{name}** correctly extracted {score:.0f}% of breaker symbols and attributes.")
         else:
-            result = "An overall score requires scored results for all three sheets."
-        conclusions.append(f"- **{name}** · {result} {approach}")
-    conclusions.append("- **Test scope** · A complete record matches the breaker location, type and rated current. "
-                       "These results cover the three example sheets. Test on unseen drawings before relying on either method.")
-    st.markdown("\n".join(conclusions))
+            conclusions.append(f"- **{name}** needs scored results from all three sheets for an overall percentage.")
+    findings.markdown("**What the tests showed**\n\n" + "\n".join(conclusions))
 
 
 def render_grouped_bars(categories, series, points, *, percent=False, alt):
@@ -407,15 +391,15 @@ def render_grouped_bars(categories, series, points, *, percent=False, alt):
         axis["minInterval"] = 1
     st.echarts_chart({
         "tooltip": {"trigger": "axis"}, "legend": {"bottom": 0},
-        "grid": {"bottom": 76, "left": 48, "right": 25},
-        "xAxis": {"type": "category", "data": categories, "axisLabel": {"width": 165, "overflow": "break"}},
+        "grid": {"top": 16, "bottom": 68, "left": 44, "right": 20},
+        "xAxis": {"type": "category", "data": categories, "axisLabel": {"interval": 0, "width": 130, "overflow": "break"}},
         "yAxis": axis,
         "series": [
             {"name": name, "type": "bar", "data": [points.get((category, name)) for category in categories],
              "label": {"show": True, "position": "top", "formatter": "{c}%" if percent else "{c}"}}
             for name in series
         ],
-    }, alt=alt)
+    }, height=230, alt=alt)
 
 
 def show_comparison(pack):

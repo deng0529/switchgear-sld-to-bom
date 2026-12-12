@@ -207,14 +207,14 @@ def associate(image, devices, labels):
     return devices
 
 
-def paint_overlay(image, result, selection=None):
+def paint_overlay(image, result, selection=None, *, label_color=ORANGE):
     image = image.copy()
     draw = ImageDraw.Draw(image)
     font = ImageFont.load_default(size=18)
     selected = next((row for row in result["devices"] if row["id"] == selection), None)
     linked = {label for row in result["devices"] for label in row["label_ids"]}
     for rows, color, field in ((result["raw_candidates"], BLUE, "members"),
-                               ([row for row in result["label_blocks"] if row["id"] in linked], ORANGE, "label_ids")):
+                               ([row for row in result["label_blocks"] if row["id"] in linked], label_color, "label_ids")):
         for row in rows:
             box = row["box"]
             active = selected is not None and row["id"] in selected[field]

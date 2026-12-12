@@ -3,6 +3,7 @@ from dataclasses import replace
 from io import BytesIO
 
 import streamlit as st
+from PIL import Image
 
 from switchgear.portfolio_ui import show_portfolio
 
@@ -471,7 +472,9 @@ def render_pdf_page(content, page, page_count, rotation=0):
             raise ValueError("The configured page is invalid for this PDF.")
         with closing(document[page - 1]) as pdf_page, closing(pdf_page.render(scale=2, rotation=rotation)) as bitmap:
             output = BytesIO()
-            bitmap.to_pil().save(output, format="PNG")
+            with bitmap.to_pil() as image:
+                image.thumbnail((1200, 540))
+                image.save(output, format="PNG")
     return output.getvalue()
 
 
@@ -493,29 +496,25 @@ def show_pdf(pack):
     cached = st.session_state.get("drawing_preview")
     if cached is None or cached[0] != drawing or cached[1] != "Loaded from R2":
         preview = None
-        download = None
         status = "Loaded from R2"
         try:
-            download = published_pdf(drawing)
-            preview = render_pdf_page(download, drawing.preferred_page, drawing.page_count, drawing.preview_rotation)
+            preview = render_pdf_page(published_pdf(drawing), drawing.preferred_page,
+                                      drawing.page_count, drawing.preview_rotation)
         except ValueError as error:
             status = str(error)
         except RuntimeError:
             status = "The R2 PDF could not be rendered."
-        cached = (drawing, status, preview, download)
+        cached = (drawing, status, preview)
         if preview is not None:
             st.session_state["drawing_preview"] = cached
-    _, status, preview, download = cached
+    _, status, preview = cached[:3]
     st.caption(f"Anonymized sheet 1 of 1 · {status}")
     if preview is None:
         st.warning("Anonymized preview unavailable.")
     else:
-        st.image(preview, width="stretch", alt=f"{drawing.title} symbols and rating annotations")
-    if download:
-        st.download_button(
-            "Download anonymized SLD PDF", download, drawing.filename, "application/pdf",
-            on_click="ignore", width="stretch",
-        )
+        with Image.open(BytesIO(preview)) as image:
+            width = min(262, max(1, round(image.width * 122 / image.height)))
+        st.image(preview, width=width, alt=f"{drawing.title} symbols and rating annotations")
 
 
 def breaker_requirements(reference, page):
@@ -530,26 +529,23 @@ def breaker_requirements(reference, page):
 
 
 def show_evidence_pack(pack, reference, rules):
-    st.subheader(pack.drawing.title)
-    st.caption(pack.description)
-    drawing_col, specification_col, rules_col = st.columns([1, 1.35, 1], border=True, gap="medium")
+    drawing_col, specification_col, rules_col = st.columns([1, 1.35, 1], border=True, gap="small")
     with drawing_col:
-        st.markdown("#### Anonymized SLD")
+        st.markdown("**Anonymized SLD**")
         show_pdf(pack)
     with specification_col:
-        st.markdown("#### Technical Specification")
+        st.markdown("**Technical Specification**")
         if reference is None:
             st.info("Reference not prepared")
         else:
-            st.caption("Requirements for the example. The verified SLD counts record what is drawn.")
-            st.table(breaker_requirements(reference, pack.source_pages[0]), hide_index=True,
-                     alt="Circuit breaker requirements with feeder, type, current, poles and source.")
+            st.dataframe(breaker_requirements(reference, pack.source_pages[0]), height=148, hide_index=True,
+                         alt="Circuit breaker requirements with feeder, type, current, poles and source.")
     with rules_col:
-        st.markdown("#### Validation Rules")
+        st.markdown("**Validation Rules**")
         if rules is None:
             st.info("No validation rules published in Turso for this example.")
         else:
-            st.table(rules, hide_index=True, alt="Breaker counting, label, rating and review rules.")
+            st.dataframe(rules, height=148, hide_index=True, alt="Breaker counting, label, rating and review rules.")
 
 
 def database_evidence(pack, *keys):
@@ -696,8 +692,8 @@ with overview_tab:
 packs = load_evidence_packs()
 
 with drawings_tab:
-    st.header("Initial Data Engineering Exploration")
     if not st.session_state.get("drawing"):
+        st.header("Initial Data Engineering Exploration")
         data_engineering_intro()
     drawing_pack = packs.get(example_selector(packs, "drawing"))
     if drawing_pack is not None and drawings_tab.open:
@@ -752,9 +748,8 @@ with bom_tab:
             format_func=lambda item: packs[item].drawing.title if item else "Select an engineering example",
         )
         if selection:
-            bom_pack = packs[selection]
-            st.subheader(bom_pack.drawing.title)
-            show_confirmed_bom(bom_pack)
+            with st.container(gap="xxsmall"):
+                show_confirmed_bom(packs[selection])
     future_strategy("bom-strategy", bom_engineering_strategy)
 
 with delivery_tab:

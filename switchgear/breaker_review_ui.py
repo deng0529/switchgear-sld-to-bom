@@ -143,7 +143,7 @@ def review_cases(pack, records, runs):
 
 
 def show_all_review_checks(packs):
-    st.subheader("Specification and rule checks across all three examples")
+    st.markdown("**Specification and rule checks across all three examples**")
     totals, points = {}, {}
     categories = []
     chart_series = [f"{label} · {check}" for label, _ in METHODS.values() for check in ("Specification", "Rules")]
@@ -177,9 +177,10 @@ def show_all_review_checks(packs):
     except (DatabaseError, KeyError) as error:
         st.error(str(error))
         return
-    render_grouped_bars(categories, chart_series, points,
-                        alt="Counts of verified breakers meeting the specification and passing all rules for each method.")
-    st.markdown("**What the checks showed**")
+    chart, summary = st.columns([3, 1], gap="medium")
+    with chart:
+        render_grouped_bars(categories, chart_series, points,
+                            alt="Counts of verified breakers meeting the specification and passing all rules for each method.")
     findings = []
     for label, _ in METHODS.values():
         total = totals.get(label)
@@ -187,18 +188,14 @@ def show_all_review_checks(packs):
             findings.append(f"- **{label}** · An overall result requires scored checks for all three sheets.")
             continue
         verified = total["verified"]
-        result = (f"{total['spec']}/{verified} verified breakers met the checked specification requirements "
-                  f"and {total['rules']}/{verified} passed every automatic rule.")
-        if unmatched := verified - total["matched"]:
-            result += f" {unmatched} verified breakers had no matched extraction."
-        if total["matched"] > min(total["spec"], total["rules"]):
-            result += f" A candidate was matched to {total['matched']} of {verified} breaker locations, but some records did not pass all checks."
-        if total["extra"]:
-            result += f" {total['extra']} extra candidates remained unmatched."
-        findings.append(f"- **{label}** · {result}")
-    findings.append("- **Estimator sign-off** · These checks cover the three first sheets. Estimator confirmation "
-                    "is still required before a breaker enters the draft BOM.")
-    st.markdown("\n".join(findings))
+        if total["spec"] == total["rules"] == verified:
+            findings.append(f"- **{label}** met every checked specification and rule.")
+        elif unmatched := verified - total["matched"]:
+            findings.append(f"- **{label}** passed fewer checks and missed {unmatched} verified breaker(s).")
+        else:
+            findings.append(f"- **{label}** matched the breakers, but some failed specification or rule checks.")
+    findings.append("- **Estimator sign-off** is required before a breaker enters the draft BOM.")
+    summary.markdown("**What the checks showed**\n\n" + "\n".join(findings))
 
 
 def show_specification_checks(pack):
@@ -374,7 +371,6 @@ def show_confirmed_bom(pack):
     user_confirmed = scope.get("version") == scope_version(records)
     if user_confirmed:
         equipment = scope.get("confirmed", [])
-        st.caption("User-confirmed engineering data · validated scope from Evidence & Validation.")
     elif expected and len(verified) == expected:
         equipment = [
             {"id": target["id"], "location_id": target["id"], "location": target["location"],
@@ -383,8 +379,6 @@ def show_confirmed_bom(pack):
             for target in verified
         ]
         scope = {}
-        st.caption("Pre-validated demonstration data · manually verified drawing reference. "
-                   "Estimator confirmation for this draft is pending.")
     else:
         st.info("A complete verified reference or an estimator-confirmed scope is required to prepare a draft.")
         return
@@ -450,16 +444,24 @@ def show_confirmed_bom(pack):
                      "Engineering source": f"SLD p. {page} · {record['location']}" +
                      (f" · {requirement['source']}" if requirement and requirement["basis"] == "Source-backed" else ""),
                      "Pricing source": f"Illustrative test price list · {part['original_pdf_evidence']}" if part else "—"})
-    st.subheader("Draft BOM and quotation")
-    st.caption("Illustrative prices · Human approval required before release.")
+    title, controls = st.columns([2, 3], vertical_alignment="center")
+    title.markdown("#### Draft BOM and quotation")
+    actions = controls.container(horizontal=True, horizontal_alignment="right", gap="small")
+    actions.download_button("Download BOM CSV", to_csv(rows, tuple(rows[0])), f"{public.id}-breaker-bom.csv",
+                            "text/csv", on_click="ignore")
+    notes = ["Illustrative prices · Human approval required before release."]
+    if not user_confirmed:
+        notes.append("Demo reference · Estimator confirmation pending.")
     unpriced = len(rows) - priced
     if priced:
-        st.metric("Priced subtotal" if unpriced else "Total estimated cost", f"£{subtotal:,.2f}")
+        label = "Priced subtotal" if unpriced else "Total estimated cost"
+        notes.append(f"**{label} £{subtotal:,.2f}**")
     if unpriced:
-        st.warning(f"{unpriced} unpriced line(s) require review. A complete estimate is unavailable.")
+        notes.append(f"**{unpriced} unpriced lines require review before a complete estimate.**")
     if allowances:
-        st.caption(f"The estimate includes {allowances} provisional allowance(s). Resolve the checks listed before product selection.")
-    st.dataframe(rows, hide_index=True,
+        notes.append(f"Review {allowances} provisional allowances before product selection.")
+    st.caption(" · ".join(notes))
+    st.dataframe(rows, height=148, hide_index=True,
                  column_order=("Breaker", "Catalogue part", "Quantity", "Unit price (GBP)", "Line total (GBP)", "Price match"),
                  alt="Breaker product matches, quantities, illustrative costs and review status.")
     with st.expander("Detailed BOM and engineering sources", key=f"bom-sources-{public.id}", on_change="rerun") as detail:
@@ -470,9 +472,7 @@ def show_confirmed_bom(pack):
         st.caption(f"{len(scope['flagged'])} flagged candidates are held for follow-up.")
     if scope.get("note"):
         st.write(f"Estimator note · {scope['note']}")
-    st.download_button("Download BOM CSV", to_csv(rows, tuple(rows[0])), f"{public.id}-breaker-bom.csv",
-                       "text/csv", on_click="ignore")
-    if user_confirmed and st.button("Confirm BOM and continue", key=f"confirm-bom-{public.id}", type="primary"):
+    if user_confirmed and actions.button("Confirm BOM and continue", key=f"confirm-bom-{public.id}", type="primary"):
         try:
             publish(public.id, {BOM_APPROVAL: {"scope_recorded_utc": scope["recorded_utc"],
                                                "rows": rows, "recorded_utc": datetime.now(timezone.utc).isoformat()}})
