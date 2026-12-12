@@ -29,5 +29,25 @@ def show_portfolio():
                         st.image(path.read_bytes(), width="stretch", alt=topic["alt"])
                     else:
                         st.info("Project animation unavailable.")
-    with skills:
-        st.markdown("\n".join(f"- {topic['project']} · **{topic['skills']}**" for topic in topics))
+    with skills, st.container(border=True, gap="small"):
+        st.markdown("**Cross-disciplinary Capabilities**")
+        sources, types = st.columns(2, gap="small")
+        sources.markdown(
+            ":blue[**Diverse Data Sources**]  \n"
+            "Companies House · NASA · LCL · NESO · IoT Sensors · Spectroscopy"
+        )
+        types.markdown(
+            ":green[**Diverse Data Types**]  \n"
+            "Documents · Images · Text · Time Series · Control Signals · Spectra · Expert Knowledge"
+        )
+        methods, applications = st.columns(2, gap="small")
+        methods.markdown(
+            ":violet[**Diverse Methodologies**]  \n"
+            "ML · Deep Learning · Physical Modelling · Estimation · Optimisation · Control · Explainable AI · LLMs"
+        )
+        applications.markdown(
+            ":orange[**Cross-industry Applications**]  \n"
+            "Power Systems · Energy · Buildings · Batteries · Biotechnology · Insurance · Engineering"
+        )
+        st.divider()
+        st.markdown("**A Strong Foundation for Trustworthy Industrial AI**", text_alignment="center")
