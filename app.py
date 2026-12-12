@@ -577,12 +577,11 @@ ROADMAP = (
 
 
 def delivery():
-    st.subheader("36-month implementation roadmap")
-    st.caption("Proposed plan, subject to discovery and stakeholder agreement. Release value through staged milestones.")
-    st.info("Deliver early value. Transfer knowledge. Build sustainable AI capability.")
-    st.echarts_chart(
+    timeline, notes = st.columns([3, 2], gap="medium")
+    timeline.caption("Proposed 36-month roadmap, subject to discovery and stakeholder agreement.")
+    timeline.echarts_chart(
         {
-            "grid": {"left": 8, "right": 32, "top": 4, "bottom": 24, "containLabel": True},
+            "grid": {"left": 8, "right": 24, "top": 4, "bottom": 12, "containLabel": True},
             "xAxis": {"type": "value", "min": 0, "max": 36, "interval": 6},
             "yAxis": {"type": "category", "inverse": True, "data": [name for name, _, _ in ROADMAP],
                       "axisLabel": {"width": 245, "overflow": "truncate"}},
@@ -597,21 +596,20 @@ def delivery():
             ],
             "tooltip": {"trigger": "item"},
         },
-        height=285,
+        height=240,
         alt="Proposed work through month 36. Safety and knowledge transfer run throughout, with an early pilot in year one.",
     )
-    for column, (year, activity, milestone) in zip(st.columns(3), (
-        ("Year 1 · Discover, Develop & Validate", "Baseline, data, benchmarks and shadow pilot", "Validated pilot prototype"),
-        ("Year 2 · Industrialise & Integrate", "Multimodal AI, product data and controlled integration", "Controlled operational AI system"),
-        ("Year 3 · Scale, Embed & Sustain", "Extend coverage, monitor and hand over", "Sustainable internal AI capability"),
-    )):
-        column.markdown(f"**{year}**  \n{activity}  \n**{milestone}**")
-
-    st.subheader("Knowledge Transfer & Adoption")
-    st.markdown(
-        "1. **Co-design & Pilot Deployment** · Work with engineers and introduce AI through controlled pilots.\n"
-        "2. **Training & Knowledge Transfer** · Provide practical training and technical documentation.\n"
-        "3. **Continuous Improvement & Long-term Ownership** · Capture feedback and build sustainable internal AI capability."
+    notes.markdown(
+        "**Year 1 · Discover, Develop & Validate**  \n"
+        "We build and test a prototype with engineers.  \n"
+        "**Year 2 · Industrialise & Integrate**  \n"
+        "We integrate AI into a controlled engineering workflow.  \n"
+        "**Year 3 · Scale, Embed & Sustain**  \n"
+        "We expand coverage and hand over to engineers.\n\n"
+        "**Knowledge Transfer & Adoption**\n\n"
+        "- **Co-design & Pilot Deployment** · We design and run pilots with engineers.\n"
+        "- **Training & Documentation** · We train staff and document how the system works.\n"
+        "- **Continuous Improvement & Ownership** · The team uses feedback to improve the system."
     )
 
 
@@ -775,7 +773,6 @@ with bom_tab:
             initial_bom_automation()
 
 with delivery_tab:
-    st.header("Roadmap & Adoption")
     delivery()
 
 with pilot_tab:
