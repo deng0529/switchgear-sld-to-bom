@@ -3,6 +3,7 @@
 __pycache__/
 .streamlit/secrets.toml
 .reviews.sqlite3*
+.offline/
 .env
 .env.*
 !.env.example

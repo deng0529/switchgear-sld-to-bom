@@ -11,6 +11,7 @@ from switchgear.breaker_evidence import (amperes, candidates_from_run, current_l
                               subtype, targets_from_records)
 from switchgear.comparison_ui import render_grouped_bars
 from switchgear.estimating import to_csv
+from switchgear.offline_snapshot import snapshot_path
 from switchgear.sld_examples import BREAKER_PRICE_GROUPS, anonymized_drawings
 from switchgear.sld_turso import DatabaseError, encode, publish, read_records
 
@@ -340,7 +341,7 @@ def show_specification_checks(pack):
     confirmed = [row for key, row in passing.items() if key not in flagged]
     st.caption(f"{len(confirmed)} breakers are ready to confirm. {len(flagged)} selected for follow-up.")
     if not st.button("Confirm passing breakers and continue", key=f"confirm-sheet-{public.id}",
-                     type="primary", disabled=not (confirmed or flagged)):
+                     type="primary", disabled=snapshot_path() is not None or not (confirmed or flagged)):
         return
     stamp = datetime.now(timezone.utc).isoformat(timespec="microseconds")
     scope = {"version": version, "method": method, "confirmed": confirmed, "flagged": flagged, "note": note,
@@ -476,7 +477,8 @@ def show_confirmed_bom(pack):
         st.caption(f"{len(scope['flagged'])} flagged candidates are held for follow-up.")
     if scope.get("note"):
         st.write(f"Estimator note · {scope['note']}")
-    if user_confirmed and actions.button("Confirm BOM and continue", key=f"confirm-bom-{public.id}", type="primary"):
+    if user_confirmed and actions.button("Confirm BOM and continue", key=f"confirm-bom-{public.id}", type="primary",
+                                         disabled=snapshot_path() is not None):
         try:
             publish(public.id, {BOM_APPROVAL: {"scope_recorded_utc": scope["recorded_utc"],
                                                "rows": rows, "recorded_utc": datetime.now(timezone.utc).isoformat()}})

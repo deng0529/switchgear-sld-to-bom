@@ -10,6 +10,23 @@ python -m venv .venv
 
 Run the app locally with private Cloudflare R2 and Turso access. The included anonymized PDFs and structured files are publishing inputs and backups.
 
+### Offline demo fallback
+
+While connected, refresh the local snapshot from Turso and R2. Run this again after changing the published results or approvals.
+
+```powershell
+.venv/Scripts/python.exe -m scripts.snapshot_sld_demo
+```
+
+To demonstrate without Turso or R2, start a separate local Streamlit process from the repository root:
+
+```powershell
+$env:SWITCHGEAR_OFFLINE_SNAPSHOT = (Resolve-Path .offline/switchgear-demo.zip).Path
+.venv/Scripts/python.exe -m streamlit run app.py --server.address=127.0.0.1
+```
+
+The Git-ignored archive contains the three verified anonymized PDFs, published runtime records and any saved approvals. Charts and tables are rebuilt from those inputs. The offline display and BOM export are read-only. To return to online mode, stop Streamlit, clear the variable with `Remove-Item Env:SWITCHGEAR_OFFLINE_SNAPSHOT`, and restart. Leave the variable unset on Streamlit Cloud.
+
 ## Project layout
 
 See the [architecture and project structure](docs/ARCHITECTURE.md) and [diagram](docs/architecture.svg). Run the maintenance modules from the repository root.
@@ -34,11 +51,11 @@ This downloads only missing originals using the manifest's URLs, validates the P
 
 ## Stage 1 extraction comparison
 
-Open **Technical Approach**, select an anonymized example and click **Run all four methods** to load the saved breaker candidates and labels from Turso. GPT Vision and Tuned Grounding DINO use the versioned breaker-only records. Fine-tuned YOLO and Fine-tuned YOLO + OCR reuse their breaker-capable runs. Evidence uses anonymized drawing pixels in the saved 1,800 × 1,273 coordinate system. Expand **Drawing evidence** within the OCR details to render the associated labels.
+Open **Technical Approach** and select an anonymized example to load the four saved extraction runs. GPT Vision and Tuned Grounding DINO use the versioned breaker-only records. Fine-tuned YOLO and Fine-tuned YOLO + OCR reuse their breaker-capable runs. Evidence uses anonymized drawing pixels in the saved 1,800 × 1,273 coordinate system. Expand **Drawing evidence** within the OCR details to render the associated labels.
 
 Use `.venv/Scripts/python.exe -m scripts.refresh_breakers gpt` or `.venv/Scripts/python.exe -m scripts.refresh_breakers dino` to regenerate the breaker-only records, then publish with the sync command. The GPT command sends the validated anonymized first sheets to the configured API. Earlier multi-device runs are retained separately. The head-to-head table uses the recorded first-sheet breaker observations for readable-label totals. Complete-record scores use the saved device-level references and visually checked symbol locators.
 
-The app reads the database credentials from `switchgear_TURSO_DATABASE_URL` and `switchgear_TURSO_AUTH_TOKEN`. Use `.venv/Scripts/python.exe -m scripts.sync_sld_turso` to publish and verify structured records after generating revised extraction results. The sync is idempotent and versions the stored payloads by checksum. The comparison button only reads published results.
+The app reads the database credentials from `switchgear_TURSO_DATABASE_URL` and `switchgear_TURSO_AUTH_TOKEN`. Use `.venv/Scripts/python.exe -m scripts.sync_sld_turso` to publish and verify structured records after generating revised extraction results. The sync is idempotent and versions the stored payloads by checksum. The comparison selector reads the saved results without running inference.
 
 The app also reads the displayed breaker rules and illustrative price list from Turso. To publish only those records, run `.venv/Scripts/python.exe -m scripts.sync_sld_turso --presentation-data-only`. This leaves saved extraction results and estimator confirmations untouched.
 

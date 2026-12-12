@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from switchgear.extraction_comparison import options
+from switchgear.offline_snapshot import read_snapshot_member, snapshot_path
 
 
 class DatabaseError(RuntimeError):
@@ -22,6 +23,8 @@ def encode(value):
 
 
 def execute(statements):
+    if snapshot_path() is not None:
+        raise DatabaseError("The offline snapshot is read-only. Use online mode to update Turso.")
     config = options()
     url = config.get("switchgear_TURSO_DATABASE_URL")
     token = config.get("switchgear_TURSO_AUTH_TOKEN")
@@ -77,6 +80,12 @@ def publish(example_id, records):
 
 
 def read_records(example_id, keys=()):
+    if (path := snapshot_path()) is not None:
+        try:
+            records = json.loads(read_snapshot_member(path, f"{example_id}.json"))
+        except ValueError as error:
+            raise DatabaseError("The local Turso snapshot could not be read. Refresh it before going offline.") from error
+        return {key: records[key] for key in keys if key in records} if keys else records
     sql = "SELECT record_key, payload FROM sld_example_records WHERE example_id = ?"
     values = (example_id, *keys)
     if keys:

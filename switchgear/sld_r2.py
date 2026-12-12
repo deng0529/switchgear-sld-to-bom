@@ -128,9 +128,12 @@ def access_error(error):
 
 
 def read_published_pdf(drawing):
-    """Read the verified, explicitly published PDF without a local fallback."""
+    """Read the verified published PDF from R2 or the selected offline snapshot."""
     from botocore.exceptions import BotoCoreError, ClientError
+    from switchgear.offline_snapshot import read_snapshot_member, snapshot_path
 
+    if (path := snapshot_path()) is not None:
+        return drawing.validate_bytes(read_snapshot_member(path, f"{drawing.id}.pdf"))
     settings, _ = settings_from(configuration())
     if settings is None or not drawing.r2_key:
         raise ValueError("The example's R2 storage is not configured.")

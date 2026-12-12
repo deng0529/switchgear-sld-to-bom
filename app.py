@@ -5,6 +5,7 @@ from io import BytesIO
 import streamlit as st
 from PIL import Image
 
+from switchgear.offline_snapshot import snapshot_path
 from switchgear.portfolio_ui import show_portfolio
 
 from switchgear.comparison_ui import published_pdf, show_all_comparisons, show_comparison
@@ -493,17 +494,18 @@ def example_selector(packs, key):
 
 def show_pdf(pack):
     drawing = anonymized_drawings()[pack.drawing.id]
+    loaded_status = "Loaded from local snapshot" if snapshot_path() else "Loaded from R2"
     cached = st.session_state.get("drawing_preview")
-    if cached is None or cached[0] != drawing or cached[1] != "Loaded from R2":
+    if cached is None or cached[0] != drawing or cached[1] != loaded_status:
         preview = None
-        status = "Loaded from R2"
+        status = loaded_status
         try:
             preview = render_pdf_page(published_pdf(drawing), drawing.preferred_page,
                                       drawing.page_count, drawing.preview_rotation)
         except ValueError as error:
             status = str(error)
         except RuntimeError:
-            status = "The R2 PDF could not be rendered."
+            status = "The PDF could not be rendered."
         cached = (drawing, status, preview)
         if preview is not None:
             st.session_state["drawing_preview"] = cached
@@ -661,7 +663,8 @@ with st.container(gap="xxsmall"):
     st.title(APP_TITLE)
     st.markdown("### From SLD-to-BOM Exploration to Industrial AI Strategy")
     st.markdown("**Dr Weihua Deng**")
-    st.caption("Exploratory Study · Technical Innovation · Business Value · Knowledge Transfer")
+    st.caption("Offline demo · Read-only snapshot. Use online mode to save approvals." if snapshot_path()
+               else "Exploratory Study · Technical Innovation · Business Value · Knowledge Transfer")
 
 destination = st.session_state.pop("breaker-next-tab", None)
 if destination:
