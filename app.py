@@ -739,7 +739,7 @@ with review_tab:
             show_specification_checks(packs[selection])
     future_strategy("evidence-strategy", evidence_validation_strategy)
 
-with bom_tab:
+with bom_tab, st.container(gap="xxsmall"):
     if bom_tab.open:
         if not st.session_state.get("bom_drawing"):
             initial_bom_automation()
@@ -748,8 +748,7 @@ with bom_tab:
             format_func=lambda item: packs[item].drawing.title if item else "Select an engineering example",
         )
         if selection:
-            with st.container(gap="xxsmall"):
-                show_confirmed_bom(packs[selection])
+            show_confirmed_bom(packs[selection])
     future_strategy("bom-strategy", bom_engineering_strategy)
 
 with delivery_tab:

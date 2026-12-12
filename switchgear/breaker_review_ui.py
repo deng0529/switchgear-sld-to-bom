@@ -463,13 +463,11 @@ def show_confirmed_bom(pack):
     if allowances:
         notes.append(f"Review {allowances} provisional allowances before product selection.")
     st.caption(" · ".join(notes))
-    st.dataframe(rows, height=124, row_height=24, hide_index=True,
-                 column_order=("Breaker", "Catalogue part", "Quantity", "Unit price (GBP)", "Line total (GBP)", "Price match"),
-                 alt="Breaker product matches, quantities, illustrative costs and review status.")
-    with st.expander("Detailed BOM and engineering sources", key=f"bom-sources-{public.id}", on_change="rerun") as detail:
-        if detail.open:
-            st.caption("Price matching uses breaker type, current, poles and breaking capacity or residual-current rating.")
-            st.dataframe(rows, hide_index=True, alt="Full BOM with drawing evidence, specification and price-list sources.")
+    st.dataframe(rows, height="auto", row_height=19, hide_index=True,
+                 alt="Full BOM with drawing evidence, specification and price-list sources.",
+                 column_config={"Price match": st.column_config.TextColumn(
+                     help="Price matching uses breaker type, current, poles and breaking capacity or residual-current rating."
+                 )})
     if scope.get("flagged"):
         st.caption(f"{len(scope['flagged'])} flagged candidates are held for follow-up.")
     if scope.get("note"):
