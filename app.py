@@ -33,7 +33,6 @@ def future_strategy(key):
 
 
 def technical_strategy():
-    st.header("Technical Approach")
     with future_strategy("technical-strategy"):
         st.markdown("### Research-driven Technical Innovation")
         st.markdown(
@@ -50,24 +49,25 @@ def technical_strategy():
 
 
 def initial_technical_exploration():
-    st.subheader("Initial Technical Exploration")
-    st.write("Exploratory experiments to understand the problem, assess existing AI capabilities and inform future research.")
-    st.markdown("**Methods Investigated**")
+    st.markdown("### Initial Technical Exploration")
     methods = (
-        ("GPT Vision", "Multimodal understanding"),
-        ("Fine-tuned YOLO", "Electrical symbol detection"),
-        ("Fine-tuned YOLO + RapidOCR", "Symbol and label extraction"),
-        ("Tuned Grounding DINO", "Prompt-based object detection"),
+        ("blue", "GPT Vision", "Reads drawings and extracts attributes."),
+        ("green", "Fine-tuned YOLO", "Detects electrical symbols."),
+        ("violet", "Fine-tuned YOLO + RapidOCR", "Detects symbols and reads nearby labels."),
+        ("orange", "Tuned Grounding DINO", "Finds symbols using text prompts."),
     )
-    for row in (methods[:2], methods[2:]):
-        for column, (method, purpose) in zip(st.columns(2), row):
-            with column.container(border=True):
-                st.markdown(f"**{method}**  \n{purpose}")
-    st.markdown(
+    card, focus = st.columns([3, 2], gap="medium")
+    with card, st.container(border=True, gap="small"):
+        st.markdown("**Methods Investigated**")
+        for row in (methods[:2], methods[2:]):
+            for column, (colour, method, description) in zip(st.columns(2, gap="small"), row):
+                column.markdown(f":{colour}[**{method}**]  \n{description}")
+
+    focus.markdown(
         "**Experimental Focus**\n\n"
-        "- Symbol detection and attribute extraction.\n"
-        "- GPT Vision versus YOLO + OCR.\n"
-        "- Benchmarking against manually verified references."
+        "- I extracted a small set of circuit breaker attributes.\n"
+        "- I compared GPT Vision with YOLO + RapidOCR.\n"
+        "- I checked both methods against reference values I verified by hand."
     )
 
 
