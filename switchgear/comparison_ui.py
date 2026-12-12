@@ -419,19 +419,14 @@ def render_grouped_bars(categories, series, points, *, percent=False, alt):
 
 
 def show_comparison(pack):
-    public = anonymized_drawings()[pack.drawing.id] if pack else None
-    clicked = st.button("Run all four methods", key="run-extraction-comparison", type="primary",
-                        disabled=public is None)
-    if public is None:
-        return
+    public = anonymized_drawings()[pack.drawing.id]
     st.caption("This comparison covers circuit breakers on the first SLD page of each example. "
                "Counts and labels are shown with their drawing evidence.")
     selection = public.id
     if st.session_state.get("comparison-selection") != selection:
         st.session_state["comparison-selection"] = selection
         st.session_state.pop("comparison-results", None)
-    if clicked:
-        st.session_state.pop("comparison-results", None)
+    if "comparison-results" not in st.session_state:
         try:
             with st.spinner("Loading four saved results from Turso"):
                 keys = ("manual_reference", "review_observations", "yolo", "yolo_ocr", "gpt_breaker_v1", "dino_breaker_v1")

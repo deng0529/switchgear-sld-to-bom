@@ -33,7 +33,7 @@ def show_future_strategy(content):
 
 
 def future_strategy(key, content):
-    if st.button("Future Project Strategy", key=key, width="stretch"):
+    if st.button("**Future Project Strategy**", key=key, width="content"):
         show_future_strategy(content)
 
 
@@ -696,11 +696,11 @@ with overview_tab:
 packs = load_evidence_packs()
 
 with drawings_tab:
-    st.header("Exploratory Data Engineering")
-    drawing_pack = packs.get(example_selector(packs, "drawing"))
-    if drawing_pack is None:
+    st.header("Initial Data Engineering Exploration")
+    if not st.session_state.get("drawing"):
         data_engineering_intro()
-    elif drawings_tab.open:
+    drawing_pack = packs.get(example_selector(packs, "drawing"))
+    if drawing_pack is not None and drawings_tab.open:
         records = database_evidence(drawing_pack, "specification", "breaker_rules")
         show_evidence_pack(drawing_pack, records.get("specification"), records.get("breaker_rules"))
     future_strategy("data-strategy", data_exploration_strategy)
@@ -717,11 +717,11 @@ with compare_tab:
         )
         if selection == "all":
             show_all_comparisons(packs)
-        else:
-            if selection and st.session_state.get("selected_example") != selection:
+        elif selection:
+            if st.session_state.get("selected_example") != selection:
                 st.session_state["selected_example"] = selection
                 st.session_state.pop("drawing_preview", None)
-            show_comparison(packs.get(selection))
+            show_comparison(packs[selection])
     future_strategy("technical-strategy", technical_strategy)
 
 with review_tab:
