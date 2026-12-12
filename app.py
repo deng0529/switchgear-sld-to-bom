@@ -416,9 +416,21 @@ def overview():
         st.markdown("**Strategic Direction**")
         st.markdown("**SLD-to-BOM → Reusable AI Capabilities → Wider AI Adoption**")
 
-    st.write("Explore electrical symbol detection, attribute extraction and evidence-based BOM preparation "
-             "using three representative engineering examples.")
-    st.markdown("**Selected examples** · 415 V Main Switchboard · Indoor Lighting Panel · 250 V DC Distribution Board")
+    purpose, method = st.columns([2, 3], border=True)
+    purpose.markdown(
+        "### Prototype purpose\n\n"
+        "- Understand the project as a whole.\n"
+        "- Explore an initial solution.\n"
+        "- Show how I would develop an AI strategy for the KTP."
+    )
+    method.markdown(
+        "### How it was built (circuit breakers only)\n\n"
+        "1. Select three examples (415 V Main Switchboard, Indoor Lighting Panel, "
+        "250 V DC Distribution Board).\n"
+        "2. Detect circuit breaker symbols and extract attributes.\n"
+        "3. Validate extracted data against source evidence.\n"
+        "4. Automate BOM generation."
+    )
 
 
 def data_exploration_strategy():
