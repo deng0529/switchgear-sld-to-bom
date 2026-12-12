@@ -72,7 +72,6 @@ def initial_technical_exploration():
 
 
 def evidence_validation_strategy():
-    st.header("Evidence & Validation")
     with future_strategy("evidence-strategy"):
         st.markdown("### Trustworthy AI & Explainable Decision-making")
         st.markdown(
@@ -98,7 +97,6 @@ def initial_evidence_validation():
 
 
 def bom_engineering_strategy():
-    st.header("BOM & Quotation Engineering")
     with future_strategy("bom-strategy"):
         st.markdown("### Engineering Intelligence & Business Value")
         st.markdown(
@@ -392,8 +390,7 @@ def draft_bom(drawing, method, items, draft):
         )
 
 
-def overview():
-    st.header("Project Overview")
+def overview_strategy():
     with future_strategy("overview-strategy"):
         st.markdown(
             "**Strategic Focus** · :orange-badge[Business Rationale] :blue-badge[Technical Approach] "
@@ -416,6 +413,9 @@ def overview():
         st.markdown("**Strategic Direction**")
         st.markdown("**SLD-to-BOM → Reusable AI Capabilities → Wider AI Adoption**")
 
+
+def overview():
+    st.header("Project Overview")
     purpose, method = st.columns([2, 3], border=True)
     purpose.markdown(
         "### Prototype purpose\n\n"
@@ -434,7 +434,6 @@ def overview():
 
 
 def data_exploration_strategy():
-    st.header("Data Exploration")
     with future_strategy("data-strategy"):
         st.markdown(
             "**Strategic Focus** · :blue-badge[Technical Approach] :violet-badge[Stakeholder Engagement] "
@@ -455,13 +454,13 @@ def data_exploration_strategy():
 
 
 def data_engineering_intro():
-    st.subheader("Exploratory Data Engineering")
-    sources, protection = st.columns(2)
-    sources.markdown("**Data Sources**  \nSLDs · Specifications · Domain Rules")
-    protection.markdown("**Data Protection**  \nAnonymisation · Confidentiality")
-    storage, access = st.columns(2)
-    storage.markdown("**Data Preparation & Storage**  \nCloudflare R2 · Turso")
-    access.markdown("**Secure Access**  \nAccess Keys · Auth Tokens")
+    with st.container(border=True, gap="small"):
+        sources, protection = st.columns(2, gap="small")
+        sources.markdown("**Data Sources**  \nI used single-line diagrams, specifications and engineering rules.")
+        protection.markdown("**Data Protection**  \nI anonymised the drawings to protect confidential information.")
+        storage, access = st.columns(2, gap="small")
+        storage.markdown("**Data Preparation & Storage**  \nI stored drawings in Cloudflare R2 and structured records in Turso.")
+        access.markdown("**Secure Access**  \nI used access keys and authentication tokens to control access.")
 
 
 def render_pdf_page(content, page, page_count, rotation=0):
@@ -702,20 +701,21 @@ overview_tab, drawings_tab, compare_tab, review_tab, bom_tab, delivery_tab, pilo
 )
 with overview_tab:
     overview()
+    overview_strategy()
 
 packs = load_evidence_packs()
 
 with drawings_tab:
-    data_exploration_strategy()
+    st.header("Exploratory Data Engineering")
     drawing_pack = packs.get(example_selector(packs, "drawing"))
     if drawing_pack is None:
         data_engineering_intro()
     elif drawings_tab.open:
         records = database_evidence(drawing_pack, "specification", "breaker_rules")
         show_evidence_pack(drawing_pack, records.get("specification"), records.get("breaker_rules"))
+    data_exploration_strategy()
 
 with compare_tab:
-    technical_strategy()
     if compare_tab.open:
         selection = st.selectbox(
             "SLD example", ("", *packs, "all"),
@@ -732,9 +732,10 @@ with compare_tab:
             show_comparison(packs.get(selection))
             if not selection:
                 initial_technical_exploration()
+    technical_strategy()
 
 with review_tab:
-    evidence_validation_strategy()
+    st.header("Evidence & Validation")
     if review_tab.open:
         selection = st.selectbox(
             "Engineering example", ("", *packs, "all"),
@@ -751,9 +752,10 @@ with review_tab:
             show_specification_checks(packs[selection])
         else:
             initial_evidence_validation()
+    evidence_validation_strategy()
 
 with bom_tab:
-    bom_engineering_strategy()
+    st.header("BOM & Quotation Engineering")
     if bom_tab.open:
         selection = st.selectbox(
             "Engineering example", ("", *packs), label_visibility="collapsed", key="bom_drawing",
@@ -765,6 +767,7 @@ with bom_tab:
             show_confirmed_bom(bom_pack)
         else:
             initial_bom_automation()
+    bom_engineering_strategy()
 
 with delivery_tab:
     delivery()
