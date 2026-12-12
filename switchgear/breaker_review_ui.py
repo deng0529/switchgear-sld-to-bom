@@ -143,7 +143,6 @@ def review_cases(pack, records, runs):
 
 
 def show_all_review_checks(packs):
-    st.markdown("**Specification and rule checks across all three examples**")
     totals, points = {}, {}
     categories = []
     chart_series = [f"{label} · {check}" for label, _ in METHODS.values() for check in ("Specification", "Rules")]
@@ -177,23 +176,26 @@ def show_all_review_checks(packs):
     except (DatabaseError, KeyError) as error:
         st.error(str(error))
         return
-    chart, summary = st.columns([3, 1], gap="medium")
+    chart, summary = st.columns([5, 2], gap="medium")
     with chart:
+        st.caption("Specification and rule checks across all three examples")
         render_grouped_bars(categories, chart_series, points,
                             alt="Counts of verified breakers meeting the specification and passing all rules for each method.")
     findings = []
     for label, _ in METHODS.values():
         total = totals.get(label)
         if not total or total["sheets"] != len(packs):
-            findings.append(f"- **{label}** · An overall result requires scored checks for all three sheets.")
+            findings.append(f"- **{label}** needs scored results from all three sheets.")
             continue
         verified = total["verified"]
         if total["spec"] == total["rules"] == verified:
-            findings.append(f"- **{label}** met every checked specification and rule.")
+            findings.append(f"- **{label}** passed all checks for all {verified} breakers.")
         elif unmatched := verified - total["matched"]:
             findings.append(f"- **{label}** passed fewer checks and missed {unmatched} verified breaker(s).")
+        elif total["spec"] == total["rules"]:
+            findings.append(f"- **{label}** passed each set of checks for {total['spec']} of {verified} breakers.")
         else:
-            findings.append(f"- **{label}** matched the breakers, but some failed specification or rule checks.")
+            findings.append(f"- **{label}** passed specification checks for {total['spec']} and rule checks for {total['rules']} of {verified} breakers.")
     findings.append("- **Estimator sign-off** is required before a breaker enters the draft BOM.")
     summary.markdown("**What the checks showed**\n\n" + "\n".join(findings))
 
@@ -461,7 +463,7 @@ def show_confirmed_bom(pack):
     if allowances:
         notes.append(f"Review {allowances} provisional allowances before product selection.")
     st.caption(" · ".join(notes))
-    st.dataframe(rows, height=148, hide_index=True,
+    st.dataframe(rows, height=124, row_height=24, hide_index=True,
                  column_order=("Breaker", "Catalogue part", "Quantity", "Unit price (GBP)", "Line total (GBP)", "Price match"),
                  alt="Breaker product matches, quantities, illustrative costs and review status.")
     with st.expander("Detailed BOM and engineering sources", key=f"bom-sources-{public.id}", on_change="rerun") as detail:

@@ -286,18 +286,13 @@ def load_yolo_ocr(pack, sheet, config):
     return {"error": "No saved YOLO + OCR result matches this example."}
 
 
-def show_yolo_ocr(pack, sheet, result):
-    st.subheader("Fine-tuned YOLO + OCR")
+def show_yolo_ocr(sheet, result):
     devices = result["devices"]
     supported, review, types = ocr_breakdown(result)
     st.caption(f"Sheet 1 · RapidOCR {result['ocr_version']}")
     if timing := result.get("runtime_measurement"):
         st.caption(f"Measured local replay · {timing['yolo_seconds']:.2f} s YOLO + "
                    f"{timing['ocr_seconds']:.2f} s OCR, matching and overlay generation")
-    if devices:
-        with st.expander("Extracted breaker and label details"):
-            st.dataframe(ocr_device_rows(devices), hide_index=True,
-                         alt="Breaker candidates with linked OCR labels and review status.")
     st.caption(f"{len(devices)} breaker candidates · {supported} OCR-supported · {review} need review")
     if types:
         st.caption("OCR-supported types · " + " · ".join(f"{kind}: {count}" for kind, count in sorted(types.items())))
@@ -307,6 +302,12 @@ def show_yolo_ocr(pack, sheet, result):
             with Image.open(BytesIO(sheet.visible_png)) as source:
                 image = paint_overlay(source.convert("RGB"), result, label_color="#ba2525")
             st.image(image, width="stretch", alt="Blue breaker boxes and red associated label boxes.")
+    if devices:
+        with st.expander("Extracted breaker and label table", key="yolo-ocr-label-table",
+                         on_change="rerun") as table:
+            if table.open:
+                st.dataframe(ocr_device_rows(devices), hide_index=True,
+                             alt="Breaker candidates with linked OCR labels and review status.")
     with st.expander("Model and run settings"):
         st.json({"checkpoint": result["yolo_model"], "detector settings": result["yolo_settings"],
                  "OCR engine": f"RapidOCR {result['ocr_version']}",
@@ -347,7 +348,6 @@ def head_to_head_scores(records):
 
 
 def show_all_comparisons(packs):
-    st.markdown("**Comparison across all three examples**")
     totals, chart_points = {}, {}
     try:
         for ident, pack in packs.items():
@@ -370,14 +370,15 @@ def show_all_comparisons(packs):
         st.error(str(error))
         return
     categories = [anonymized_drawings()[ident].title for ident in packs] + ["All three · total"]
-    chart, findings = st.columns([3, 1], gap="medium")
+    chart, findings = st.columns([5, 2], gap="medium")
     with chart:
+        st.caption("Comparison across all three examples")
         render_grouped_bars(categories, ("GPT Vision", "Fine-tuned YOLO + OCR"), chart_points, percent=True,
                             alt="Percentage of complete breaker records for GPT Vision and YOLO plus OCR by example and overall.")
     conclusions = []
     for name in ("GPT Vision", "Fine-tuned YOLO + OCR"):
         if (score := chart_points.get(("All three · total", name))) is not None:
-            conclusions.append(f"- **{name}** correctly extracted {score:.0f}% of breaker symbols and attributes.")
+            conclusions.append(f"- **{name}** detected {score:g}% of breakers with the correct type and current.")
         else:
             conclusions.append(f"- **{name}** needs scored results from all three sheets for an overall percentage.")
     findings.markdown("**What the tests showed**\n\n" + "\n".join(conclusions))
@@ -399,7 +400,7 @@ def render_grouped_bars(categories, series, points, *, percent=False, alt):
              "label": {"show": True, "position": "top", "formatter": "{c}%" if percent else "{c}"}}
             for name in series
         ],
-    }, height=230, alt=alt)
+    }, height=208, alt=alt)
 
 
 def show_comparison(pack):
@@ -455,7 +456,7 @@ def show_comparison(pack):
         with st.expander(f"{label} details", key=f"comparison-details-{method}", on_change="rerun") as details:
             if details.open:
                 if method == "yolo_ocr":
-                    show_yolo_ocr(pack, sheet, results[method])
+                    show_yolo_ocr(sheet, results[method])
                 else:
                     run = results[method]
                     show_method(sheet, method, {**run, "cached": method == "yolo" or run["status"] == "Completed"})
