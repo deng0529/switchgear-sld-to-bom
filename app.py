@@ -29,28 +29,45 @@ BOM_COLUMNS = (
     "Duty / rating", "Qty", "Unit cost (GBP)", "Line cost (GBP)", "Review status", "Pricing status",
 )
 
-@st.dialog("Future Project Strategy", width="large")
-def show_future_strategy(content):
-    content()
-
-
-def future_strategy(key, content):
+def future_strategy(key, content, *, tags):
     if st.button("**Future Project Strategy**", key=key, width="content"):
-        show_future_strategy(content)
+        st.dialog(f"Future Project Strategy ({tags})", width="large")(content)()
+
+
+def strategy_panels(*panels):
+    for column, (title, body) in zip(st.columns(len(panels), gap="medium", border=True), panels, strict=True):
+        column.markdown(f"### {title}\n\n{body}")
+
+
+def strategy_summary(text):
+    st.info(f"**Strategy Summary**\n\n{text}")
+
+
+def research_strategy(title, strategy, resources, summary):
+    strategy_panels((title, strategy), ("Research & Technology Resources", resources))
+    strategy_summary(summary)
 
 
 def technical_strategy():
-    st.markdown("### Research-driven Technical Innovation")
-    st.markdown(
-        ":blue-badge[Technical Approach] :violet-badge[Stakeholder Engagement] "
-        ":orange-badge[Accuracy] :green-badge[Trustworthiness]"
-    )
-    st.markdown(
-        "### Future Development\n\n"
+    research_strategy(
+        "Research-driven Technical Innovation",
         "1. **Advanced AI Research** · Benchmark VLMs, object detectors and OCR with academic partners.\n"
         "2. **Complex Drawing Understanding** · Parse CAD and vector PDFs, link symbols to labels and model topology.\n"
         "3. **Model Optimisation & Benchmarking** · Fine-tuning, transfer learning, active learning and systematic evaluation.\n"
-        "4. **Secure & Modular Architecture** · Hybrid methods, replaceable models and secure integration."
+        "4. **Secure & Modular Architecture** · Hybrid methods, replaceable models and secure integration.",
+        "**Top 3 Journals**\n\n"
+        "1. [IEEE Transactions on Pattern Analysis and Machine Intelligence](https://www.computer.org/csdl/journal/tp)\n"
+        "2. [International Journal of Computer Vision](https://link.springer.com/journal/11263)\n"
+        "3. [Pattern Recognition](https://www.sciencedirect.com/journal/pattern-recognition)\n\n"
+        "**Top 2 Conferences**\n\n"
+        "1. [IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)](https://cvpr.thecvf.com/)\n"
+        "2. [International Conference on Document Analysis and Recognition (ICDAR)](https://www.icdar.org/about/)\n\n"
+        "**Technology Platforms**  \n"
+        '[arXiv](https://arxiv.org/list/cs.CV/recent "arXiv Computer Vision and Pattern Recognition") · '
+        '[Hugging Face](https://huggingface.co/papers "Hugging Face Daily Papers") · '
+        "[GitHub](https://github.com/)",
+        "I would follow the latest research in computer vision and multimodal AI through leading journals, conferences and technology platforms. "
+        "I would evaluate, combine and optimise different methods to improve the accuracy and efficiency of engineering drawing interpretation.",
     )
 
 
@@ -78,17 +95,26 @@ def initial_technical_exploration():
 
 
 def evidence_validation_strategy():
-    st.markdown("### Trustworthy AI & Explainable Decision-making")
-    st.markdown(
-        ":blue-badge[Technical Approach] :orange-badge[Accuracy] :green-badge[Trustworthiness] "
-        ":violet-badge[Stakeholder Engagement] :violet-badge[Adoption]"
-    )
-    st.markdown(
-        "### Future Development\n\n"
+    research_strategy(
+        "Trustworthy AI & Explainable Decision-making",
         "1. **Confidence Calibration & Uncertainty** · Engineer-validated confidence, review thresholds and robustness.\n"
         "2. **Engineering Knowledge & Rules** · Expert knowledge, engineering constraints and cross-document checks.\n"
         "3. **ER & BRB Reasoning** · Investigate evidence fusion and explainable decisions under uncertainty.\n"
-        "4. **AI Safety & Cybersecurity** · Mandatory safety checks, human oversight, secure access and auditability."
+        "4. **AI Safety & Cybersecurity** · Mandatory safety checks, human oversight, secure access and auditability.",
+        "**Top 3 Journals**\n\n"
+        "1. [Nature Machine Intelligence](https://www.nature.com/natmachintell/)\n"
+        "2. [Reliability Engineering & System Safety](https://www.sciencedirect.com/journal/reliability-engineering-and-system-safety)\n"
+        "3. [IEEE Transactions on Dependable and Secure Computing](https://www.computer.org/csdl/journal/tq)\n\n"
+        "**Top 2 Conferences**\n\n"
+        "1. [IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)](https://satml.org/)\n"
+        "2. [IEEE Symposium on Security and Privacy (S&P)](https://www.ieee-security.org/TC/SP-Index.html)\n\n"
+        "**Technology Platforms**  \n"
+        '[AISI](https://www.aisi.gov.uk/ "UK AI Security Institute") · '
+        '[NIST](https://www.nist.gov/itl/ai-risk-management-framework "NIST AI Risk Management Framework") · '
+        '[NCSC](https://www.ncsc.gov.uk/ "UK National Cyber Security Centre") · '
+        '[OWASP](https://genai.owasp.org/ "OWASP GenAI Security Project")',
+        "I would explore explainable AI, uncertainty modelling and evidence-based reasoning to improve trustworthiness. "
+        "I would also follow the latest research and industry guidance on AI safety and cybersecurity, while keeping engineering rules and human oversight at the centre.",
     )
 
 
@@ -102,17 +128,26 @@ def initial_evidence_validation():
 
 
 def bom_engineering_strategy():
-    st.markdown("### Engineering Intelligence & Business Value")
-    st.markdown(
-        ":orange-badge[Business Rationale] :blue-badge[Technical Approach] :orange-badge[Accuracy] "
-        ":green-badge[Trustworthiness] :violet-badge[Stakeholder Engagement] :violet-badge[Adoption]"
-    )
-    st.markdown(
+    research_strategy(
+        "Engineering Intelligence & Business Value",
         "1. **Intelligent Product Matching** · Approved catalogues and compatible alternatives.\n"
         "2. **Constraint-based Optimisation** · Research MILP and constraint programming for commercial objectives within mandatory engineering constraints.\n"
         "3. **Dynamic Costing & ERP Integration** · Supplier prices, availability, lead times and business systems.\n"
-        "4. **Trustworthy & Secure Quotation** · Pricing accuracy, traceability, secure access, stakeholder involvement and human approval. "
-        "[UK NCSC secure AI guidance](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/about-this-document)"
+        "4. **Trustworthy & Secure Quotation** · Pricing accuracy, traceability, secure access, stakeholder involvement and human approval.",
+        "**Top 3 Journals**\n\n"
+        "1. [Engineering Applications of Artificial Intelligence](https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence)\n"
+        "2. [IEEE Transactions on Industrial Informatics](https://www.ieee-ies.org/pubs/transactions-on-industrial-informatics)\n"
+        "3. [European Journal of Operational Research](https://www.sciencedirect.com/journal/european-journal-of-operational-research)\n\n"
+        "**Top 2 Conferences**\n\n"
+        "1. [IEEE International Conference on Automation Science and Engineering (CASE)](https://www.ieee-ras.org/conferences-workshops/fully-sponsored/case/)\n"
+        "2. [International Conference on Principles and Practice of Constraint Programming (CP)](https://a4cp.org/events/cp-conference-series/)\n\n"
+        "**Technology Platforms**  \n"
+        '[INFORMS](https://www.informs.org/ "Institute for Operations Research and the Management Sciences") · '
+        '[OR-Tools](https://developers.google.com/optimization "Google OR-Tools") · '
+        '[Gurobi](https://www.gurobi.com/ "Gurobi Optimizer") · '
+        '[NCSC](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/about-this-document "NCSC Guidelines for Secure AI System Development")',
+        "I would explore industrial AI and constraint-based optimisation through academic research and technology platforms. "
+        "The aim is to improve product selection, costing and system integration, and turn AI recognition results into accurate, secure and commercially viable quotations.",
     )
 
 
@@ -395,26 +430,28 @@ def draft_bom(drawing, method, items, draft):
 
 
 def overview_strategy():
-    st.markdown(
-        "**Strategic Focus** · :orange-badge[Business Rationale] :blue-badge[Technical Approach] "
-        ":green-badge[Trustworthiness] :violet-badge[Adoption]"
+    strategy_panels(
+        ("R&D Scope",
+         "1. Data Engineering\n"
+         "2. Computer Vision & Multimodal AI\n"
+         "3. Trustworthy AI & Cybersecurity\n"
+         "4. Engineering Intelligence & Optimisation"),
+        ("Project Objectives",
+         "1. Automated SLD-to-BOM & Quotation\n"
+         "2. Accurate, Safe & Secure AI\n"
+         "3. Efficiency & Business Value\n"
+         "4. Sustainable AI Capabilities"),
+        ("Key Challenges",
+         "1. Data Diversity & Complexity\n"
+         "2. Recognition & Interpretation Accuracy\n"
+         "3. Uncertainty, Safety & Security\n"
+         "4. System Integration & Adoption"),
     )
-    objectives, challenges = st.columns(2)
-    objectives.markdown(
-        "**Project Objectives**\n\n"
-        "1. Automated SLD and specification interpretation.\n"
-        "2. Trustworthy BOM and quotation generation.\n"
-        "3. Reduced estimation time and engineering effort.\n"
-        "4. Reusable AI capabilities for wider industrial applications."
+    st.markdown("**Strategic Direction** · SLD-to-BOM → Reusable AI Capabilities → Wider AI Adoption")
+    strategy_summary(
+        "The project brings together data engineering, computer vision, trustworthy AI and engineering optimisation. "
+        "The aim is to deliver a reliable AI system, create measurable business value and build long-term AI capabilities for R&B."
     )
-    challenges.markdown(
-        "**Key Challenges**\n\n"
-        "1. Complex engineering documents and accurate extraction.\n"
-        "2. Uncertainty, conflicting evidence and engineering constraints.\n"
-        "3. Cybersecurity, integration and adoption."
-    )
-    st.markdown("**Strategic Direction**")
-    st.markdown("**SLD-to-BOM → Reusable AI Capabilities → Wider AI Adoption**")
 
 
 def overview():
@@ -437,22 +474,27 @@ def overview():
 
 
 def data_exploration_strategy():
-    st.markdown(
-        "**Strategic Focus** · :blue-badge[Technical Approach] :violet-badge[Stakeholder Engagement] "
-        ":green-badge[Trustworthiness] :orange-badge[Accuracy]"
+    research_strategy(
+        "Industrial Data Engineering",
+        "1. **Data Diversity & Preparation** · CAD, PDFs, images and automated preprocessing.\n"
+        "2. **Ground Truth & Data Quality** · Representative datasets and engineer-validated annotations.\n"
+        "3. **Data & Knowledge Architecture** · Scalable storage, engineering knowledge and versioning.\n"
+        "4. **Data Governance & Cybersecurity** · Traceability, access control, encryption and secure credentials.",
+        "**Top 3 Journals**\n\n"
+        "1. [IEEE Transactions on Knowledge and Data Engineering](https://www.computer.org/csdl/journal/tk)\n"
+        "2. [The VLDB Journal](https://link.springer.com/journal/778)\n"
+        "3. [Advanced Engineering Informatics](https://www.sciencedirect.com/journal/advanced-engineering-informatics)\n\n"
+        "**Top 2 Conferences**\n\n"
+        "1. [IEEE International Conference on Data Engineering (ICDE)](https://tc.computer.org/tcde/icde-steering-committee/)\n"
+        "2. [ACM SIGMOD International Conference on Management of Data](https://sigmod.org/)\n\n"
+        "**Technology Platforms**  \n"
+        '[Hugging Face](https://huggingface.co/datasets "Hugging Face Datasets") · '
+        '[Apache](https://apache.org/ "Apache Software Foundation") · '
+        '[CVAT](https://www.cvat.ai/ "Computer Vision Annotation Tool") · '
+        '[NCSC](https://www.ncsc.gov.uk/ "UK National Cyber Security Centre")',
+        "I would work closely with engineers to build representative, high-quality and secure datasets. "
+        "I would explore advanced data engineering methods through academic research and technology platforms to build a reliable data foundation for AI development.",
     )
-    preparation, governance = st.columns(2)
-    preparation.markdown(
-        "1. **Data Diversity & Automated Preparation** · CAD, vector/scanned PDFs, images and automated preprocessing.\n"
-        "2. **Ground Truth & Engineering Knowledge** · Engineer-validated annotations, domain rules and acceptance criteria."
-    )
-    governance.markdown(
-        "3. **Scalable Data Architecture** · Structured evidence, document versioning and traceability.\n"
-        "4. **Data Governance & Cybersecurity** · RBAC, encryption, least privilege and secure credentials."
-    )
-    st.markdown("**Acquire → Classify → Preprocess → Annotate → Validate → Store**")
-    st.caption("Co-design datasets, annotation standards and validation criteria with estimators and electrical engineers.")
-    st.info("Reliable AI starts with reliable, secure and representative engineering data.")
 
 
 def data_engineering_intro():
@@ -690,7 +732,11 @@ overview_tab, drawings_tab, compare_tab, review_tab, bom_tab, delivery_tab, pilo
 )
 with overview_tab:
     overview()
-    future_strategy("overview-strategy", overview_strategy)
+    future_strategy(
+        "overview-strategy", overview_strategy,
+        tags=":orange-badge[Business Rationale] · :blue-badge[Technical Approach] · "
+             ":green-badge[Trustworthiness] · :violet-badge[Adoption]",
+    )
 
 packs = load_evidence_packs()
 
@@ -702,7 +748,11 @@ with drawings_tab:
     if drawing_pack is not None and drawings_tab.open:
         records = database_evidence(drawing_pack, "specification", "breaker_rules")
         show_evidence_pack(drawing_pack, records.get("specification"), records.get("breaker_rules"))
-    future_strategy("data-strategy", data_exploration_strategy)
+    future_strategy(
+        "data-strategy", data_exploration_strategy,
+        tags=":blue-badge[Technical Approach] · :violet-badge[Stakeholder Engagement] · "
+             ":green-badge[Trustworthiness] · :orange-badge[Accuracy]",
+    )
 
 with compare_tab:
     if compare_tab.open:
@@ -721,7 +771,11 @@ with compare_tab:
                 st.session_state["selected_example"] = selection
                 st.session_state.pop("drawing_preview", None)
             show_comparison(packs[selection])
-    future_strategy("technical-strategy", technical_strategy)
+    future_strategy(
+        "technical-strategy", technical_strategy,
+        tags=":blue-badge[Technical Approach] · :violet-badge[Stakeholder Engagement] · "
+             ":orange-badge[Accuracy] · :green-badge[Trustworthiness]",
+    )
 
 with review_tab:
     if review_tab.open:
@@ -740,7 +794,11 @@ with review_tab:
                 st.session_state["selected_example"] = selection
                 st.session_state.pop("drawing_preview", None)
             show_specification_checks(packs[selection])
-    future_strategy("evidence-strategy", evidence_validation_strategy)
+    future_strategy(
+        "evidence-strategy", evidence_validation_strategy,
+        tags=":blue-badge[Technical Approach] · :orange-badge[Accuracy] · :green-badge[Trustworthiness] · "
+             ":violet-badge[Stakeholder Engagement] · :violet-badge[Adoption]",
+    )
 
 with bom_tab, st.container(gap="xxsmall"):
     if bom_tab.open:
@@ -752,7 +810,11 @@ with bom_tab, st.container(gap="xxsmall"):
         )
         if selection:
             show_confirmed_bom(packs[selection])
-    future_strategy("bom-strategy", bom_engineering_strategy)
+    future_strategy(
+        "bom-strategy", bom_engineering_strategy,
+        tags=":orange-badge[Business Rationale] · :blue-badge[Technical Approach] · :orange-badge[Accuracy] · "
+             ":green-badge[Trustworthiness] · :violet-badge[Stakeholder Engagement] · :violet-badge[Adoption]",
+    )
 
 with delivery_tab:
     delivery()
