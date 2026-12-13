@@ -49,5 +49,12 @@ def show_portfolio():
             ":orange[**Cross-industry Applications**]  \n"
             "Power Systems · Energy · Buildings · Batteries · Biotechnology · Insurance · Engineering"
         )
-        st.divider()
-        st.markdown("**A Strong Foundation for Trustworthy Industrial AI**", text_alignment="center")
+        with st.container(key="portfolio-closing", gap="xxsmall"):
+            st.html("<style>.st-key-portfolio-closing hr { margin: 0.25rem 0; }</style>")
+            st.divider()
+            st.markdown(
+                ":blue[My experience with diverse data sources, data types, methods and industries gives me a strong "
+                "foundation for this project. I also bring a genuine passion for this work, together with the "
+                "patience and persistence to see it through.]",
+                text_alignment="left",
+            )
