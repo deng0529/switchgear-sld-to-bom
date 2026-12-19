@@ -103,8 +103,7 @@ def view_consistent_run(pack, public, records, method):
 
 REVIEW_SCOPE = "confirmed_breaker_scope_v1"
 BOM_APPROVAL = "breaker_bom_confirmation_v1"
-BOM_TAB = "5. BOM & Quotation Engineering"
-ROADMAP_TAB = "6. Roadmap & Adoption"
+BOM_TAB = "4. Bill of materials"
 BREAKER_NAMES = {"ACB": "Air circuit breaker", "MCCB": "Moulded-case circuit breaker",
                  "MCB": "Miniature circuit breaker", "RCCB": "Residual-current circuit breaker"}
 
@@ -477,7 +476,7 @@ def show_confirmed_bom(pack):
         st.caption(f"{len(scope['flagged'])} flagged candidates are held for follow-up.")
     if scope.get("note"):
         st.write(f"Estimator note · {scope['note']}")
-    if user_confirmed and actions.button("Confirm BOM and continue", key=f"confirm-bom-{public.id}", type="primary",
+    if user_confirmed and actions.button("Confirm BOM", key=f"confirm-bom-{public.id}", type="primary",
                                          disabled=snapshot_path() is not None):
         try:
             publish(public.id, {BOM_APPROVAL: {"scope_recorded_utc": scope["recorded_utc"],
@@ -485,5 +484,4 @@ def show_confirmed_bom(pack):
         except DatabaseError as error:
             st.error(str(error))
         else:
-            st.session_state["breaker-next-tab"] = ROADMAP_TAB
-            st.rerun()
+            st.success("BOM confirmed.")

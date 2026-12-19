@@ -1,4 +1,4 @@
-"""Deterministic interview fixtures and estimating rules."""
+"""Deterministic example fixtures and estimating rules."""
 
 import csv
 import io
